@@ -273,3 +273,124 @@ export const Reja: React.FC<{y0?: number; y1?: number; dx?: number; bent?: numbe
     return <path key={i} d={`M${x} ${y0} Q${x + b * 0.5} ${(y0 + y1) / 2} ${x} ${y1}`} stroke="#8d939c" strokeWidth={12} fill="none" />; })}
   {[y0 + 20, y1 - 60].map(y => <rect key={y} x={0} y={y} width={1080} height={16} fill="#a3a9b2" stroke="#0c0c10" strokeWidth={3} />)}
 </SV>);
+
+// ---------- Metrocable de Medellín (historia zombi_metrocable) ----------
+const SKY: Record<string, [string, string]> = {day: ['#7fa6cf', '#d8d2b8'], dusk: ['#2a2f55', '#d0784a'], night: ['#03050a', '#121a2c'], dawn: ['#33405e', '#d08c5c']};
+// Ladera de la comuna: casitas de ladrillo amontonadas en la montaña (vista desde arriba/lejos). top = altura de la cresta
+export const Ladera: React.FC<{t: number; sky?: string; top?: number; lights?: number; n?: number; s?: number}> = ({t, sky = 'night', top = 700, lights = 1, n = 170, s = 1}) => {
+  const day = sky === 'day', c = SKY[sky] || SKY.night;
+  const ridge = (x: number) => top + 120 * Math.sin(x / 260 + 1) + 0.18 * x;
+  const brick = day ? ['#b5583a', '#a04a30', '#c46a48', '#8e3e28', '#d18a62'] : ['#4a2a22', '#3e231c', '#55322a', '#342019', '#5e3b30'];
+  return (<g>
+    <defs><linearGradient id={`ls-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#ls-${sky})`} />
+    <path d={`M0 ${top - 220} Q300 ${top - 380} 620 ${top - 260} T1080 ${top - 320} V1920 H0 Z`} fill={day ? '#5f7a6a' : '#0c121a'} />
+    <path d={`M0 ${ridge(0)} ${[...Array(28)].map((_, i) => `L${i * 40} ${ridge(i * 40)}`).join(' ')} L1080 ${ridge(1080)} V1920 H0 Z`} fill={day ? '#6f5a48' : '#151216'} />
+    {[...Array(n)].map((_, i) => { const x = random('hx' + i) * 1120 - 40, y0 = ridge(x) + 10, y = y0 + Math.pow(random('hy' + i), 0.8) * (1920 - y0);
+      const k = 0.5 + (y - top) / 1400, w = (60 + random('hw' + i) * 70) * k * s, h = (50 + random('hh' + i) * 60) * k * s, col = brick[i % 5];
+      const lit = !day && random('hl' + i) < 0.55 * lights;
+      return (<g key={i}><rect x={x} y={y - h} width={w} height={h} fill={col} stroke="#0c0c10" strokeWidth={2 * k} />
+        <rect x={x - 3} y={y - h - 6 * k} width={w + 6} height={8 * k} fill={day ? '#8a8f96' : '#2a2c32'} />
+        <rect x={x + w * 0.2} y={y - h * 0.7} width={w * 0.22} height={h * 0.28} fill={lit ? '#f4c862' : (day ? '#3a3f4a' : '#12141a')} opacity={lit ? 0.85 : 1} />
+        <rect x={x + w * 0.58} y={y - h * 0.7} width={w * 0.22} height={h * 0.28} fill={lit && i % 3 ? '#f4c862' : (day ? '#3a3f4a' : '#12141a')} opacity={0.85} /></g>); })}
+    {!day && <rect width="1080" height="1920" fill="#000" opacity={0.15} />}
+  </g>);
+};
+// Cable de acero (dos hilos) de (x0,y0) a (x1,y1)
+export const CableLine: React.FC<{x0: number; y0: number; x1: number; y1: number}> = ({x0, y0, x1, y1}) => (<SV>
+  <line x1={x0} y1={y0} x2={x1} y2={y1} stroke="#0d0e12" strokeWidth={9} /><line x1={x0} y1={y0 + 26} x2={x1} y2={y1 + 26} stroke="#0d0e12" strokeWidth={6} opacity={0.8} /></SV>);
+// Torre del cable (cercha de acero)
+export const Pylon: React.FC<{x: number; y: number; h: number}> = ({x, y, h}) => (<SV>
+  <path d={`M${x - h * 0.08} ${y} L${x - 14} ${y - h} L${x + 14} ${y - h} L${x + h * 0.08} ${y} Z`} fill="none" stroke="#1a1c22" strokeWidth={10} />
+  {[...Array(7)].map((_, i) => { const a = y - (h / 7) * i, b = y - (h / 7) * (i + 1), wa = h * 0.08 * (1 - i / 7) + 14 * i / 7, wb = h * 0.08 * (1 - (i + 1) / 7) + 14 * (i + 1) / 7;
+    return <path key={i} d={`M${x - wa} ${a} L${x + wb} ${b} M${x + wa} ${a} L${x - wb} ${b}`} stroke="#1a1c22" strokeWidth={5} />; })}
+  <rect x={x - 90} y={y - h - 20} width={180} height={22} fill="#1a1c22" /></SV>);
+// Cabina vista desde afuera. (x,y) = punto donde la pinza agarra el cable. sway en grados; light = luz interior; ghosts = siluetas en las ventanas
+export const Cabin: React.FC<{x: number; y: number; s?: number; sway?: number; light?: number; ghosts?: number; zombieWin?: number}> = ({x, y, s = 1, sway = 0, light = 1, ghosts = 0, zombieWin = 0}) => (
+  <svg viewBox="-220 -20 440 600" style={{position: 'absolute', left: x - 220 * s, top: y - 20 * s, width: 440 * s, height: 600 * s, overflow: 'visible',
+    transform: `rotate(${sway}deg)`, transformOrigin: `${220 * s}px ${20 * s}px`}}>
+    <rect x={-40} y={-14} width={80} height={36} rx={10} fill="#2a2c32" stroke="#0c0c10" strokeWidth={6} />
+    <path d="M0 20 L0 150 Q0 170 -20 180" stroke="#3a3d45" strokeWidth={22} fill="none" />
+    <rect x={-170} y={170} width={340} height={330} rx={40} fill="#dfe3e8" stroke="#0c0c10" strokeWidth={10} />
+    <rect x={-170} y={170} width={340} height={40} rx={20} fill="#2f7a4a" stroke="#0c0c10" strokeWidth={6} />
+    <rect x={-150} y={225} width={300} height={170} rx={18} fill={light > 0.3 ? '#3a3622' : '#11141b'} stroke="#0c0c10" strokeWidth={7} />
+    {light > 0.3 && <rect x={-150} y={225} width={300} height={170} rx={18} fill="#f3d98a" opacity={0.35 * light} />}
+    <line x1={0} y1={225} x2={0} y2={395} stroke="#0c0c10" strokeWidth={8} />
+    {ghosts > 0 && [-95, -35, 45, 100].map((gx, i) => <g key={i} opacity={ghosts}><circle cx={gx} cy={300} r={22} fill="#0c0c10" /><rect x={gx - 26} y={318} width={52} height={80} rx={20} fill="#0c0c10" /></g>)}
+    {zombieWin > 0 && <g opacity={zombieWin}><circle cx={-60} cy={300} r={34} fill="#7f9479" stroke="#0c0c10" strokeWidth={5} />
+      <circle cx={-72} cy={296} r={8} fill="#ff2a1a" /><circle cx={-48} cy={296} r={8} fill="#ff2a1a" /><rect x={-100} y={330} width={80} height={70} fill="#d9a521" /></g>}
+    <rect x={-170} y={410} width={340} height={14} fill="#2f7a4a" />
+    <rect x={-160} y={480} width={320} height={20} rx={10} fill="#9aa0aa" />
+  </svg>);
+// Interior de la cabina: ventanal con la ladera; sway = la vista se mece; light 0..1; red 0..1
+export const CabinInside: React.FC<{t: number; sky?: string; sway?: number; light?: number; red?: number; lights?: number}> = ({t, sky = 'day', sway = 0, light = 1, red = 0, lights = 1}) => (
+  <SV><Defs />
+    <clipPath id="cwin"><rect x={40} y={360} width={1000} height={700} rx={40} /></clipPath>
+    <rect width="1080" height="1920" fill="#2c313c" />
+    <g clipPath="url(#cwin)"><g transform={`rotate(${sway} 540 0) translate(0 ${-200 + 8 * sway})`}><Ladera t={t} sky={sky} top={760} lights={lights} n={130} /></g></g>
+    <rect x={40} y={360} width={1000} height={700} rx={40} fill="none" stroke="#14161b" strokeWidth={22} />
+    {[370, 710].map(x => <rect key={x} x={x - 12} y={360} width={24} height={700} fill="#14161b" />)}
+    <rect x={40} y={370} width={300} height={680} fill="#ffffff" opacity={0.04} />
+    <rect y="0" width="1080" height="340" fill="#c9ced6" /><rect y="300" width="1080" height="60" fill="#2f7a4a" />
+    <rect y="1060" width="1080" height="200" fill="#d7dbe1" />
+    <rect x={20} y={1150} width={1040} height={110} rx={20} fill="#2f4f7a" stroke="#0c0c10" strokeWidth={7} />
+    <rect y="1260" width="1080" height="660" fill="#50555e" />
+    {[...Array(40)].map((_, i) => <circle key={'d' + i} cx={(i * 97) % 1080} cy={1320 + ((i * 53) % 560)} r={4} fill="#3b3f47" />)}
+    <rect x={480} y={0} width={120} height={60} fill="#9aa0aa" />
+    <Tubes t={t} light={light} y={150} n={3} />
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.2 * red} />}
+    <rect width="1080" height="1920" fill="#000" opacity={0.62 * (1 - light)} />
+  </SV>);
+// Lo que se ve por la puerta abierta: el vacío y el barrio muy abajo
+export const VoidOutside: React.FC<{t: number; sky?: string; lights?: number}> = ({t, sky = 'day', lights = 1}) => (<SV><Defs />
+  <Ladera t={t} sky={sky} top={1050} lights={lights} n={200} s={0.6} />
+  <line x1={-50} y1={300} x2={1130} y2={210} stroke="#0d0e12" strokeWidth={8} /><line x1={-50} y1={326} x2={1130} y2={236} stroke="#0d0e12" strokeWidth={5} opacity={0.8} /></SV>);
+// Marco de la puerta de la cabina (va encima). open 0..1
+export const CabinDoorFrame: React.FC<{t: number; open?: number; light?: number}> = ({t, open = 0, light = 1}) => {
+  const L = 250, R = 830, T = 360, B = 1500, m = 540, d = open * 290;
+  return (<SV><Defs />
+    <path fillRule="evenodd" d={`M0 0H1080V1920H0Z M${L} ${T}H${R}V${B}H${L}Z`} fill="#2c313c" />
+    <rect width="1080" height="300" fill="#c9ced6" /><rect y="300" width="1080" height="60" fill="#2f7a4a" />
+    <rect y={B} width="1080" height={1920 - B} fill="#50555e" /><rect y={B} width="1080" height="14" fill="#e6c840" opacity={0.75} />
+    <rect x={0} y={360} width={L} height={1140} fill="#d7dbe1" /><rect x={R} y={360} width={1080 - R} height={1140} fill="#d7dbe1" />
+    {[[L - d, m - d], [m + d, R + d]].map(([a, b], i) => (<g key={i}>
+      <rect x={a} y={T} width={b - a} height={B - T} fill="#9ec4e0" opacity={0.14} stroke="#14161b" strokeWidth={18} />
+      <line x1={a + 40} y1={T + 300} x2={a + 160} y2={T + 120} stroke="#ffffff" strokeWidth={10} opacity={0.12} /></g>))}
+    <rect x={0} y={360} width={L} height={1140} fill="#d7dbe1" /><rect x={R} y={360} width={1080 - R} height={1140} fill="#d7dbe1" />
+    <rect x={L - 24} y={T - 24} width={R - L + 48} height={24} fill="#14161b" />
+    <rect x={L - 24} y={T - 24} width={24} height={B - T + 24} fill="#14161b" /><rect x={R} y={T - 24} width={24} height={B - T + 24} fill="#14161b" />
+    <Tubes t={t} light={light} y={130} n={3} />
+    <rect width="1080" height="1920" fill="#000" opacity={0.6 * (1 - light)} />
+  </SV>);
+};
+// Calle del barrio (escaleras y fachadas de ladrillo) con el cable pasando por encima
+export const Barrio: React.FC<{t: number; sky?: string; cabinX?: number}> = ({t, sky = 'dusk', cabinX = 700}) => { const c = SKY[sky] || SKY.night;
+  return (<SV><Defs />
+    <defs><linearGradient id={`bs-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#bs-${sky})`} />
+    <line x1={-50} y1={330} x2={1130} y2={210} stroke="#0d0e12" strokeWidth={6} />
+    <g transform={`translate(${cabinX} ${330 - (cabinX + 50) * 120 / 1180}) scale(0.32)`}>
+      <rect x={-40} y={-14} width={80} height={36} rx={10} fill="#2a2c32" /><rect x={-11} y={20} width={22} height={150} fill="#3a3d45" />
+      <rect x={-170} y={170} width={340} height={330} rx={40} fill="#cfd4da" stroke="#0c0c10" strokeWidth={14} /><rect x={-150} y={225} width={300} height={170} rx={18} fill="#11141b" /></g>
+    {[[0, 380], [700, 380]].map(([x0, w], s) => [...Array(4)].map((_, k) => { const y = 620 + k * 170, x = s ? x0 + k * 10 : x0 - k * 10;
+      return (<g key={s + '-' + k}><rect x={x} y={y} width={w} height={180} fill={['#a04a30', '#b5583a', '#8e3e28', '#c46a48'][(k + s) % 4]} stroke="#0c0c10" strokeWidth={6} />
+        {[0, 1, 2].map(j => <rect key={j} x={x + 40 + j * 110} y={y + 50} width={60} height={70} fill={(j + k + s) % 2 ? '#f4c862' : '#14161b'} opacity={0.85} stroke="#0c0c10" strokeWidth={4} />)}
+        {[...Array(8)].map((_, j) => <line key={'l' + j} x1={x} y1={y + 20 + j * 20} x2={x + w} y2={y + 20 + j * 20} stroke="#0c0c10" strokeWidth={1.5} opacity={0.35} />)}</g>); }))}
+    <path d="M380 1260 L700 1260 L1080 1920 L0 1920 Z" fill="#3a3a40" />
+    {[...Array(9)].map((_, i) => { const y = 1280 + i * 70, k = (y - 1260) / 660; return <line key={i} x1={380 - 380 * k} y1={y} x2={700 + 380 * k} y2={y} stroke="#24242a" strokeWidth={8} />; })}
+    <rect y="1250" width="1080" height="16" fill="#5a5e66" />
+  </SV>); };
+// Estación del Metrocable (techo inclinado, rueda grande, andén con borde amarillo)
+export const Estacion: React.FC<{t: number; sky?: string; light?: number; wheel?: number}> = ({t, sky = 'dawn', light = 1, wheel = 0}) => { const c = SKY[sky] || SKY.night;
+  return (<SV><Defs />
+    <defs><linearGradient id={`es-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#es-${sky})`} />
+    <path d="M-40 520 L1120 380 L1120 470 L-40 620 Z" fill="#3a3f4a" stroke="#0c0c10" strokeWidth={8} />
+    <g transform={`rotate(${wheel * 120} 540 640)`}><circle cx={540} cy={640} r={260} fill="none" stroke="#1d2027" strokeWidth={28} />
+      {[0, 1, 2, 3, 4, 5].map(i => <line key={i} x1={540} y1={640} x2={540 + 260 * Math.cos(i * 1.047)} y2={640 + 260 * Math.sin(i * 1.047)} stroke="#1d2027" strokeWidth={12} />)}</g>
+    {[60, 330, 750, 1010].map(x => <rect key={x} x={x - 18} y={540} width={36} height={720} fill="#2a2e36" stroke="#0c0c10" strokeWidth={5} />)}
+    <rect x={0} y={1000} width={1080} height={260} fill="#2f7a4a" opacity={0.85} />
+    <rect y="1250" width="1080" height="670" fill="#5c6069" /><rect y="1250" width="1080" height="22" fill="#e6c840" />
+    <Tubes t={t} light={light} y={740} n={3} />
+    <rect width="1080" height="1920" fill="#000" opacity={0.55 * (1 - light)} />
+  </SV>); };
