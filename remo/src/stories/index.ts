@@ -2,4 +2,5 @@
 import {ZOMBI_SUPER} from './zombi_super';
 import {ZOMBI_TRANSMI} from './zombi_transmi';
 import {ZOMBI_METROCABLE} from './zombi_metrocable';
-export const STORIES = {zombi_super: ZOMBI_SUPER, zombi_transmi: ZOMBI_TRANSMI, zombi_metrocable: ZOMBI_METROCABLE};
+import {ZOMBI_CENTROCOMERCIAL} from './zombi_centrocomercial';
+export const STORIES = {zombi_super: ZOMBI_SUPER, zombi_transmi: ZOMBI_TRANSMI, zombi_metrocable: ZOMBI_METROCABLE, zombi_centrocomercial: ZOMBI_CENTROCOMERCIAL};

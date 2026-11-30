@@ -394,3 +394,198 @@ export const Estacion: React.FC<{t: number; sky?: string; light?: number; wheel?
     <Tubes t={t} light={light} y={740} n={3} />
     <rect width="1080" height="1920" fill="#000" opacity={0.55 * (1 - light)} />
   </SV>); };
+
+// ---------- Centro comercial en diciembre (historia zombi_centrocomercial) ----------
+const XMAS = ['#ff3b3b', '#ffd23a', '#3bd16f', '#4aa8ff', '#ff7ad9'];
+// Guirnalda de bombillos de colores entre (x0,y0) y (x1,y1). off 0..1 = fracción apagada (de izquierda a derecha)
+export const Garland: React.FC<{t: number; x0: number; y0: number; x1: number; y1: number; sag?: number; n?: number; off?: number; light?: number}> = ({t, x0, y0, x1, y1, sag = 60, n = 16, off = 0, light = 1}) => {
+  const P = (u: number) => [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + sag * 4 * u * (1 - u)];
+  return (<g><path d={`M${x0} ${y0} Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + sag * 2} ${x1} ${y1}`} stroke="#14120f" strokeWidth={4} fill="none" />
+    {[...Array(n)].map((_, i) => { const u = (i + 0.5) / n, [x, y] = P(u); const on = u >= off ? 1 : 0; const tw = 0.7 + 0.3 * Math.sin(t * 4 + i * 1.7);
+      const c = XMAS[i % 5];
+      return (<g key={i}><circle cx={x} cy={y + 12} r={26} fill={c} opacity={0.32 * on * tw * light} /><ellipse cx={x} cy={y + 10} rx={8} ry={11} fill={on ? c : '#2a2a2e'} opacity={on ? 0.6 + 0.4 * tw * light : 1} />
+        <rect x={x - 4} y={y - 4} width={8} height={7} fill="#3a3a3a" /></g>); })}</g>);
+};
+// Árbol de Navidad (base en x,y; h = alto). fall 0..1 = se cae hacia la derecha
+export const XmasTree: React.FC<{t: number; x: number; y: number; h?: number; fall?: number; light?: number}> = ({t, x, y, h = 900, fall = 0, light = 1}) => {
+  const w = h * 0.62;
+  return (<g transform={`rotate(${78 * fall * fall} ${x} ${y})`}>
+    <rect x={x - h * 0.05} y={y - h * 0.12} width={h * 0.1} height={h * 0.12} fill="#5a3a22" stroke="#0c0c10" strokeWidth={6} />
+    {[0, 1, 2].map(k => { const top = y - h * (0.42 + k * 0.27) - h * 0.15, bot = y - h * 0.1 - k * h * 0.27, ww = w * (1 - k * 0.24) / 2;
+      return <path key={k} d={`M${x} ${top} L${x + ww} ${bot} Q${x} ${bot + 30} ${x - ww} ${bot} Z`} fill={['#1d5a34', '#227040', '#2a8048'][k]} stroke="#0c0c10" strokeWidth={7} />; })}
+    {[...Array(26)].map((_, i) => { const v = random('tv' + i), u = random('tu' + i) - 0.5, yy = y - h * 0.12 - v * h * 0.75, ww = w * 0.45 * (1 - v * 0.85);
+      const c = XMAS[i % 5], tw = 0.6 + 0.4 * Math.sin(t * 5 + i * 2.1);
+      return (<g key={i}><circle cx={x + u * 2 * ww} cy={yy} r={h * 0.04} fill={c} opacity={0.3 * tw * light} /><circle cx={x + u * 2 * ww} cy={yy} r={h * 0.016} fill={c} /></g>); })}
+    <path d={`M${x} ${y - h * 1.02} l${h * 0.03} ${h * 0.06} l${h * 0.065} ${h * 0.005} l${-h * 0.05} ${h * 0.04} l${h * 0.02} ${h * 0.065} l${-h * 0.065} ${-h * 0.04} l${-h * 0.065} ${h * 0.04} l${h * 0.02} ${-h * 0.065} l${-h * 0.05} ${-h * 0.04} l${h * 0.065} ${-h * 0.005} Z`}
+      fill="#ffd23a" stroke="#0c0c10" strokeWidth={5} />
+    {[[-0.28, '#c8202a'], [0.18, '#4aa8ff'], [0.34, '#3bd16f'], [-0.08, '#ffd23a']].map(([dx, c], i) => (<g key={'g' + i}>
+      <rect x={x + (dx as number) * h - h * 0.06} y={y - h * (0.1 + (i % 2) * 0.02)} width={h * 0.12} height={h * (0.1 + (i % 2) * 0.02)} fill={c as string} stroke="#0c0c10" strokeWidth={5} />
+      <rect x={x + (dx as number) * h - h * 0.01} y={y - h * (0.1 + (i % 2) * 0.02)} width={h * 0.02} height={h * (0.1 + (i % 2) * 0.02)} fill="#f4f1ea" /></g>))}
+  </g>);
+};
+// Atrio del centro comercial: dos pisos de vitrinas, guirnaldas, piso brillante. tree = x del árbol (o -1); esc = escalera eléctrica
+export const ESC = (u: number): [number, number] => [150 + 700 * u, 1560 - 770 * u];   // punto sobre la escalera (u 0..1)
+export const Mall: React.FC<{t: number; light?: number; red?: number; tree?: number; fall?: number; esc?: boolean; off?: number}> = ({t, light = 1, red = 0, tree = -1, fall = 0, esc = false, off = 0}) => {
+  const win = ['#ffcf7a', '#9ad8ff', '#ff9ab8', '#b8ffa0', '#ffe08a', '#c9a8ff'];
+  const shop = (x: number, y: number, w: number, h: number, i: number) => (<g key={'s' + x + y}>
+    <rect x={x} y={y} width={w} height={h} fill="#141118" stroke="#0c0c10" strokeWidth={6} />
+    <rect x={x + 14} y={y + 64} width={w - 28} height={h - 78} fill={win[i % 6]} opacity={0.12 + 0.3 * light} />
+    <rect x={x} y={y} width={w} height={50} fill={['#7a1f2a', '#1f4a7a', '#2a6a3a', '#6a3a7a', '#8a5a1a', '#1f6a6a'][i % 6]} stroke="#0c0c10" strokeWidth={5} />
+    {[...Array(4)].map((_, k) => <rect key={k} x={x + 30 + k * (w - 60) / 4} y={y + h - 80 - (k % 2) * 50} width={(w - 60) / 4 - 16} height={60 + (k % 2) * 50} fill={XMAS[(i + k) % 5]} opacity={0.35 + 0.3 * light} stroke="#0c0c10" strokeWidth={3} />)}
+    <line x1={x + w / 2} y1={y + 64} x2={x + w / 2} y2={y + h} stroke="#0c0c10" strokeWidth={5} /></g>);
+  return (<SV><Defs />
+    <defs><linearGradient id="mallw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2e2634" /><stop offset="1" stopColor="#1a151e" /></linearGradient>
+      <linearGradient id="mallf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a5058" /><stop offset="1" stopColor="#1e1a20" /></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#mallw)" />
+    <rect x="0" y="0" width="1080" height="150" fill="#3a3540" /><rect x="0" y="150" width="1080" height="14" fill="#4a4552" />
+    {[0, 1, 2, 3].map(i => shop(-40 + i * 290, 330, 270, 380, i))}
+    <rect x="0" y="710" width="1080" height="80" fill="#3c3644" stroke="#0c0c10" strokeWidth={6} />
+    <rect x="0" y="640" width="1080" height="70" fill="#a8d0e0" opacity={0.18} />
+    {[...Array(12)].map((_, i) => <rect key={'r' + i} x={i * 96} y={640} width={6} height={70} fill="#8a8f99" />)}
+    <rect x="0" y="632" width="1080" height="10" fill="#c8ccd4" />
+    {[0, 1, 2].map(i => shop(30 + i * 350, 830, 320, 430, i + 4))}
+    {[0, 1, 2, 3].map(i => <rect key={'c' + i} x={-20 + i * 360} y={160} width={40} height={1100} fill="#3a3540" stroke="#0c0c10" strokeWidth={4} />)}
+    <rect y="1260" width="1080" height="660" fill="url(#mallf)" />
+    {[...Array(13)].map((_, i) => <line key={'f' + i} x1={i * 90 - 60} y1={1920} x2={540 + (i - 6) * 40} y2={1260} stroke="#2a252c" strokeWidth={3} />)}
+    {[1330, 1440, 1600, 1800].map(y => <line key={y} x1={0} y1={y} x2={1080} y2={y} stroke="#2a252c" strokeWidth={3} />)}
+    <Garland t={t} x0={-20} y0={180} x1={540} y1={200} sag={50} n={14} off={off} light={light} />
+    <Garland t={t} x0={540} y0={200} x1={1100} y1={180} sag={50} n={14} off={off} light={light} />
+    <Garland t={t} x0={-20} y0={790} x1={1100} y1={790} sag={45} n={26} off={off} light={light} />
+    {tree >= 0 && <XmasTree t={t} x={tree} y={1500} h={980} fall={fall} light={light} />}
+    {esc && <g>
+      <polygon points="40,1600 260,1600 960,830 760,830" fill="#2c2a32" stroke="#0c0c10" strokeWidth={8} />
+      {[...Array(18)].map((_, i) => { const u = i / 17, [a, b] = [40 + 720 * u, 1600 - 770 * u]; return <line key={i} x1={a} y1={b} x2={a + 220} y2={b} stroke="#55525c" strokeWidth={5} />; })}
+      <polygon points="0,1560 60,1560 760,790 700,790" fill="#9ad0e8" opacity={0.25} stroke="#c8ccd4" strokeWidth={4} />
+      <path d="M0 1520 L700 760" stroke="#0e0e12" strokeWidth={18} strokeLinecap="round" />
+      <polygon points="280,1640 330,1640 1030,870 980,870" fill="#9ad0e8" opacity={0.2} stroke="#c8ccd4" strokeWidth={4} />
+      <path d="M290 1610 L990 840" stroke="#0e0e12" strokeWidth={18} strokeLinecap="round" /></g>}
+    <ellipse cx="540" cy="1540" rx="520" ry="80" fill="#000" opacity={0.3} />
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+    <rect width="1080" height="1920" fill="#000" opacity={0.6 * (1 - light)} />
+  </SV>);
+};
+// Silla de Papá Noel con regalos (x = centro, y = piso)
+export const SantaThrone: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <svg viewBox="-300 -760 600 780" style={{position: 'absolute', left: x - 300 * s, top: y - 760 * s, width: 600 * s, height: 780 * s, overflow: 'visible'}}>
+    <path d="M-220 -330 L-220 -640 Q0 -800 220 -640 L220 -330 Z" fill="#a0141c" stroke="#0c0c10" strokeWidth={10} />
+    <path d="M-190 -350 L-190 -620 Q0 -750 190 -620 L190 -350 Z" fill="none" stroke="#e8b830" strokeWidth={10} />
+    <rect x={-260} y={-340} width={520} height={110} rx={20} fill="#b81a22" stroke="#0c0c10" strokeWidth={10} />
+    <rect x={-280} y={-460} width={70} height={340} rx={20} fill="#b81a22" stroke="#0c0c10" strokeWidth={10} />
+    <rect x={210} y={-460} width={70} height={340} rx={20} fill="#b81a22" stroke="#0c0c10" strokeWidth={10} />
+    <rect x={-240} y={-230} width={30} height={230} fill="#e8b830" stroke="#0c0c10" strokeWidth={6} /><rect x={210} y={-230} width={30} height={230} fill="#e8b830" stroke="#0c0c10" strokeWidth={6} />
+    {[[-250, '#2a8048', 120], [170, '#4aa8ff', 150], [260, '#ffd23a', 100]].map(([gx, c, gh], i) => (<g key={i}>
+      <rect x={(gx as number) - 60} y={-(gh as number)} width={120} height={gh as number} fill={c as string} stroke="#0c0c10" strokeWidth={6} />
+      <rect x={(gx as number) - 10} y={-(gh as number)} width={20} height={gh as number} fill="#c8202a" /></g>))}
+  </svg>);
+// Interior de la juguetería (estantes de peluches, balones y cajas)
+export const ToyStore: React.FC<{t: number; light?: number; red?: number}> = ({t, light = 1, red = 0}) => (<SV><Defs />
+  <rect width="1080" height="1920" fill="#3a2a40" />
+  {[...Array(8)].map((_, i) => <rect key={'st' + i} x={i * 140} y={0} width={70} height={1260} fill="#42304a" />)}
+  {[0, 1, 2, 3].map(r => (<g key={r}>
+    <rect x={20} y={470 + r * 200} width={1040} height={18} fill="#8a6a4a" stroke="#0c0c10" strokeWidth={4} />
+    {[...Array(9)].map((_, j) => { const x = 50 + j * 112, y = 470 + r * 200, k = (j + r * 3) % 4, c = XMAS[(j + r) % 5];
+      return k === 0 ? (<g key={j}><circle cx={x + 40} cy={y - 50} r={42} fill="#a0703e" stroke="#0c0c10" strokeWidth={5} />
+          <circle cx={x + 10} cy={y - 88} r={16} fill="#a0703e" stroke="#0c0c10" strokeWidth={4} /><circle cx={x + 70} cy={y - 88} r={16} fill="#a0703e" stroke="#0c0c10" strokeWidth={4} />
+          <circle cx={x + 28} cy={y - 58} r={5} fill="#0c0c10" /><circle cx={x + 52} cy={y - 58} r={5} fill="#0c0c10" /></g>)
+        : k === 1 ? <circle key={j} cx={x + 40} cy={y - 42} r={40} fill={c} stroke="#0c0c10" strokeWidth={5} />
+        : k === 2 ? (<g key={j}><rect x={x + 5} y={y - 130} width={75} height={130} fill={c} stroke="#0c0c10" strokeWidth={5} /><rect x={x + 18} y={y - 110} width={50} height={60} fill="#e8f0ff" opacity={0.6} /></g>)
+        : (<g key={j}><rect x={x + 10} y={y - 60} width={80} height={40} rx={10} fill={c} stroke="#0c0c10" strokeWidth={5} /><circle cx={x + 25} cy={y - 14} r={14} fill="#15161a" /><circle cx={x + 75} cy={y - 14} r={14} fill="#15161a" /></g>); })}</g>))}
+  <Garland t={t} x0={-20} y0={300} x1={1100} y1={300} sag={50} n={22} light={light} />
+  <rect y="1260" width="1080" height="660" fill="#2a2030" />
+  {[...Array(9)].map((_, i) => <line key={'fl' + i} x1={i * 135} y1={1260} x2={i * 135 - 200} y2={1920} stroke="#221a28" strokeWidth={4} />)}
+  <Tubes t={t} light={light * 0.8} y={140} n={3} />
+  {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+  <rect width="1080" height="1920" fill="#000" opacity={0.6 * (1 - light)} />
+</SV>);
+// Plazoleta de comidas: locales con toldos de colores y mesas
+export const FoodCourt: React.FC<{t: number; light?: number; red?: number}> = ({t, light = 1, red = 0}) => (<SV><Defs />
+  <rect width="1080" height="1920" fill="#241f28" />
+  {[0, 1, 2, 3].map(i => { const x = -30 + i * 285; return (<g key={i}>
+    <rect x={x} y={420} width={270} height={560} fill="#18141c" stroke="#0c0c10" strokeWidth={6} />
+    {[...Array(6)].map((_, k) => <path key={k} d={`M${x + k * 45} 420 l45 0 l0 70 q-22 26 -45 0 Z`} fill={k % 2 ? '#f4f1ea' : ['#c8202a', '#2a8048', '#e08a1a', '#1f6aa8'][i]} stroke="#0c0c10" strokeWidth={3} />)}
+    <rect x={x + 20} y={530} width={230} height={110} fill={['#ffcf7a', '#b8ffa0', '#ffb07a', '#9ad8ff'][i]} opacity={0.15 + 0.35 * light} />
+    {[0, 1, 2].map(k => <rect key={'m' + k} x={x + 34 + k * 72} y={548} width={58} height={74} fill="#0c0c10" opacity={0.35} />)}
+    <rect x={x} y={840} width={270} height={140} fill="#5a4a3a" stroke="#0c0c10" strokeWidth={6} /></g>); })}
+  <rect y="980" width="1080" height="940" fill="#3a343c" />
+  {[...Array(9)].map((_, i) => <line key={'fl' + i} x1={i * 135} y1={980} x2={(i - 4) * 260 + 540} y2={1920} stroke="#2c272e" strokeWidth={4} />)}
+  {[[140, 1120], [420, 1110], [700, 1120], [960, 1110]].map(([x, y], i) => (<g key={'t' + i}>
+    <rect x={x - 8} y={y} width={16} height={110} fill="#1a1a1e" /><ellipse cx={x} cy={y} rx={110} ry={26} fill="#c8ccd4" stroke="#0c0c10" strokeWidth={6} />
+    <rect x={x - 70} y={y - 14} width={40} height={14} fill="#e08a1a" /><circle cx={x + 40} cy={y - 8} r={14} fill="#f4f1ea" stroke="#0c0c10" strokeWidth={3} /></g>))}
+  <Garland t={t} x0={-20} y0={250} x1={1100} y1={250} sag={60} n={22} light={light} />
+  <Tubes t={t} light={light} y={130} n={3} />
+  {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+  <rect width="1080" height="1920" fill="#000" opacity={0.6 * (1 - light)} />
+</SV>);
+// Mesa de la plazoleta en primer plano (para poner delante de los personajes)
+export const FoodTable: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <svg viewBox="-200 -40 400 260" style={{position: 'absolute', left: x - 200 * s, top: y - 40 * s, width: 400 * s, height: 260 * s, overflow: 'visible'}}>
+    <rect x={-12} y={0} width={24} height={210} fill="#1a1a1e" /><ellipse cx={0} cy={210} rx={80} ry={14} fill="#1a1a1e" />
+    <ellipse cx={0} cy={0} rx={190} ry={40} fill="#c8ccd4" stroke="#0c0c10" strokeWidth={8} />
+    <rect x={-120} y={-24} width={70} height={22} fill="#e08a1a" stroke="#0c0c10" strokeWidth={4} /><circle cx={70} cy={-12} r={22} fill="#f4f1ea" stroke="#0c0c10" strokeWidth={4} />
+  </svg>);
+// Cerros orientales de Bogotá + ciudad (fondo de la terraza)
+const Cerros: React.FC<{sky: string; top: number}> = ({sky, top}) => { const c = SKY[sky] || SKY.night;
+  return (<g><defs><linearGradient id={`cs-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#cs-${sky})`} />
+    <path d={`M-20 ${top} Q150 ${top - 260} 330 ${top - 330} Q420 ${top - 360} 470 ${top - 300} Q620 ${top - 120} 800 ${top - 220} Q960 ${top - 300} 1100 ${top - 120} V1920 H-20 Z`} fill="#26323a" />
+    <rect x={318} y={top - 372} width={26} height={44} fill="#e8e4da" /><path d={`M312 ${top - 372} l19 -24 l19 24 Z`} fill="#e8e4da" />
+    {[...Array(14)].map((_, i) => { const h = 90 + ((i * 131) % 220); return <rect key={i} x={i * 80 - 20} y={top + 120 - h} width={70} height={h + 200} fill="#141a22" />; })}
+    {[...Array(30)].map((_, i) => <rect key={'w' + i} x={(i * 37) % 1080} y={top + 20 + ((i * 53) % 120)} width={10} height={12} fill="#f0c060" opacity={sky === 'day' ? 0 : 0.35} />)}</g>); };
+// Terraza del parqueadero al amanecer (cerros de Bogotá al fondo)
+export const Rooftop: React.FC<{t: number; sky?: string}> = ({t, sky = 'dawn'}) => (<SV><Defs />
+  <Cerros sky={sky} top={1000} />
+  <rect y="1120" width="1080" height="800" fill="#4a4b50" />
+  <rect y="1100" width="1080" height="40" fill="#6a6b70" stroke="#0c0c10" strokeWidth={5} />
+  {[0, 1, 2, 3, 4].map(i => <line key={i} x1={i * 270 - 60} y1={1140} x2={i * 330 - 200} y2={1920} stroke="#e6c840" strokeWidth={10} opacity={0.6} />)}
+  <ellipse cx={600} cy={1560} rx={360} ry={90} fill="none" stroke="#e8e8e8" strokeWidth={14} opacity={0.6} />
+</SV>);
+// Helicóptero del ejército (x,y = centro de los patines). door = puerta abierta
+export const Helicopter: React.FC<{t: number; x: number; y: number; s?: number; rot?: number}> = ({t, x, y, s = 1, rot = 0}) => {
+  const r = Math.cos(t * 38);
+  return (<svg viewBox="-520 -360 1040 380" style={{position: 'absolute', left: x - 520 * s, top: y - 360 * s, width: 1040 * s, height: 380 * s, overflow: 'visible',
+    transform: `rotate(${rot}deg)`, transformOrigin: '50% 100%'}}>
+    <path d="M120 -170 L500 -200 L510 -170 L140 -120 Z" fill="#3e4c30" stroke="#0c0c10" strokeWidth={8} />
+    <ellipse cx={500} cy={-200} rx={14} ry={70 * Math.abs(Math.sin(t * 40)) + 10} fill="#2a2c32" opacity={0.7} />
+    <path d="M-330 -90 Q-360 -260 -160 -280 L120 -280 Q230 -270 240 -170 L230 -80 Q200 -40 120 -40 L-250 -40 Q-320 -50 -330 -90 Z" fill="#4a5a3a" stroke="#0c0c10" strokeWidth={10} />
+    <path d="M-320 -110 Q-330 -230 -200 -250 L-150 -250 L-150 -120 Z" fill="#9ab0c8" stroke="#0c0c10" strokeWidth={7} />
+    <rect x={-100} y={-250} width={210} height={190} fill="#121418" stroke="#0c0c10" strokeWidth={7} />
+    <rect x={-20} y={-320} width={60} height={40} fill="#3a4a2c" stroke="#0c0c10" strokeWidth={6} />
+    <line x1={-280} y1={0} x2={220} y2={0} stroke="#1a1a1e" strokeWidth={14} strokeLinecap="round" />
+    {[-180, 120].map(k => <line key={k} x1={k} y1={-40} x2={k - 20} y2={0} stroke="#1a1a1e" strokeWidth={10} />)}
+    <ellipse cx={10} cy={-325} rx={480} ry={22} fill="#1a1a1e" opacity={0.25} />
+    <line x1={10 - 480 * r} y1={-325} x2={10 + 480 * r} y2={-325} stroke="#1a1a1e" strokeWidth={14} strokeLinecap="round" />
+    <line x1={10 - 200 * Math.sin(t * 38)} y1={-330} x2={10 + 200 * Math.sin(t * 38)} y2={-320} stroke="#1a1a1e" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+  </svg>);
+};
+// Fachada del centro comercial vista desde el helicóptero; off 0..1 = luces de Navidad que se apagan
+export const MallOutside: React.FC<{t: number; sky?: string; off?: number; top?: number}> = ({t, sky = 'dawn', off = 0, top = 800}) => (<SV><Defs />
+  <Cerros sky={sky} top={top - 150} />
+  <rect x={-20} y={top} width={1120} height={1920 - top} fill="#2a2830" />
+  <rect x={-20} y={top} width={1120} height={40} fill="#3a3842" stroke="#0c0c10" strokeWidth={6} />
+  {[0, 1, 2].map(r => [...Array(6)].map((_, i) => <rect key={r + '-' + i} x={30 + i * 175} y={top + 90 + r * 190} width={140} height={130} fill="#141218" stroke="#0c0c10" strokeWidth={4} />))}
+  <rect x={340} y={top + 680} width={400} height={1920} fill="#101014" stroke="#0c0c10" strokeWidth={8} />
+  {[0, 1, 2, 3].map(r => <Garland key={r} t={t} x0={-20} y0={top + 60 + r * 190} x1={1100} y1={top + 60 + r * 190} sag={40} n={22} off={clamp01(off * 1.6 - r * 0.2)} />)}
+  <XmasTree t={t} x={540} y={top + 660} h={420} light={1 - off} />
+</SV>);
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+// Extintor rojo (x,y = boquilla). spray 0..1 = chorro blanco
+export const Extinguisher: React.FC<{x: number; y: number; s?: number; spray?: number; t: number}> = ({x, y, s = 1, spray = 0, t}) => (
+  <svg viewBox="-60 -40 700 300" style={{position: 'absolute', left: x - 60 * s, top: y - 40 * s, width: 700 * s, height: 300 * s, overflow: 'visible'}}>
+    {spray > 0 && [...Array(9)].map((_, i) => <circle key={i} cx={40 + i * 60 * spray + Math.sin(t * 9 + i) * 8} cy={Math.sin(t * 7 + i * 2) * 14 * spray} r={(20 + i * 14) * spray} fill="#f4f6f8" opacity={0.7 - i * 0.05} />)}
+    <rect x={-40} y={20} width={60} height={200} rx={24} fill="#c8202a" stroke="#0c0c10" strokeWidth={7} />
+    <rect x={-30} y={0} width={40} height={30} fill="#2a2a2e" /><path d="M-10 10 Q20 -20 30 0" stroke="#1a1a1e" strokeWidth={10} fill="none" />
+  </svg>);
+// Nube blanca del extintor que lo cubre todo (k 0..1)
+export const PowderCloud: React.FC<{t: number; k: number; x?: number; y?: number}> = ({t, k, x = 640, y = 1150}) => (<SV>
+  {[...Array(16)].map((_, i) => { const a = random('pc' + i) * 6.28, d = random('pd' + i) * 380 * k;
+    return <circle key={i} cx={x + Math.cos(a) * d + Math.sin(t * 2 + i) * 20} cy={y + Math.sin(a) * d * 0.7} r={(120 + random('pr' + i) * 160) * k} fill="#eef0f3" opacity={0.75} />; })}
+</SV>);
+// Radio de vigilante (x,y = centro). talk = ondas
+export const Radio: React.FC<{x: number; y: number; s?: number; talk?: number; t: number}> = ({x, y, s = 1, talk = 0, t}) => (
+  <svg viewBox="-160 -260 320 420" style={{position: 'absolute', left: x - 160 * s, top: y - 260 * s, width: 320 * s, height: 420 * s, overflow: 'visible'}}>
+    {talk > 0 && [0, 1, 2].map(i => { const p = ((t * 1.5 + i / 3) % 1); return <path key={i} d={`M${70 + p * 60} ${-190 - p * 40} q${30 + p * 40} ${40} 0 ${90 + p * 60}`} stroke="#7aff9a" strokeWidth={8} fill="none" opacity={talk * (1 - p)} />; })}
+    <rect x={20} y={-250} width={16} height={110} fill="#1a1a1e" />
+    <rect x={-60} y={-150} width={120} height={280} rx={18} fill="#22252c" stroke="#0c0c10" strokeWidth={8} />
+    <rect x={-40} y={-120} width={80} height={60} fill="#3a6a4a" /><circle cx={-30} cy={-160} r={9} fill={talk > 0 && Math.sin(t * 10) > 0 ? '#7aff9a' : '#2a4a2a'} />
+    {[0, 1, 2, 3].map(i => <line key={i} x1={-40} y1={-20 + i * 26} x2={40} y2={-20 + i * 26} stroke="#0c0c10" strokeWidth={6} />)}
+  </svg>);

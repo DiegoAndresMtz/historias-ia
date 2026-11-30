@@ -20,11 +20,12 @@ export const wordTime = (tl: TL, scene: string, tok: string) => {
 
 // ---------- personajes ----------
 type CharProps = {x: number; y: number; h: number; pose?: string; face?: string; hair?: string; skin?: string; clothes?: string;
-  flip?: boolean; zombie?: boolean; walk?: number; t: number; seed?: number; tilt?: number; accessory?: string; facialHair?: string; dim?: number};
+  flip?: boolean; zombie?: boolean; walk?: number; t: number; seed?: number; tilt?: number; accessory?: string; facialHair?: string; dim?: number;
+  over?: React.ReactNode; zclothes?: string};   // over: dibujo SVG encima (coordenadas del viewBox -150 0 1300 2850); zclothes: ropa del zombi
 const VB = {x: '-150', y: '0', width: '1300', height: '2850'} as any;
 const ASPECT = 1300 / 2850;
 export const Char: React.FC<CharProps> = ({x, y, h, pose = 'ShirtPantsBW', face = 'Calm', hair = 'Short', skin = '#c68a62', clothes = '#3b4a6b',
-  flip = false, zombie = false, walk = 0, t, seed = 0, tilt = 0, accessory = 'None', facialHair = 'None', dim = 0}) => {
+  flip = false, zombie = false, walk = 0, t, seed = 0, tilt = 0, accessory = 'None', facialHair = 'None', dim = 0, over, zclothes}) => {
   const w = h * ASPECT;
   const ph = t * 8 + seed;
   const bob = -Math.abs(Math.sin(ph)) * h * 0.018 * walk;
@@ -34,7 +35,7 @@ export const Char: React.FC<CharProps> = ({x, y, h, pose = 'ShirtPantsBW', face 
     const j = Math.sin(t * 23 + seed) * Math.sin(t * 2.7 + seed * 3);
     rot += 6 + 4 * j; jx = 6 * Math.sin(t * 17 + seed);
   }
-  const zs = zombie ? '#7f9479' : skin, zc = zombie ? '#4f5a4c' : clothes;
+  const zs = zombie ? '#7f9479' : skin, zc = zombie ? (zclothes || '#4f5a4c') : clothes;
   const st = '#0c0c10';
   const filt = `drop-shadow(0 ${h * 0.02}px ${h * 0.03}px rgba(0,0,0,.55)) brightness(${1 - dim})`;
   return (
@@ -45,6 +46,7 @@ export const Char: React.FC<CharProps> = ({x, y, h, pose = 'ShirtPantsBW', face 
       <Peep viewBox={VB} style={{position: 'absolute', width: w, height: h}} face={(zombie ? 'Blank' : face) as any}
         hair={hair as any} accessory={accessory as any} facialHair={facialHair as any} strokeColor={st} backgroundColor={zs} />
       {zombie && <ZombieFace w={w} h={h} t={t} seed={seed} />}
+      {over && <svg viewBox="-150 0 1300 2850" style={{position: 'absolute', left: 0, top: 0, width: w, height: h, overflow: 'visible'}}>{over}</svg>}
     </div>);
 };
 
@@ -70,8 +72,19 @@ const ZombieFace: React.FC<{w: number; h: number; t: number; seed: number}> = ({
     </svg>);
 };
 
+// Gorro de Papá Noel para Char (over={SANTA_HAT}); barba sucia para el zombi (over={SANTA_ZOMBIE})
+export const SANTA_HAT = (<g>
+  <path d="M390 215 Q420 40 600 30 Q760 30 830 170 L790 190 Q730 100 660 120 Q720 170 705 225 Z" fill="#c8202a" stroke="#0c0c10" strokeWidth={10} />
+  <rect x={370} y={190} width={350} height={70} rx={35} fill="#f4f1ea" stroke="#0c0c10" strokeWidth={10} />
+  <circle cx={820} cy={190} r={42} fill="#f4f1ea" stroke="#0c0c10" strokeWidth={10} /></g>);
+export const SANTA_ZOMBIE = (<g>{SANTA_HAT}
+  <path d="M400 390 Q395 560 470 650 Q540 720 610 650 Q690 560 680 390 Q640 470 620 470 L620 440 Q540 500 470 440 L460 470 Q430 460 400 390 Z" fill="#d8d2c2" stroke="#0c0c10" strokeWidth={9} />
+  <path d="M520 480 q10 90 -10 170 M585 470 q-6 60 4 120" stroke="#8a0000" strokeWidth={14} fill="none" opacity={0.9} />
+  <path d="M500 400 Q560 370 625 395 L615 455 Q560 480 505 452 Z" fill="#1a0505" stroke="#0c0c10" strokeWidth={8} />
+  {[0, 1, 2, 3, 4].map(k => <path key={k} d={`M${512 + k * 22} 398 l10 22 l10 -22`} fill="#e8dfc0" />)}</g>);
+
 // Primer plano de zombi (pantalla completa)
-export const ZombieCloseup: React.FC<{t: number; k?: number; scale?: number}> = ({t, k = 1, scale = 1}) => {
+export const ZombieCloseup: React.FC<{t: number; k?: number; scale?: number; santa?: boolean; hair?: string}> = ({t, k = 1, scale = 1, santa = false, hair}) => {
   const sh = Math.sin(t * 41) * 6 * k;
   const fl = 0.8 + 0.2 * Math.sin(t * 17);
   return (
@@ -96,6 +109,15 @@ export const ZombieCloseup: React.FC<{t: number; k?: number; scale?: number}> = 
         {[...Array(9)].map((_, i) => <path key={'t' + i} d={`M${330 + i * 50} ${1110 - Math.sin(i / 8 * 3.14) * 50} l25 70 l25 -70`} fill="#e6dcbc" />)}
         {[...Array(8)].map((_, i) => <path key={'b' + i} d={`M${360 + i * 48} ${1370 - Math.sin(i / 7 * 3.14) * 20} l22 -60 l22 60`} fill="#d4c8a0" />)}
         <path d="M470 1395 q10 120 -10 230 M610 1390 q-6 90 8 170" stroke="#7a0000" strokeWidth="18" fill="none" />
+        {hair && <path d="M110 1500 Q60 700 200 420 Q380 200 540 240 Q720 200 880 420 Q1020 700 970 1500 L900 1500 Q930 900 820 560 Q700 420 540 430 Q380 420 260 560 Q150 900 180 1500 Z" fill={hair} stroke="#0c0c10" strokeWidth="14" />}
+        {santa && <g>
+          <path d="M250 1180 Q200 1500 330 1720 Q540 1960 750 1720 Q880 1500 830 1180 Q800 1380 760 1400 Q540 1520 320 1400 Q280 1380 250 1180 Z" fill="#d8d2c2" stroke="#0c0c10" strokeWidth="14" />
+          {[...Array(7)].map((_, i) => <path key={'bb' + i} d={`M${360 + i * 60} 1480 q${10 - i * 3} 120 ${-6 + i * 2} 240`} stroke="#a8a294" strokeWidth="8" fill="none" />)}
+          <path d="M480 1420 q14 160 -6 330 M640 1410 q-8 120 10 240" stroke="#8a0000" strokeWidth="22" fill="none" />
+          <path d="M170 520 Q230 60 600 40 Q930 50 1020 360 L940 420 Q880 230 740 230 Q860 330 850 500 Z" fill="#c8202a" stroke="#0c0c10" strokeWidth="16" />
+          <rect x="130" y="440" width="820" height="150" rx="75" fill="#f4f1ea" stroke="#0c0c10" strokeWidth="16" />
+          <circle cx="990" cy="420" r="80" fill="#f4f1ea" stroke="#0c0c10" strokeWidth="16" />
+        </g>}
       </g>
     </svg>);
 };
