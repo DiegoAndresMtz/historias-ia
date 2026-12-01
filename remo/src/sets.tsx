@@ -235,11 +235,11 @@ export const Bundle: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 
     <path d="M-66 -14 q5 4 9 0 M-50 -16 q5 4 9 0" stroke="#0c0c10" strokeWidth={4} fill="none" />
   </svg>);
 // Bus articulado rojo visto de lado (va hacia la derecha)
-export const BusSide: React.FC<{x: number; y: number; s?: number; lights?: number; rot?: number}> = ({x, y, s = 1, lights = 1, rot = 0}) => (
+export const BusSide: React.FC<{x: number; y: number; s?: number; lights?: number; rot?: number; col?: string}> = ({x, y, s = 1, lights = 1, rot = 0, col = TM_RED}) => (
   <svg viewBox="-620 -330 1240 340" style={{position: 'absolute', left: x - 620 * s, top: y - 330 * s, width: 1240 * s, height: 340 * s, overflow: 'visible',
     transform: `rotate(${rot}deg)`, transformOrigin: '50% 100%'}}>
     {[[-600, -30], [30, 600]].map(([a, b], i) => (<g key={i}>
-      <rect x={a} y={-300} width={b - a} height={250} rx={i ? 40 : 24} fill={TM_RED} stroke="#0c0c10" strokeWidth={10} />
+      <rect x={a} y={-300} width={b - a} height={250} rx={i ? 40 : 24} fill={col} stroke="#0c0c10" strokeWidth={10} />
       <rect x={a + 20} y={-270} width={b - a - 40} height={100} rx={10} fill="#1d2633" stroke="#0c0c10" strokeWidth={6} />
       {[...Array(5)].map((_, k) => <rect key={k} x={a + 34 + k * ((b - a - 60) / 5)} y={-262} width={(b - a - 60) / 5 - 14} height={84} fill="#f3d98a" opacity={0.28 * lights} />)}
       <rect x={a + (b - a) / 2 - 50} y={-160} width={100} height={110} fill="#8a96a0" stroke="#0c0c10" strokeWidth={6} />
@@ -589,3 +589,160 @@ export const Radio: React.FC<{x: number; y: number; s?: number; talk?: number; t
     <rect x={-40} y={-120} width={80} height={60} fill="#3a6a4a" /><circle cx={-30} cy={-160} r={9} fill={talk > 0 && Math.sin(t * 10) > 0 ? '#7aff9a' : '#2a4a2a'} />
     {[0, 1, 2, 3].map(i => <line key={i} x1={-40} y1={-20 + i * 26} x2={40} y2={-20 + i * 26} stroke="#0c0c10" strokeWidth={6} />)}
   </svg>);
+
+// ---------- Estadio El Campín en la final (historia zombi_estadio) ----------
+const FANS = ['#1f4fa8', '#e8e8e8', '#c8202a', '#f2c230', '#1f4fa8', '#2a2d34'];
+// Torre de reflectores (x = centro, y = base del panel). on 0..1
+const Floodlight: React.FC<{t: number; x: number; y: number; on: number; s?: number}> = ({t, x, y, on, s = 1}) => (<g>
+  <rect x={x - 10 * s} y={y} width={20 * s} height={900 * s} fill="#15171d" />
+  <rect x={x - 110 * s} y={y - 120 * s} width={220 * s} height={130 * s} fill="#22252c" stroke="#0c0c10" strokeWidth={5} />
+  {[...Array(12)].map((_, i) => <circle key={i} cx={x - 80 * s + (i % 4) * 53 * s} cy={y - 90 * s + Math.floor(i / 4) * 38 * s} r={15 * s}
+    fill={on > 0.05 ? '#fffbe8' : '#3a3d45'} opacity={0.3 + 0.7 * on} />)}
+  {on > 0.05 && <><circle cx={x} cy={y - 55 * s} r={260 * s} fill="#fff6d0" opacity={0.22 * on} /><circle cx={x} cy={y - 55 * s} r={120 * s} fill="#ffffff" opacity={0.35 * on} /></>}
+</g>);
+// Tribunas llenas vistas de lejos (banda de puntos). panic = la gente se agita
+const Crowd: React.FC<{t: number; y0: number; y1: number; n: number; panic: number; light: number; red?: number}> = ({t, y0, y1, n, panic, light, red = 0}) => (<g>
+  <path d={`M-20 ${y0} Q540 ${y0 - 90} 1100 ${y0} L1100 ${y1} L-20 ${y1} Z`} fill="#1b1d24" />
+  {[...Array(7)].map((_, k) => <path key={k} d={`M-20 ${y0 + (y1 - y0) * k / 7 + 10} Q540 ${y0 - 90 + (y1 - y0 + 90) * k / 7 + 10} 1100 ${y0 + (y1 - y0) * k / 7 + 10}`} stroke="#2a2d36" strokeWidth={3} fill="none" />)}
+  {[...Array(n)].map((_, i) => { const u = random('cu' + i), v = random('cv' + i), x = -10 + u * 1100, top = y0 - 90 * 4 * u * (1 - u) + 14;
+    const y = top + v * (y1 - top - 10), jx = panic * Math.sin(t * (6 + random('cj' + i) * 9) + i) * 7, jy = panic * Math.cos(t * 8 + i) * 4 - (1 - panic) * Math.max(0, Math.sin(t * 6 + i)) * 3;
+    const zr = red > 0 && random('cz' + i) < 0.35 * red;
+    return <circle key={i} cx={x + jx} cy={y + jy} r={6 + v * 4} fill={zr ? '#7f9479' : FANS[i % 6]} opacity={0.35 + 0.55 * light} />; })}
+</g>);
+// Estadio: low=false → desde la tribuna (primer plano de gradas, cancha al fondo); low=true → a ras de la gramilla
+export const Stadium: React.FC<{t: number; light?: number; red?: number; low?: boolean; crowd?: number; panic?: number; sky?: string; zcrowd?: number}> = ({t, light = 1, red = 0, low = false, crowd = 1, panic = 0, sky = 'night', zcrowd = 0}) => {
+  const c = SKY[sky] || SKY.night, fy = low ? 900 : 760, gy = low ? 1060 : 980, n = Math.round(320 * crowd);
+  return (<SV><Defs />
+    <defs><linearGradient id={`st-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient>
+      <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1f6a34" /><stop offset="1" stopColor="#2f8a44" /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#st-${sky})`} />
+    <Floodlight t={t} x={90} y={low ? 300 : 230} on={light} s={0.9} /><Floodlight t={t} x={990} y={low ? 300 : 230} on={light} s={0.9} />
+    <Floodlight t={t} x={400} y={low ? 470 : 400} on={light} s={0.5} /><Floodlight t={t} x={690} y={low ? 470 : 400} on={light} s={0.5} />
+    {crowd > 0 ? <Crowd t={t} y0={fy - 330} y1={gy} n={n} panic={panic} light={0.4 + 0.6 * light} red={zcrowd} />
+      : <path d={`M-20 ${fy - 330} Q540 ${fy - 420} 1100 ${fy - 330} L1100 ${gy} L-20 ${gy} Z`} fill="#1b1d24" />}
+    <rect x={-20} y={gy - 30} width={1120} height={36} fill="#3a3f4a" stroke="#0c0c10" strokeWidth={4} />
+    {[...Array(6)].map((_, i) => <rect key={'ad' + i} x={-20 + i * 190} y={gy - 26} width={170} height={28} fill={['#1f4fa8', '#c8202a', '#f2c230'][i % 3]} opacity={0.35 + 0.5 * light} />)}
+    <rect y={gy} width="1080" height={1920 - gy} fill="url(#grass)" />
+    {[...Array(8)].map((_, i) => { const a = gy + (1920 - gy) * Math.pow(i / 8, 1.6), b = gy + (1920 - gy) * Math.pow((i + 0.5) / 8, 1.6);
+      return <rect key={'m' + i} y={a} width={1080} height={b - a} fill="#000" opacity={0.08} />; })}
+    <g stroke="#f4f6f0" strokeWidth={low ? 8 : 5} fill="none" opacity={0.85}>
+      <line x1={-20} y1={gy + 40} x2={1100} y2={gy + 40} />
+      <line x1={540} y1={gy + 40} x2={540} y2={1920} />
+      <ellipse cx={540} cy={gy + (low ? 360 : 300)} rx={low ? 330 : 240} ry={low ? 120 : 80} />
+    </g>
+    {!low && <g>
+      <rect y={1180} width="1080" height="740" fill="#3c3f47" />
+      {[0, 1, 2, 3, 4].map(k => <g key={k}><rect y={1180 + k * 150} width="1080" height={22} fill="#565a63" /><rect y={1202 + k * 150} width="1080" height={128} fill={k % 2 ? '#34373f' : '#3c3f47'} /></g>)}
+      {[...Array(14)].map((_, i) => <rect key={'sd' + i} x={i * 80 + 10} y={1215 + (i % 5) * 150} width={56} height={36} rx={8} fill="#1f4fa8" opacity={0.55} />)}
+    </g>}
+    {light > 0.05 && <polygon points={`90,${low ? 250 : 180} -200,1920 500,1920`} fill="#fff6d0" opacity={0.05 * light} />}
+    {light > 0.05 && <polygon points={`990,${low ? 250 : 180} 580,1920 1280,1920`} fill="#fff6d0" opacity={0.05 * light} />}
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+    <rect width="1080" height="1920" fill="#000" opacity={0.5 * (1 - Math.max(light, sky === 'night' ? 0 : 0.6))} />
+  </SV>);
+};
+// Túnel de los camerinos (concreto, bombillos, al fondo la boca a la cancha). glow = luz/verde del fondo
+export const Tunnel: React.FC<{t: number; light?: number; red?: number; glow?: number; shapes?: number}> = ({t, light = 1, red = 0, glow = 1, shapes = 0}) => (<SV><Defs />
+  <rect width="1080" height="1920" fill="#22242a" />
+  <polygon points="0,0 1080,0 700,760 380,760" fill="#2c2e35" /><polygon points="0,1920 1080,1920 700,1180 380,1180" fill="#3a3c42" />
+  <polygon points="0,0 380,760 380,1180 0,1920" fill="#1b1d22" /><polygon points="1080,0 700,760 700,1180 1080,1920" fill="#1b1d22" />
+  <rect x={380} y={760} width={320} height={420} fill={`rgb(${120 + 100 * glow},${170 + 70 * glow},${130 + 80 * glow})`} />
+  <rect x={380} y={1080} width={320} height={100} fill="#2f8a44" />
+  {shapes > 0 && [...Array(5)].map((_, i) => <g key={i} opacity={shapes}><circle cx={420 + i * 60} cy={1000 + (i % 2) * 14} r={18} fill="#0c0c10" />
+    <rect x={404 + i * 60} y={1016 + (i % 2) * 14} width={32} height={80} rx={12} fill="#0c0c10" transform={`rotate(${8 * Math.sin(t * 5 + i)} ${420 + i * 60} 1060)`} /></g>)}
+  {[...Array(10)].map((_, i) => { const k = i / 10, y = 1180 + (1920 - 1180) * k * k; return <line key={i} x1={380 - 380 * k * k} y1={y} x2={700 + 380 * k * k} y2={y} stroke="#2d2f35" strokeWidth={4} />; })}
+  {[0.15, 0.4, 0.7].map((k, i) => { const y = 760 * (1 - k), a = (0.8 + 0.2 * Math.sin(t * 40 + i)) * light * ((Math.floor(t * 6 + i * 3) % 11 === 0) ? 0.3 : 1);
+    return <g key={'l' + i}><rect x={540 - 60 * (1 - k * 0.6)} y={y} width={120 * (1 - k * 0.6)} height={14} fill={`rgba(255,250,220,${0.3 + 0.7 * a})`} />
+      <ellipse cx={540} cy={y + 60} rx={300 * (1 - k * 0.5)} ry={160} fill="url(#warm)" opacity={a} /></g>; })}
+  <rect x={0} y={1500} width={1080} height={420} fill="#000" opacity={0.25} />
+  {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+  <rect width="1080" height="1920" fill="#000" opacity={0.6 * (1 - light)} />
+</SV>);
+// Camerino: casilleros azules con camisetas colgadas, baldosas, puerta a la derecha.
+// knock = la puerta tiembla; eyes = ojos rojos por la rendija; stretcher = camilla atrancando la puerta
+export const Locker: React.FC<{t: number; light?: number; red?: number; knock?: number; eyes?: number; stretcher?: number}> = ({t, light = 1, red = 0, knock = 0, eyes = 0, stretcher = 0}) => {
+  const dx = Math.sin(t * 46) * 9 * knock;
+  return (<SV><Defs />
+    <rect width="1080" height="1920" fill="#d8dde2" />
+    {[...Array(14)].map((_, i) => <line key={'v' + i} x1={i * 80} y1={0} x2={i * 80} y2={1260} stroke="#b8bfc7" strokeWidth={3} />)}
+    {[...Array(16)].map((_, i) => <line key={'h' + i} x1={0} y1={i * 80} x2={1080} y2={i * 80} stroke="#b8bfc7" strokeWidth={3} />)}
+    {[...Array(5)].map((_, i) => { const x = 20 + i * 136; return (<g key={i}>
+      <rect x={x} y={380} width={128} height={880} fill="#1f4fa8" stroke="#0c0c10" strokeWidth={6} />
+      {[0, 1, 2].map(k => <rect key={k} x={x + 30} y={410 + k * 16} width={68} height={8} fill="#163a7a" />)}
+      <rect x={x + 100} y={760} width={12} height={60} rx={4} fill="#c7ccd3" />
+      <path d={`M${x + 24} 560 l28 -26 h24 l28 26 l-16 18 l-10 -8 v150 h-48 v-150 l-10 8 Z`} fill={['#f4f6f8', '#c8202a', '#f2c230', '#f4f6f8', '#1f4fa8'][i]} stroke="#0c0c10" strokeWidth={5} />
+      <text x={x + 64} y={650} fontFamily="Montserrat" fontWeight={900} fontSize={42} textAnchor="middle" fill={i === 4 ? '#f4f6f8' : '#1f4fa8'}>{[1, 7, 10, 9, 5][i]}</text></g>); })}
+    <g transform={`translate(${dx},0)`}>
+      <rect x={720} y={500} width={330} height={780} fill="#5a4a3a" stroke="#0c0c10" strokeWidth={10} />
+      <rect x={750} y={540} width={270} height={300} fill="#4a3a2c" stroke="#0c0c10" strokeWidth={5} /><rect x={750} y={880} width={270} height={360} fill="#4a3a2c" stroke="#0c0c10" strokeWidth={5} />
+      <circle cx={750} cy={900} r={16} fill="#c7ccd3" stroke="#0c0c10" strokeWidth={4} />
+      <rect x={712} y={500} width={14} height={780} fill="#0a0506" />
+      {eyes > 0 && [0, 1].map(i => <g key={i} opacity={eyes * (0.7 + 0.3 * Math.sin(t * 11 + i))}><circle cx={719} cy={760 + i * 34} r={11} fill="#ff2a1a" /><circle cx={719} cy={760 + i * 34} r={42} fill="#ff0000" opacity={0.35} /></g>)}
+    </g>
+    {stretcher > 0 && <g transform={`translate(${380 * (1 - stretcher)},0) rotate(-58 760 1250)`}>
+      <rect x={760} y={1190} width={560} height={70} rx={14} fill="#e0601a" stroke="#0c0c10" strokeWidth={8} />
+      <rect x={780} y={1170} width={520} height={30} fill="#f4f6f8" stroke="#0c0c10" strokeWidth={5} />
+      {[820, 1240].map(lx => <g key={lx}><line x1={lx} y1={1260} x2={lx} y2={1350} stroke="#9aa0aa" strokeWidth={12} /><circle cx={lx} cy={1360} r={18} fill="#15161a" /></g>)}</g>}
+    <rect y="1260" width="1080" height="660" fill="#8a9098" />
+    {[...Array(14)].map((_, i) => <line key={'fv' + i} x1={i * 90 - 90} y1={1260} x2={(i - 6.5) * 180 + 540} y2={1920} stroke="#767c84" strokeWidth={4} />)}
+    {[1330, 1430, 1580, 1780].map(y => <line key={y} x1={0} y1={y} x2={1080} y2={y} stroke="#767c84" strokeWidth={4} />)}
+    <Tubes t={t} light={light} y={150} n={3} />
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+    <rect width="1080" height="1920" fill="#000" opacity={0.62 * (1 - light)} />
+  </SV>);
+};
+// Banca de madera del camerino (x = centro, y = piso). tied = vendas amarradas; torn = vendas mordidas colgando
+export const Bench: React.FC<{x: number; y: number; s?: number; tied?: number; torn?: number}> = ({x, y, s = 1, tied = 0, torn = 0}) => (
+  <svg viewBox="-330 -200 660 220" style={{position: 'absolute', left: x - 330 * s, top: y - 200 * s, width: 660 * s, height: 220 * s, overflow: 'visible'}}>
+    <rect x={-310} y={-170} width={620} height={46} rx={10} fill="#a8743e" stroke="#0c0c10" strokeWidth={8} />
+    {[-260, 260].map(lx => <rect key={lx} x={lx - 14} y={-130} width={28} height={130} fill="#6a4a2a" stroke="#0c0c10" strokeWidth={6} />)}
+    {tied > 0 && [-150, 120].map(bx => <g key={bx} opacity={tied}><rect x={bx - 20} y={-190} width={40} height={160} fill="#f4f6f8" stroke="#0c0c10" strokeWidth={5} />
+      <line x1={bx - 20} y1={-150} x2={bx + 20} y2={-140} stroke="#b8bfc7" strokeWidth={4} /></g>)}
+    {torn > 0 && [-150, 120].map(bx => <g key={'t' + bx} opacity={torn}>
+      <path d={`M${bx - 18} -170 L${bx - 10} -110 L${bx - 2} -126 L${bx + 6} -90 L${bx + 18} -130 L${bx + 18} -170 Z`} fill="#e8e4dc" stroke="#0c0c10" strokeWidth={5} />
+      <circle cx={bx} cy={-120} r={10} fill="#8a0a0a" /><path d={`M${bx + 30} -10 q30 -20 60 0 q-20 10 -60 0`} fill="#e8e4dc" stroke="#0c0c10" strokeWidth={4} /></g>)}
+  </svg>);
+// Oblea (galleta grande con arequipe). roll = gira rodando
+export const Oblea: React.FC<{x: number; y: number; r?: number; roll?: number}> = ({x, y, r = 60, roll = 0}) => (
+  <svg viewBox="-70 -70 140 140" style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, overflow: 'visible', transform: `rotate(${roll * 360}deg)`}}>
+    <circle r={62} fill="#f0dca8" stroke="#0c0c10" strokeWidth={6} />
+    {[...Array(5)].map((_, i) => <line key={i} x1={-50 + i * 25} y1={-40} x2={-50 + i * 25} y2={40} stroke="#d8c08a" strokeWidth={4} />)}
+    <path d="M-62 0 A62 62 0 0 0 62 0" fill="#8a4a1a" opacity={0.65} /></svg>);
+// Balón de fútbol
+export const Ball: React.FC<{x: number; y: number; r?: number; rot?: number}> = ({x, y, r = 50, rot = 0}) => (
+  <svg viewBox="-60 -60 120 120" style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, overflow: 'visible', transform: `rotate(${rot}deg)`}}>
+    <circle r={54} fill="#f4f6f8" stroke="#0c0c10" strokeWidth={6} />
+    <polygon points="0,-18 17,-6 11,15 -11,15 -17,-6" fill="#15161a" />
+    {[0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return <polygon key={i} points={`${Math.cos(a) * 52},${Math.sin(a) * 52} ${Math.cos(a + 0.35) * 40},${Math.sin(a + 0.35) * 40} ${Math.cos(a - 0.35) * 40},${Math.sin(a - 0.35) * 40}`} fill="#15161a" />; })}
+  </svg>);
+// Afuera del estadio: muro curvo con arcos, puerta norte abierta, andén y calle. lights = reflectores encendidos
+export const StadiumGate: React.FC<{t: number; sky?: string; lights?: number}> = ({t, sky = 'dawn', lights = 0}) => { const c = SKY[sky] || SKY.night;
+  return (<SV><Defs />
+    <defs><linearGradient id={`sg-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#sg-${sky})`} />
+    <Floodlight t={t} x={170} y={330} on={lights} s={0.8} /><Floodlight t={t} x={930} y={300} on={lights} s={0.8} />
+    <path d="M-20 700 Q540 600 1100 700 L1100 1280 L-20 1280 Z" fill="#8a8478" stroke="#0c0c10" strokeWidth={8} />
+    {[...Array(9)].map((_, i) => { const x = 10 + i * 125; return <path key={i} d={`M${x} 1280 L${x} 900 Q${x + 50} 840 ${x + 100} 900 L${x + 100} 1280 Z`} fill="#3a372f" stroke="#0c0c10" strokeWidth={5} />; })}
+    <path d="M-20 760 Q540 660 1100 760" stroke="#6a6458" strokeWidth={24} fill="none" />
+    <rect x={380} y={880} width={320} height={400} fill="#0c0c10" />
+    {[...Array(7)].map((_, i) => <line key={'g' + i} x1={300 + i * 14} y1={890} x2={300 + i * 14} y2={1280} stroke="#5a5e66" strokeWidth={8} />)}
+    {[...Array(7)].map((_, i) => <line key={'h' + i} x1={700 + i * 14} y1={890} x2={700 + i * 14} y2={1280} stroke="#5a5e66" strokeWidth={8} />)}
+    <rect y="1280" width="1080" height="110" fill="#8a8c90" stroke="#0c0c10" strokeWidth={5} />
+    <rect y="1390" width="1080" height="530" fill="#2a2c32" />
+    {[...Array(5)].map((_, i) => <rect key={'r' + i} x={i * 260 - 40} y={1700} width={150} height={16} fill="#e8e8e8" opacity={0.55} />)}
+  </SV>); };
+// Puerta del bus de evacuación en primer plano (escalones). open 0..1
+export const BusDoor: React.FC<{t: number; open?: number; light?: number; vib?: number}> = ({t, open = 1, light = 1, vib = 0}) => {
+  const dy = Math.sin(t * 60) * 3 * vib, d = open * 170;
+  return (<SV><Defs /><g transform={`translate(0,${dy})`}>
+    <rect width="1080" height="1920" fill="#4a5a3a" />
+    <rect x={0} y={260} width={1080} height={180} fill="#1d2633" stroke="#0c0c10" strokeWidth={8} />
+    <rect x={30} y={280} width={1020} height={140} fill="#f3d98a" opacity={0.15 * light} />
+    <rect x={330} y={480} width={420} height={1060} fill="#14161b" stroke="#0c0c10" strokeWidth={10} />
+    <rect x={350} y={500} width={380} height={760} fill="#f3d98a" opacity={0.12 * light} />
+    {[0, 1, 2].map(k => <rect key={k} x={330} y={1260 + k * 100} width={420} height={30} fill="#6a6e76" stroke="#0c0c10" strokeWidth={5} />)}
+    <rect x={330 - d} y={480} width={210} height={1060} fill="#9ec4e0" opacity={0.25} stroke="#0c0c10" strokeWidth={10} />
+    <rect x={540 + d} y={480} width={210} height={1060} fill="#9ec4e0" opacity={0.25} stroke="#0c0c10" strokeWidth={10} />
+    <rect x={0} y={1080} width={1080} height={24} fill="#e8e8e8" opacity={0.8} />
+    <rect y="1560" width="1080" height="360" fill="#2a2c32" /></g></SV>);
+};

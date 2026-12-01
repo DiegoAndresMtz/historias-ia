@@ -130,8 +130,11 @@ Pasos para una historia nueva <slug> (3 partes):
    Revisa que se vean los personajes, que nada quede negro y que el susto se vea.
 6. Render: `bash engine/remo_render.sh <slug> <N> videos/<fecha>/<slug>_pN.mp4` (≈9–12 min por parte; córrelo en segundo plano y espera).
    El script recomprime al final (~7 Mbps): sin eso salen archivos de 70–100 MB que GitHub rechaza.
+   Usa --concurrency=1 (ya en el script): con 2 salían cuadros en mosaico. Revisa el mp4 con un detector de cuadros
+   blancos repetidos o mirando una hoja de cuadros cada 0,2 s antes de publicar.
    Historias hechas con este motor: zombi_super (supermercado), zombi_transmi (TransMilenio), zombi_metrocable (Metrocable de Medellín),
-   zombi_centrocomercial (centro comercial de Bogotá en diciembre, Papá Noel zombi).
+   zombi_centrocomercial (centro comercial de Bogotá en diciembre, Papá Noel zombi),
+   zombi_estadio (El Campín en la final del fútbol: Stadium, Tunnel, Locker, Bench, Oblea, Ball, StadiumGate, BusDoor; BusSide acepta col=).
    Escenarios del Metrocable en sets.tsx: Ladera, CableLine, Pylon, Cabin, CabinInside, VoidOutside, CabinDoorFrame, Barrio, Estacion.
    Escenarios del centro comercial: Mall (esc, tree), Garland, XmasTree, SantaThrone, ToyStore, FoodCourt, FoodTable, Rooftop (cerros de Bogotá),
    Helicopter, MallOutside, Extinguisher, PowderCloud, Radio. Char acepta over= (dibujo encima, p. ej. SANTA_HAT / SANTA_ZOMBIE) y zclothes= (ropa del zombi);
