@@ -166,3 +166,5 @@ Sintetizados nuevos: whine (chillido de perro), scratch (uñas en la puerta), kn
 5. Criaturas grabadas «por un testigo» en la calle, estilo Cloverfield (cuentas de mini-películas de criaturas).
 6. Conspiración contada como ficción: «lo que el Ejército encontró en la represa» / el gobierno esconde criaturas (los videos de «el gobierno captura monstruos» son tendencia). Siempre como historia, nunca como noticia real.
 7. Leyendas colombianas con giro moderno: Patasola, Mohán, Silbón, Madremonte, Hojarasquín, el Cura sin cabeza, la Tunda (no repetir las ya hechas en la misma semana).
+
+- 2-dic, orden de Diego: NO va el recuadro blanco de título arriba («Parte 1» + título) en ningún video. En pantalla solo subtítulos y la tarjeta A/B final.

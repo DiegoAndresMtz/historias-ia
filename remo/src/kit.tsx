@@ -192,7 +192,8 @@ export const Episode: React.FC<{m: Meta}> = ({m}) => {
     <AbsoluteFill style={{opacity: idx === 0 ? 1 : cut}}>{S ? <S t={t} w={w} /> : null}</AbsoluteFill>
     <Vignette a={0.7} /><Grain t={t} a={0.1} />
     <EndCard t={t} m={m} />
-    <Title m={m} /><Captions t={t} m={m} />
+    {/* sin recuadro de título arriba (orden de Diego, 2-dic): solo subtítulos y tarjeta A/B */}
+    <Captions t={t} m={m} />
     <Audio src={staticFile(m.audio)} />
   </AbsoluteFill>);
 };
