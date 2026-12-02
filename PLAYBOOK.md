@@ -143,3 +143,26 @@ Pasos para una historia nueva <slug> (3 partes):
    Helicopter, MallOutside, Extinguisher, PowderCloud, Radio. Char acepta over= (dibujo encima, p. ej. SANTA_HAT / SANTA_ZOMBIE) y zclothes= (ropa del zombi);
    ZombieCloseup acepta santa y hair="#color".
 7. YouTube (partes 2 y 3 juntas): `ffmpeg -f concat -safe 0 -i lista.txt -c copy videos/<fecha>/<slug>_p2y3_youtube.mp4`.
+
+## 1e. MOTOR 3D (en prueba desde 2-dic; Diego: «Mejor. Que los personajes tengan más personalidad. Agrega mejores sonidos de algún repo. Y busca historias virales»)
+Sigue usando el 2D (1d) en la rutina diaria hasta que Diego apruebe el 3D. Piloto: `stories/cambiapieles` + `remo/src/stories/cambiapieles.tsx`.
+- Personas: `Person` (`remo/src/three/persona3d.tsx`) = avatar Ready Player Me + animaciones de captura de movimiento RPM (setup.sh las baja; NO van al repo).
+  Personalidad: `look` (cuello/cabeza/ojos siguen un punto), ojos inquietos, `talk` (boca con la voz: `talkAt(t, 'Y')`), `fear` (temblor, respiración, hombros),
+  `clips` con transición suave, `tints` por malla (`'!#color'` quita la textura), `bend`/`tilt`/`scale` para la cosa (en cuatro patas, estirada, cabeza ladeada).
+  Gestos útiles: Expressions_012 = se encoge del susto; 018 = mano a la cara; Talking_002/005 = habla con las manos; Walk_Backwards = retrocede.
+- Perros: `Dog` (Quaternius CC0): 'Death' = acostado dormido, 'Idle_2_HeadLow', 'Walk', 'Attack' (rascar), `tuck` = cola entre las patas, `tremble`.
+- Susto: `Screamer` (cara real facecap, ojos negros, luz roja de abajo) + SILENCE en el guion (1 s de silencio total antes).
+- Escenarios: cajas + modelos Quaternius (CC0) con `Prop h={altura en metros}`. Luz cálida de lámpara + luna azul; si sale oscuro, sube luces (no la exposición).
+- Render: `GL=swangle bash engine/remo_render.sh <slug> <parte> <salida>` (~25-35 min por parte de 60 s). Revisa 10-15 cuadros con `npx remotion still ... --gl=swangle` antes.
+## Sonidos reales (desde 2-dic)
+`engine/get_sfx.sh` baja ~32 sonidos grabados (Mixkit, licencia libre para videos; y CC0) del repo GFXER/sfx-library. En el guion:
+CUES `("palabra", "r:monsters-scream-1958", 1.0)`; MUSIC `("escena", "amb:horror-ambience-2482+night-crickets-near-the-swamp-1782")`; SILENCE `{parte: [("escena", "palabra", segundos)]}`.
+Sintetizados nuevos: whine (chillido de perro), scratch (uñas en la puerta), knock (3 golpes en madera, grabado). No subir los .wav sueltos al repo.
+## Banco de historias virales (investigado 2-dic; copiar la FÓRMULA, la historia siempre original y con final cerrado)
+1. «Tu perro llora afuera… pero tu perro está adentro» (#skinwalker 800M+ vistas, #mimic ene-2026) → HECHA: cambiapieles.
+2. La voz de alguien que quieres te pide que abras (mimic) → ya hecha como Remedadora; no repetir pronto.
+3. «Si escuchas esta alerta de emergencia, no mires por la ventana» (analog horror, 2.3 mil millones de vistas en la categoría).
+4. Lugares liminales: el piso del centro comercial que no existe / el pasillo que no termina (liminal spaces 4.9 mil millones).
+5. Criaturas grabadas «por un testigo» en la calle, estilo Cloverfield (cuentas de mini-películas de criaturas).
+6. Conspiración contada como ficción: «lo que el Ejército encontró en la represa» / el gobierno esconde criaturas (los videos de «el gobierno captura monstruos» son tendencia). Siempre como historia, nunca como noticia real.
+7. Leyendas colombianas con giro moderno: Patasola, Mohán, Silbón, Madremonte, Hojarasquín, el Cura sin cabeza, la Tunda (no repetir las ya hechas en la misma semana).

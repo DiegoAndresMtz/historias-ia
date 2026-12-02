@@ -43,10 +43,16 @@ const useGLTF = (file: string) => LOADED[file];
 export const useTime = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return f / fps; };
 
 // Objeto estático (edificio, poste…)
-export const Prop: React.FC<{file: string; position?: [number, number, number]; rotation?: [number, number, number]; scale?: number; tint?: string}> = ({file, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, tint}) => {
+export const Prop: React.FC<{file: string; position?: [number, number, number]; rotation?: [number, number, number]; scale?: number; tint?: string; h?: number; emissive?: string}> = ({file, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, tint, h, emissive}) => {
   const g = useGLTF(file);
   const obj = useMemo(() => { if (!g) return null; const o = g.scene.clone(true);
-    o.traverse((m: any) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; if (tint) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(tint)); } } }); return o; }, [g]);
+    o.traverse((m: any) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; if (tint || emissive) { m.material = m.material.clone(); if (tint) m.material.color.multiply(new THREE.Color(tint));
+      if (emissive) { m.material.emissive = new THREE.Color(emissive); m.material.emissiveIntensity = 1.5; } } } });
+    const wrap = new THREE.Group(); wrap.add(o);
+    if (h) { o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o); const k = h / Math.max(1e-6, b.max.y - b.min.y);
+      o.scale.multiplyScalar(k); o.updateMatrixWorld(true); const b2 = new THREE.Box3().setFromObject(o); const c = b2.getCenter(new THREE.Vector3());
+      o.position.x -= c.x; o.position.z -= c.z; o.position.y -= b2.min.y; }
+    return wrap; }, [g]);
   return obj ? <primitive object={obj} position={position} rotation={rotation} scale={scale} /> : null;
 };
 

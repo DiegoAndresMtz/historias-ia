@@ -158,11 +158,52 @@ FX = {"growl": growl, "silbido_cerca": silbido, "silbido_lejos": lambda: silbido
       "heart": lambda: np.concatenate([heart(), heart()]), "doorbell": doorbell, "scrape": scrape, "paper": paper, "steps": steps,
       "riser_end": lambda: riser(1.2, 200, 900) * 0.6}
 
+# ---------- sonidos grabados reales (Mixkit / CC0), descargados por engine/get_sfx.sh ----------
+import os as _os
+REAL_DIR = _os.environ.get("SFX_REAL", "/home/claude/assets/sfx_real")
+_RC = {}
+def real(name):
+    if name not in _RC:
+        sr0, x = wavfile.read(f"{REAL_DIR}/{name}.wav"); x = x.astype(float) / 32768
+        if x.ndim > 1: x = x.mean(1)
+        if sr0 != SR: x = np.interp(np.arange(int(len(x) * SR / sr0)) * sr0 / SR, np.arange(len(x)), x)
+        _RC[name] = x / (np.abs(x).max() + 1e-9)
+    return _RC[name]
+def whine(d=1.6):
+    """Chillido de perro (dos quejidos que suben y bajan, nasales y con aire). La cosa lo imita casi bien."""
+    o = np.zeros(int(d * SR))
+    for s, dd in ((0.0, 0.62), (0.75, 0.8)):
+        t = T(dd); f = 820 + 380 * np.sin(np.pi * t / dd) ** 1.5 + 25 * np.sin(2 * np.pi * 6 * t)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        v = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)
+        v = bp(v, 600, 3800) + bp(rng.normal(0, 1, len(t)), 1500, 5000) * 0.12
+        v *= np.sin(np.pi * t / dd) ** 0.7
+        put(o, v, s)
+    return o * 0.55
+def scratch(n=6):
+    """Uñas rascando madera."""
+    o = np.zeros(int((n * 0.22 + 0.4) * SR))
+    for i in range(n):
+        m = int(rng.uniform(0.12, 0.2) * SR); s = bp(rng.normal(0, 1, m), 1800, 7000) * np.sin(np.pi * np.arange(m) / m) ** 2
+        s *= 1 + 0.6 * np.sin(2 * np.pi * 90 * np.arange(m) / SR)
+        put(o, s * 0.5, i * 0.22 + rng.uniform(0, 0.05))
+    return o
+def knock_real():
+    """Tres golpes en una puerta de madera (golpe grabado + cuerpo grave)."""
+    o = np.zeros(int(1.6 * SR)); k = real("cc0_impact-wood-light"); sub = real("knocking-sub-bass-2300")[:int(0.5 * SR)] * 0.5
+    for i, s in enumerate((0.0, 0.38, 0.76)): put(o, lp(k, 2500) * (1 - 0.1 * i), s); put(o, sub, s)
+    return o
+FX.update({"whine": whine, "scratch": scratch, "knock": knock_real})
+
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():
     if sc not in IDX: continue
     for tok, kind, g in lst:
         tw = W(sc, tok)
+        if kind.startswith("r:"):
+            add(real(kind[2:]), tw - 0.05, g * 0.8, 0.25)
+            if g >= 0.95: hits.append(tw)
+            continue
         if kind == "riser_end": add(FX[kind](), tw - 1.2, g, 0.4)
         else: add(FX[kind](), tw - (0.05 if kind.startswith("boom") else 0.1), g, 0.4 if kind.startswith("boom") else 0.2)
         if kind == "boom" and g >= 0.9: hits.append(tw)
@@ -175,7 +216,8 @@ if getattr(G, "RULETA", None) and G.RULETA["scene"] in IDX:
     for tk in leyendas.ticks(R_["dur"], R_["target"]): add(clk, t0 + tk, 0.55, 0.05)
     add(riser(R_["dur"], 120, 700) * 0.5, t0, 0.5, 0.3)
 # golpe inicial (gancho) + transiciones suaves entre escenas
-add(boom(2.2, 55) * 0.8, 0.0, 0.9, 0.5); add(whoosh(0.4), 0.0, 0.4)
+if getattr(G, "STYLE", "") == "3d": add(real("terror-sweep-of-darkness-2630"), 0.0, 0.5, 0.3)
+else: add(boom(2.2, 55) * 0.8, 0.0, 0.9, 0.5); add(whoosh(0.4), 0.0, 0.4)
 for l in TL[1:]: add(whoosh(0.35), l["start"] - 0.3, 0.18, 0.1)
 for x, a, b in TL[-1]["words"]:
     if clean(x) in ("a", "b"): add(pop_(), a - 0.15, 0.6); add(ping(1320 if clean(x) == "a" else 1568, 0.4), a - 0.1, 0.4)
@@ -193,6 +235,12 @@ trem = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 443 * t)) * (0.5 + 0.5 
 for (a, kind), (b, _) in zip(bounds, bounds[1:]):
     ia, ib = int(a * SR), int(b * SR); fade = np.ones(ib - ia); fl = min(int(0.6 * SR), len(fade) // 3)
     fade[:fl] = np.linspace(0, 1, fl); fade[-fl:] = np.linspace(1, 0, fl)
+    if kind and kind.startswith("amb:"):   # capas de ambiente grabado, en bucle
+        for j, nm in enumerate(kind[4:].split("+")):
+            x = real(nm); x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.09 * (1 if j == 0 else 0.6)
+            reps = int(np.ceil((ib - ia) / len(x))) + 1; seg = np.tile(x, reps)[:ib - ia]
+            mus[ia:ib] += seg * fade
+        continue
     if kind in ("dark", "tense"):
         mus[ia:ib] += drone[ia:ib] * (0.09 if kind == "dark" else 0.07) * fade
     if kind == "tense":
@@ -214,6 +262,10 @@ dip = np.ones(N)
 for h in hits:
     a, b = int((h - 0.5) * SR), int(h * SR)
     if a > 0: dip[a:b] = np.minimum(dip[a:b], np.linspace(1, 0.1, b - a))
+for sc, tok, sec in getattr(G, "SILENCE", {}).get(PART, []):   # silencio total del ambiente antes del susto
+    if sc in IDX:
+        tw = W(sc, tok); a, b = int((tw - sec) * SR), int((tw - 0.04) * SR); f = int(0.25 * SR)
+        dip[a:b] = np.minimum(dip[a:b], 0.04); dip[a - f:a] = np.minimum(dip[a - f:a], np.linspace(1, 0.04, f))
 ir_t = np.arange(int(2.4 * SR)) / SR; ir = rng.normal(0, 1, len(ir_t)) * np.exp(-ir_t * 2.8); ir = lp(ir, 5000); ir /= np.abs(ir).sum() / 40
 bed = (out + mus) * dip + fftconvolve(mix_rev * dip, ir)[:N] * 0.3
 sr, v = wavfile.read(f"{B}/voz.wav"); v = v.astype(float) / 32768; v = np.pad(v, (0, max(0, N - len(v))))[:N]

@@ -144,7 +144,7 @@ export const Camera: React.FC<{t: number; keys: [number, number, number, number]
 
 // ---------- episodio genérico: escenas + subtítulos + título + tarjeta A/B + audio ----------
 export type Meta = {title: [string, string]; badge: string; endcard: [string, string, string, string]; keys: string[]; audio: string; tl: TL;
-  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>};
+  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>; preload?: string[]};
 const normK = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ0-9]/g, '');
 const Captions: React.FC<{t: number; m: Meta}> = ({t, m}) => {
   const L = m.tl.lines; const last = L[L.length - 1];

@@ -20,3 +20,10 @@ fi
 echo "Listo: librerías, voz y fuentes instaladas."
 # Motor de animación Remotion (personajes Open Peeps, CC0)
 if [ -f remo/package.json ]; then (cd remo && npm ci --silent --no-audit --no-fund) && echo "Remotion listo"; fi
+# Motor 3D: animaciones de captura de movimiento de Ready Player Me (licencia: uso libre con avatares RPM, NO se redistribuyen → se bajan aquí, no van al repo)
+if [ -d remo/public ] && [ ! -f remo/public/anims/M_Walk_001.glb ]; then
+  T=$(mktemp -d); git clone -q --depth 1 https://github.com/readyplayerme/animation-library "$T/a" && mkdir -p remo/public/anims && \
+  find "$T/a/masculine" -name '*.glb' -exec cp {} remo/public/anims/ \; && rm -rf "$T" && echo "animaciones 3D listas"
+fi
+# Sonidos grabados reales (Mixkit / CC0) para los efectos «r:» y ambientes «amb:» del guion
+bash engine/get_sfx.sh || echo "AVISO: no se pudieron bajar los sonidos reales"
