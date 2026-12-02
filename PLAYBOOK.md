@@ -168,3 +168,20 @@ Sintetizados nuevos: whine (chillido de perro), scratch (uñas en la puerta), kn
 7. Leyendas colombianas con giro moderno: Patasola, Mohán, Silbón, Madremonte, Hojarasquín, el Cura sin cabeza, la Tunda (no repetir las ya hechas en la misma semana).
 
 - 2-dic, orden de Diego: NO va el recuadro blanco de título arriba («Parte 1» + título) en ningún video. En pantalla solo subtítulos y la tarjeta A/B final.
+
+## 1f. FORMATO Y ESTILO ACTUAL (desde 2-dic, Diego: «Perfecto mantén esta para todas y quiero historias siempre virales») — REEMPLAZA 1c, 1d y 1e
+Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_finca.tsx` (3 partes). Kit de dibujo: `remo/src/flat.tsx`.
+- **Estilo visual**: ilustración vectorial plana (motion-comic) dibujada en SVG en flat.tsx: caras GRANDES que llenan la pantalla con gestos que cambian
+  por palabra (dormido, preocupado, asustado, aterrado, boca tapada), puertas con cadena y luz por debajo con sombras (patas/pies), ventanas con siluetas,
+  el monstruo con glitch rojo/cian (`Glitch`), zoom lento y empujones (`Push`), susto en primer plano con grito + flash rojo. Paleta azul oscuro / cálida.
+  Personajes y monstruos ORIGINALES de cada historia: reutiliza los de flat.tsx o dibuja nuevos ahí mismo con el mismo estilo (formas planas, sombra lateral, ojos grandes).
+- **Formato (copiado del video viral que mandó Diego, no su historia)**: segunda persona, 3:00 a. m. (reloj arriba a la izquierda con bandera de Colombia `Clock`),
+  cuenta regresiva roja «TE QUEDAN» arriba a la derecha (`Timer`, vía `mkHud`), REGLAS numeradas para sobrevivir (`Rule`: etiqueta roja «REGLA Nº…», título blanco grande,
+  subtítulo amarillo), retrato en círculo del que está afuera (`Inset`), y la pregunta A/B al final de las partes 1 y 2. La parte 3 cierra con final trágico cerrado y pregunta final.
+  Este texto en pantalla (reloj, contador, reglas, mensaje del celular) SÍ va: es parte del formato. Nada de recuadro de título arriba.
+- **Sonido**: STYLE = "3d" en el guion (mezcla fuerte con sonidos reales, ver «Sonidos reales»); SILENCE antes de cada susto; voces A/B = la cosa imitando (abuelo/mamá).
+- **Historias SIEMPRE virales**: antes de escribir, busca en la web qué está pegando ESTA semana en TikTok terror (mimic/skinwalker, reglas de supervivencia, analog horror,
+  alertas de emergencia, lugares liminales, criaturas grabadas en la calle, leyendas latinoamericanas con giro moderno, conspiraciones contadas como ficción). Copia la FÓRMULA,
+  nunca la historia ni los personajes de otros. Gancho en el primer segundo (la primera frase ya es el conflicto), giro en cada parte, primer susto antes del segundo 15.
+  Ambienta en Colombia. No repitas historias de stories/.
+- Render: `bash engine/remo_render.sh <slug> <N> videos/<fecha>/<slug>_pN.mp4` (~6 min por parte; sin GL). Revisa 10+ cuadros con `npx remotion still` antes y después.

@@ -196,7 +196,19 @@ def knock_real():
     o = np.zeros(int(1.6 * SR)); k = real("cc0_impact-wood-light"); sub = real("knocking-sub-bass-2300")[:int(0.5 * SR)] * 0.5
     for i, s in enumerate((0.0, 0.38, 0.76)): put(o, lp(k, 2500) * (1 - 0.1 * i), s); put(o, sub, s)
     return o
-FX.update({"whine": whine, "scratch": scratch, "knock": knock_real})
+def rooster():
+    """Canto de gallo (quiquiriquí sintetizado, lejano)."""
+    o = np.zeros(int(1.9 * SR))
+    for s0, d, f0, f1 in ((0.0, 0.18, 520, 760), (0.2, 0.16, 760, 820), (0.38, 0.22, 820, 900), (0.62, 0.9, 900, 620)):
+        t = T(d); f = f0 + (f1 - f0) * t / d + 30 * np.sin(2 * np.pi * 7 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+        v = np.tanh(2 * (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph))) * np.sin(np.pi * t / d) ** 0.6
+        put(o, bp(v, 400, 4200), s0)
+    return o * 0.5
+def phonebuzz():
+    """Celular vibrando sobre madera."""
+    t = T(1.2); v = np.sign(np.sin(2 * np.pi * 170 * t)) * (np.sin(2 * np.pi * 2.5 * t) > 0)
+    return lp(v, 900) * 0.35
+FX.update({"whine": whine, "scratch": scratch, "knock": knock_real, "rooster": rooster, "buzz": phonebuzz})
 
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():

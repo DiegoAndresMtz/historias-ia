@@ -26,6 +26,7 @@ VOICES = {
     "L": (V("ef_dora"), 0.8, 0.9),                                    # lamento de espanto (La Llorona)
     "Y": (0.8 * V("em_alex") + 0.2 * V("am_michael"), 0.97, 1.03),   # «tú» (protagonista joven)
     "A": (V("em_santa"), 0.8, 0.86),                                  # abuelo imitado por la cosa, detrás de la puerta
+    "B": (V("ef_dora"), 0.86, 0.95),                                  # mamá imitada por la cosa (mismo efecto que A)
 }
 # efectos extra por voz: L = sollozo tembloroso + eco de río + una segunda voz fantasma una octava abajo
 EXTRA = {"L": ("asplit[a][b];[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=1800,volume=0.55[g];[a][g]amix=inputs=2:normalize=0,"
@@ -34,6 +35,7 @@ EXTRA = {"L": ("asplit[a][b];[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=1
          # A = voz que no es del todo humana: se oye a través de la puerta, con una segunda voz grave que va un pelo atrasada
          "A": ("asplit[a][b];[b]rubberband=pitch=0.55:formant=shifted,adelay=45,volume=0.85[g];[a][g]amix=inputs=2:normalize=0,"
                "lowpass=f=2100,highpass=f=90,vibrato=f=3:d=0.18,tremolo=f=9:d=0.25,aecho=0.7:0.6:35|80|160:0.4|0.25|0.15")}
+EXTRA["B"] = EXTRA["A"]
 def chain(pitch):
     return (f"rubberband=pitch={pitch}:formant=preserved,highpass=f=55,equalizer=f=120:t=q:w=1.2:g=3,"
             "equalizer=f=2800:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2,"
