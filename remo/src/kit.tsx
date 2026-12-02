@@ -144,7 +144,7 @@ export const Camera: React.FC<{t: number; keys: [number, number, number, number]
 
 // ---------- episodio genérico: escenas + subtítulos + título + tarjeta A/B + audio ----------
 export type Meta = {title: [string, string]; badge: string; endcard: [string, string, string, string]; keys: string[]; audio: string; tl: TL;
-  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>; preload?: string[]};
+  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>; preload?: string[]; overlay?: React.FC<{t: number}>; grain?: number};
 const normK = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ0-9]/g, '');
 const Captions: React.FC<{t: number; m: Meta}> = ({t, m}) => {
   const L = m.tl.lines; const last = L[L.length - 1];
@@ -190,7 +190,8 @@ export const Episode: React.FC<{m: Meta}> = ({m}) => {
   const w = (tok: string) => wordTime(m.tl, sc, tok);
   return (<AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{opacity: idx === 0 ? 1 : cut}}>{S ? <S t={t} w={w} /> : null}</AbsoluteFill>
-    <Vignette a={0.7} /><Grain t={t} a={0.1} />
+    <Vignette a={0.7} /><Grain t={t} a={m.grain ?? 0.1} />
+    {m.overlay ? <m.overlay t={t} /> : null}
     <EndCard t={t} m={m} />
     {/* sin recuadro de título arriba (orden de Diego, 2-dic): solo subtítulos y tarjeta A/B */}
     <Captions t={t} m={m} />
