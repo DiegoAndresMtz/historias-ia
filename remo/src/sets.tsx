@@ -746,3 +746,244 @@ export const BusDoor: React.FC<{t: number; open?: number; light?: number; vib?: 
     <rect x={0} y={1080} width={1080} height={24} fill="#e8e8e8" opacity={0.8} />
     <rect y="1560" width="1080" height="360" fill="#2a2c32" /></g></SV>);
 };
+
+// ---------- Conjunto residencial de Cali, noche de las velitas (historia zombi_conjunto) ----------
+const FAROL_COL = ['#e8402a', '#f2c230', '#2e8bd8', '#3aa856', '#e05a9a', '#f08a2a'];
+// Farol de papel con vela adentro (x = centro, y = piso). flame 0..1 (0 = apagada); down = pateado (rotación)
+export const Farol: React.FC<{t: number; x: number; y: number; s?: number; col?: string; flame?: number; down?: number; seed?: number}> = ({t, x, y, s = 1, col = '#e8402a', flame = 1, down = 0, seed = 0}) => {
+  const fl = flame * (0.8 + 0.2 * Math.sin(t * 19 + seed * 3) * Math.sin(t * 7 + seed));
+  return (<g transform={`translate(${x},${y}) scale(${s}) rotate(${down * 95})`}>
+    {fl > 0.02 && <circle cx={0} cy={-55} r={120} fill="#ffb84a" opacity={0.22 * fl} />}
+    <path d="M-34 0 L-40 -110 L40 -110 L34 0 Z" fill={col} opacity={0.55 + 0.4 * fl} stroke="#0c0c10" strokeWidth={5} />
+    {[-14, 14].map(k => <line key={k} x1={k} y1={-108} x2={k * 0.9} y2={-2} stroke="#0c0c10" strokeWidth={2} opacity={0.35} />)}
+    <rect x={-44} y={-118} width={88} height={12} rx={4} fill="#3a2c20" /><rect x={-38} y={-4} width={76} height={8} fill="#3a2c20" />
+    {fl > 0.02 && <><ellipse cx={0} cy={-48} rx={10 * fl} ry={20 * fl} fill="#ffe08a" /><ellipse cx={0} cy={-44} rx={4} ry={9 * fl} fill="#ffffff" /></>}
+  </g>);
+};
+// Fila de faroles sobre el andén (y = línea del andén). kicked 0..1 = cuántos quedan tirados y apagados
+export const FarolRow: React.FC<{t: number; y?: number; n?: number; s?: number; kicked?: number; flame?: number; x0?: number; x1?: number}> = ({t, y = 1330, n = 9, s = 0.7, kicked = 0, flame = 1, x0 = 40, x1 = 1040}) => (<SV>
+  {[...Array(n)].map((_, i) => { const k = random('fk' + i) < kicked;
+    return <Farol key={i} t={t} x={x0 + (x1 - x0) * (i + 0.5) / n} y={y} s={s} col={FAROL_COL[i % 6]} flame={k ? 0 : flame} down={k ? (random('fd' + i) > 0.5 ? 1 : -1) : 0} seed={i} />; })}
+</SV>);
+// Torre de apartamentos de ladrillo con balcones (x = izquierda, top = altura). lit = ventanas prendidas
+const Torre: React.FC<{x: number; top: number; w: number; lit: number; seed: number; day?: boolean}> = ({x, top, w, lit, seed, day}) => (<g>
+  <rect x={x} y={top} width={w} height={1300 - top} fill={day ? '#a85a3a' : '#4a2a20'} stroke="#0c0c10" strokeWidth={6} />
+  <rect x={x - 10} y={top - 20} width={w + 20} height={26} fill={day ? '#d8d2c2' : '#2a2422'} />
+  {[...Array(Math.floor((1260 - top) / 110))].map((_, r) => [...Array(Math.floor(w / 95))].map((_, c) => { const on = random(`tw${seed}-${r}-${c}`) < lit;
+    return (<g key={r + '-' + c}><rect x={x + 18 + c * 95} y={top + 40 + r * 110} width={60} height={56} fill={on ? '#f0c060' : (day ? '#5a6a7a' : '#14161c')} opacity={on ? 0.75 : 1} />
+      <rect x={x + 12 + c * 95} y={top + 98 + r * 110} width={72} height={10} fill={day ? '#d8d2c2' : '#2a2422'} /></g>); }))}
+</g>);
+const Palma: React.FC<{x: number; y: number; s?: number; t: number}> = ({x, y, s = 1, t}) => (<g transform={`translate(${x},${y}) scale(${s})`}>
+  <path d="M-12 0 Q-30 -300 8 -560 L26 -560 Q0 -300 14 0 Z" fill="#3a3024" stroke="#0c0c10" strokeWidth={5} />
+  {[...Array(7)].map((_, i) => { const a = -170 + i * 50 + 4 * Math.sin(t * 1.5 + i); return <path key={i} d="M16 -560 Q120 -600 230 -520 Q120 -570 16 -548 Z" fill="#1f4a2a" stroke="#0c0c10" strokeWidth={4} transform={`rotate(${a + 20} 16 -556)`} />; })}
+</g>);
+// Exterior del conjunto: torres, palmas, zona verde, andén con faroles. lit = luz en las ventanas; kicked = faroles tirados
+export const Conjunto: React.FC<{t: number; sky?: string; lit?: number; red?: number; kicked?: number; flame?: number; rows?: boolean}> = ({t, sky = 'night', lit = 0.5, red = 0, kicked = 0, flame = 1, rows = true}) => { const c = SKY[sky] || SKY.night, day = sky === 'day';
+  return (<SV><Defs />
+    <defs><linearGradient id={`cj-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#cj-${sky})`} />
+    <path d="M-20 760 Q200 600 420 700 Q640 560 860 690 Q980 640 1100 700 L1100 900 L-20 900 Z" fill={day ? '#4a5a6a' : '#0a0d16'} />
+    <Torre x={-40} top={420} w={420} lit={lit} seed={1} day={day} /><Torre x={660} top={360} w={460} lit={lit} seed={2} day={day} />
+    <Torre x={380} top={640} w={300} lit={lit} seed={3} day={day} />
+    <rect y="1150" width="1080" height="160" fill={day ? '#4a8a3a' : '#132a18'} />
+    <Palma x={300} y={1240} s={0.9} t={t} /><Palma x={820} y={1260} s={1.05} t={t + 2} />
+    <rect y="1300" width="1080" height="70" fill={day ? '#b8b4aa' : '#4a4a4e'} stroke="#0c0c10" strokeWidth={5} />
+    <rect y="1370" width="1080" height="550" fill={day ? '#8a8a8a' : '#24262c'} />
+    {[...Array(9)].map((_, i) => <line key={i} x1={i * 130} y1={1370} x2={i * 130 - 200} y2={1920} stroke="#1a1c22" strokeWidth={4} opacity={0.6} />)}
+    {rows && <FarolRow t={t} y={1340} n={8} s={0.62} kicked={kicked} flame={flame} />}
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+  </SV>); };
+// Vela grande en primer plano (cierre de la historia). flame 0..1
+export const BigCandle: React.FC<{t: number; x: number; y: number; s?: number; flame?: number}> = ({t, x, y, s = 1, flame = 1}) => {
+  const fl = flame * (0.85 + 0.15 * Math.sin(t * 21) * Math.sin(t * 6.3)), sw = 6 * Math.sin(t * 3.1) * flame;
+  return (<svg viewBox="-200 -520 400 560" style={{position: 'absolute', left: x - 200 * s, top: y - 520 * s, width: 400 * s, height: 560 * s, overflow: 'visible'}}>
+    {fl > 0.02 && <circle cx={0} cy={-330} r={260} fill="#ffb84a" opacity={0.25 * fl} />}
+    <rect x={-46} y={-300} width={92} height={300} rx={10} fill="#f4efe2" stroke="#0c0c10" strokeWidth={7} />
+    <path d="M-46 -290 q20 30 30 0 q10 50 30 10 q10 30 32 -6" fill="#e8e0cc" stroke="#0c0c10" strokeWidth={4} />
+    <line x1={0} y1={-300} x2={0} y2={-330} stroke="#2a2420" strokeWidth={6} />
+    {fl > 0.02 ? <g transform={`rotate(${sw} 0 -330)`}><path d={`M0 ${-330 - 110 * fl} Q38 -360 0 -326 Q-38 -360 0 ${-330 - 110 * fl} Z`} fill="#ffcf5a" />
+      <path d={`M0 ${-330 - 60 * fl} Q16 -350 0 -330 Q-16 -350 0 ${-330 - 60 * fl} Z`} fill="#ffffff" /></g>
+      : [0, 1, 2].map(i => { const p = (t * 0.6 + i / 3) % 1; return <path key={i} d={`M${-4 + 10 * Math.sin(p * 9)} ${-340 - p * 200} q14 -20 0 -40`} stroke="#8a8a8a" strokeWidth={5} fill="none" opacity={0.6 * (1 - p)} />; })}
+  </svg>);
+};
+// Salón comunal: paredes crema, baldosa, sillas Rimax apiladas, mesa; a la derecha la puerta de vidrio que da al andén (con faroles)
+export const Salon: React.FC<{t: number; light?: number; red?: number; sky?: string; knock?: number; flame?: number}> = ({t, light = 1, red = 0, sky = 'night', knock = 0, flame = 1}) => { const c = SKY[sky] || SKY.night;
+  return (<SV><Defs />
+    <defs><linearGradient id={`sl-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill="#e8dcc0" />
+    <rect y="1000" width="1080" height="320" fill="#c8b48e" />
+    <rect x={560} y={420} width={480} height={900} fill={`url(#sl-${sky})`} />
+    <rect x={560} y={1150} width={480} height={170} fill="#24262c" />
+    <g transform={`translate(${Math.sin(t * 47) * 5 * knock},0)`}><FarolRow t={t} y={1200} n={4} s={0.75} x0={570} x1={1030} flame={flame} /></g>
+    {[...Array(6)].map((_, i) => <g key={i} transform={`translate(${40},${1150 - i * 34})`}>
+      <path d="M0 0 L20 -200 L170 -200 L190 0 M10 -90 L180 -90" stroke="#f4f4f0" strokeWidth={16} fill="none" strokeLinejoin="round" />
+      <path d="M0 0 L20 -200 L170 -200 L190 0" stroke="#0c0c10" strokeWidth={3} fill="none" opacity={0.4} /></g>)}
+    <rect x={250} y={1040} width={280} height={24} fill="#8a6a4a" stroke="#0c0c10" strokeWidth={5} />
+    {[270, 500].map(lx => <rect key={lx} x={lx} y={1064} width={14} height={250} fill="#6a4a2a" />)}
+    <rect y="1320" width="1080" height="600" fill="#b8a888" />
+    {[...Array(12)].map((_, i) => <line key={'fv' + i} x1={i * 100 - 40} y1={1320} x2={(i - 5.5) * 220 + 540} y2={1920} stroke="#9a8a6a" strokeWidth={4} />)}
+    {[1380, 1480, 1630, 1840].map(y => <line key={y} x1={0} y1={y} x2={1080} y2={y} stroke="#9a8a6a" strokeWidth={4} />)}
+    <Tubes t={t} light={light} y={150} n={3} />
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+    <rect width="1080" height="1920" fill="#000" opacity={0.65 * (1 - light)} />
+  </SV>); };
+// Vidrio y marco de la puerta del salón (va ENCIMA de los zombis que están afuera). prints = manos marcadas en el vidrio
+export const SalonGlass: React.FC<{t: number; prints?: number; knock?: number; light?: number}> = ({t, prints = 0, knock = 0, light = 1}) => { const dx = Math.sin(t * 47) * 5 * knock;
+  return (<SV><g transform={`translate(${dx},0)`}>
+    <rect x={560} y={420} width={480} height={900} fill="#9ec4e0" opacity={0.14} />
+    <line x1={620} y1={1000} x2={820} y2={600} stroke="#ffffff" strokeWidth={22} opacity={0.12} /><line x1={700} y1={1150} x2={960} y2={640} stroke="#ffffff" strokeWidth={10} opacity={0.1} />
+    {prints > 0 && [...Array(7)].map((_, i) => { const x = 610 + random('hp' + i) * 380, y = 640 + random('hq' + i) * 560;
+      return <g key={i} opacity={prints * 0.7} transform={`translate(${x},${y}) rotate(${(random('hr' + i) - 0.5) * 40})`}>
+        <ellipse cx={0} cy={0} rx={30} ry={36} fill="#7a8a70" />{[-24, -8, 8, 24].map(fx => <rect key={fx} x={fx - 6} y={-80} width={12} height={46} rx={6} fill="#7a8a70" />)}
+        <rect x={26} y={-20} width={12} height={34} rx={6} fill="#7a8a70" transform="rotate(-40 26 -20)" /></g>; })}
+    <rect x={548} y={408} width={504} height={924} fill="none" stroke="#3a3c42" strokeWidth={26} />
+    <line x1={800} y1={420} x2={800} y2={1320} stroke="#3a3c42" strokeWidth={18} />
+    <rect x={770} y={820} width={14} height={110} rx={5} fill="#c7ccd3" /><rect x={816} y={820} width={14} height={110} rx={5} fill="#c7ccd3" />
+  </g>{light < 1 && <rect x={540} y={400} width={520} height={940} fill="#000" opacity={0.3 * (1 - light)} />}</SV>); };
+// Silla Rimax blanca (x = centro, y = piso). tape = cinta de embalar; empty = solo la silla
+export const Rimax: React.FC<{x: number; y: number; s?: number; tape?: number; torn?: number}> = ({x, y, s = 1, tape = 0, torn = 0}) => (
+  <svg viewBox="-200 -520 400 540" style={{position: 'absolute', left: x - 200 * s, top: y - 520 * s, width: 400 * s, height: 540 * s, overflow: 'visible'}}>
+    <path d="M-120 -500 Q0 -540 120 -500 L110 -260 L-110 -260 Z" fill="#f4f4f0" stroke="#0c0c10" strokeWidth={8} />
+    {[-60, 0, 60].map(k => <rect key={k} x={k - 10} y={-470} width={20} height={150} rx={8} fill="#d8d8d2" />)}
+    <path d="M-160 -270 L160 -270 L150 -220 L-150 -220 Z" fill="#f4f4f0" stroke="#0c0c10" strokeWidth={8} />
+    <path d="M-140 -220 L-170 0 M140 -220 L170 0 M-100 -220 L-90 0 M100 -220 L90 0" stroke="#f4f4f0" strokeWidth={26} strokeLinecap="round" />
+    <path d="M-140 -220 L-170 0 M140 -220 L170 0" stroke="#0c0c10" strokeWidth={3} opacity={0.3} />
+    {tape > 0 && [-430, -330].map(ty => <rect key={ty} x={-130} y={ty} width={260} height={34} fill="#a88a5a" opacity={tape * 0.95} stroke="#0c0c10" strokeWidth={3} />)}
+    {torn > 0 && [-430, -330].map(ty => <g key={'t' + ty} opacity={torn}><path d={`M-130 ${ty} l60 0 l-10 30 l20 40 l-50 -10 Z`} fill="#a88a5a" stroke="#0c0c10" strokeWidth={3} />
+      <path d={`M130 ${ty} l-50 0 l10 50 l-30 30 l70 -20 Z`} fill="#a88a5a" stroke="#0c0c10" strokeWidth={3} /></g>)}
+  </svg>);
+// Llavero (over= de Char: va colgado del cuello)
+export const KEYS_NECK = (<g>
+  <path d="M470 470 Q540 640 620 470" stroke="#8a6a2a" strokeWidth={8} fill="none" />
+  <circle cx={545} cy={640} r={30} fill="none" stroke="#c7ccd3" strokeWidth={10} />
+  {[-1, 0, 1].map(k => <g key={k} transform={`rotate(${k * 25} 545 660)`}><rect x={535} y={660} width={20} height={90} rx={4} fill="#e0c060" stroke="#0c0c10" strokeWidth={4} />
+    <rect x={555} y={720} width={18} height={10} fill="#e0c060" /></g>)}</g>);
+// Piscina del conjunto al amanecer, vista desde arriba en perspectiva. float = cuerpos flotando boca abajo; frame = marco de la ventana
+export const WindowFrame = () => (<SV><rect width="1080" height="240" fill="#d8ccb0" /><rect width="90" height="1920" fill="#d8ccb0" /><rect x="990" width="90" height="1920" fill="#d8ccb0" />
+  <rect y="1760" width="1080" height="160" fill="#d8ccb0" /><rect x={90} y={240} width={900} height={1520} fill="none" stroke="#3a3c42" strokeWidth={20} />
+  <line x1="540" y1="240" x2="540" y2="1760" stroke="#3a3c42" strokeWidth={16} /></SV>);
+export const Pool: React.FC<{t: number; sky?: string; float?: number; frame?: boolean; red?: number}> = ({t, sky = 'dawn', float = 1, frame = false, red = 0}) => { const c = SKY[sky] || SKY.night;
+  return (<SV><Defs />
+    <defs><linearGradient id={`pl-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a9ab0" /><stop offset="1" stopColor="#1a6a8a" /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#pl-${sky})`} />
+    <Torre x={-60} top={300} w={360} lit={0.1} seed={5} day={sky === 'day'} /><Torre x={780} top={260} w={360} lit={0.1} seed={6} day={sky === 'day'} />
+    <rect y="900" width="1080" height="1020" fill="#c8c0b0" />
+    {[...Array(14)].map((_, i) => <line key={i} x1={0} y1={900 + i * 75} x2={1080} y2={900 + i * 75} stroke="#b0a898" strokeWidth={3} />)}
+    <Palma x={160} y={1000} s={0.8} t={t} /><Palma x={950} y={980} s={0.85} t={t + 1} />
+    <polygon points="230,1020 850,1020 1020,1700 60,1700" fill="url(#water)" stroke="#e8e4da" strokeWidth={22} />
+    {[...Array(6)].map((_, i) => { const y = 1080 + i * 110 + 8 * Math.sin(t * 2 + i); return <path key={i} d={`M${200 - i * 25} ${y} q60 -14 120 0 t120 0 t120 0 t120 0 t120 0 t120 0`} stroke="#8ad8e8" strokeWidth={5} fill="none" opacity={0.35} />; })}
+    {float > 0 && [...Array(7)].map((_, i) => { const x = 300 + random('px' + i) * 480, y = 1110 + random('py' + i) * 480, s = 0.7 + (y - 1100) / 900, b = 5 * Math.sin(t * 1.8 + i);
+      return <g key={i} opacity={float} transform={`translate(${x},${y + b}) scale(${s}) rotate(${(random('pr' + i) - 0.5) * 60})`}>
+        <ellipse cx={0} cy={0} rx={90} ry={34} fill={['#1f3a78', '#8a1a20', '#4a4f5a', '#c8b040', '#e8e8e8', '#2e8b57', '#7d3c98'][i]} stroke="#0c0c10" strokeWidth={5} />
+        <circle cx={-100} cy={0} r={28} fill="#3a2a1a" stroke="#0c0c10" strokeWidth={5} />
+        <rect x={60} y={-30} width={90} height={18} rx={9} fill="#2a2c34" /><rect x={60} y={12} width={90} height={18} rx={9} fill="#2a2c34" /></g>; })}
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+    {frame && <g><rect width="1080" height="240" fill="#d8ccb0" /><rect width="90" height="1920" fill="#d8ccb0" /><rect x="990" width="90" height="1920" fill="#d8ccb0" />
+      <rect y="1760" width="1080" height="160" fill="#d8ccb0" /><rect x={90} y={240} width={900} height={1520} fill="none" stroke="#3a3c42" strokeWidth={20} />
+      <line x1="540" y1="240" x2="540" y2="1760" stroke="#3a3c42" strokeWidth={16} /></g>}
+  </SV>); };
+// Agua de la piscina por delante (tapa las piernas de los que están adentro). y = superficie
+export const PoolFront: React.FC<{t: number; y: number}> = ({t, y}) => (<SV>
+  <path d={`M0 ${y} ${[...Array(10)].map((_, i) => `Q${i * 120 + 60} ${y + 14 * Math.sin(t * 3 + i)} ${(i + 1) * 120} ${y}`).join(' ')} L1080 1920 L0 1920 Z`} fill="#1f80a0" opacity={0.86} />
+  <path d={`M0 ${y} ${[...Array(10)].map((_, i) => `Q${i * 120 + 60} ${y + 14 * Math.sin(t * 3 + i)} ${(i + 1) * 120} ${y}`).join(' ')}`} stroke="#9ae0f0" strokeWidth={8} fill="none" opacity={0.7} />
+</SV>);
+// Escalera de la torre a oscuras: tramos de concreto, baranda, puerta metálica en el descanso. bang = la puerta golpea;
+// beam = linterna del celular (x del haz, 0 = apagada)
+export const Stairwell: React.FC<{t: number; bang?: number; beam?: number; bx?: number; red?: number}> = ({t, bang = 0, beam = 1, bx = 540, red = 0}) => { const dx = Math.sin(t * 55) * 10 * bang;
+  return (<SV><Defs />
+    <defs><mask id="beam"><rect width="1080" height="1920" fill="white" />
+      <polygon points={`${bx - 40},1920 ${bx + 40},1920 ${bx + 420},500 ${bx - 420},500`} fill="black" opacity={0.85 * beam} filter="url(#blur6)" />
+      <ellipse cx={bx} cy={900} rx={460} ry={520} fill="black" opacity={0.5 * beam} filter="url(#blur6)" /></mask></defs>
+    <rect width="1080" height="1920" fill="#5a5c62" />
+    <rect y="1240" width="1080" height="680" fill="#6a6c70" />
+    {[...Array(8)].map((_, i) => <g key={'s' + i}><rect x={20 + i * 62} y={1240 - (i + 1) * 62} width={620 - i * 62} height={62} fill={i % 2 ? '#7a7c80' : '#6e7074'} stroke="#3a3c40" strokeWidth={4} /></g>)}
+    <path d="M60 1180 L560 680" stroke="#2a2c30" strokeWidth={14} /><path d="M60 1240 L60 1180 M310 990 L310 930 M560 740 L560 680" stroke="#2a2c30" strokeWidth={10} />
+    <rect x={640} y={730} width={440} height={30} fill="#7a7c80" stroke="#3a3c40" strokeWidth={4} /><rect x={640} y={760} width={440} height={480} fill="#4a4c50" />
+    <g transform={`translate(${dx},0)`}><rect x={720} y={300} width={260} height={440} fill="#7a3a2a" stroke="#0c0c10" strokeWidth={10} />
+      <rect x={745} y={330} width={210} height={100} fill="#6a3224" stroke="#0c0c10" strokeWidth={4} /><circle cx={748} cy={540} r={15} fill="#c7ccd3" stroke="#0c0c10" strokeWidth={4} />
+      <rect x={720} y={734} width={260} height={8} fill={bang > 0 ? '#ff4a3a' : '#0c0c10'} opacity={bang > 0 ? 0.7 : 1} /></g>
+    {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+    <rect width="1080" height="1920" fill="#000" opacity={0.92} mask="url(#beam)" />
+  </SV>); };
+// Carro parqueado (x = centro, y = piso)
+export const Car: React.FC<{x: number; y: number; s?: number; col?: string; flip?: boolean}> = ({x, y, s = 1, col = '#8a8c90', flip = false}) => (
+  <svg viewBox="-300 -230 600 240" style={{position: 'absolute', left: x - 300 * s, top: y - 230 * s, width: 600 * s, height: 240 * s, overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined}}>
+    <path d="M-280 -40 L-270 -120 L-150 -130 L-90 -210 L110 -210 L180 -130 L270 -115 L285 -40 Z" fill={col} stroke="#0c0c10" strokeWidth={8} />
+    <path d="M-80 -195 L-10 -195 L-10 -135 L-130 -135 Z M10 -195 L100 -195 L160 -135 L10 -135 Z" fill="#2a3440" />
+    {[-170, 170].map(wx => <g key={wx}><circle cx={wx} cy={-30} r={50} fill="#15161a" /><circle cx={wx} cy={-30} r={20} fill="#6a6c72" /></g>)}
+    <rect x={250} y={-110} width={30} height={20} fill="#f0e0a0" /><rect x={-282} y={-110} width={22} height={20} fill="#a02020" />
+  </svg>);
+// Sótano con carros y columnas, luces que titilan
+export const Sotano: React.FC<{t: number; light?: number; red?: number}> = ({t, light = 0.6, red = 0}) => (<SV><Defs />
+  <rect width="1080" height="1920" fill="#14161c" /><rect y="1150" width="1080" height="770" fill="#26282e" />
+  <rect y="180" width="1080" height="60" fill="#1e2026" />
+  {[0, 1, 2, 3].map(i => <rect key={i} x={60 + i * 280} y={1150} width={12} height={770} fill="#e6c840" opacity={0.45} />)}
+  {[100, 540, 980].map(x => <g key={x}><rect x={x - 40} y={240} width={80} height={910} fill="#30333a" stroke="#0c0c10" strokeWidth={5} />
+    <rect x={x - 40} y={900} width={80} height={60} fill="#e6c840" opacity={0.5} /><rect x={x - 40} y={980} width={80} height={60} fill="#1a1a1a" opacity={0.6} /></g>)}
+  <Tubes t={t} light={light} y={270} n={3} />
+  {red > 0 && <rect width="1080" height="1920" fill="#ff0010" opacity={0.18 * red} />}
+  <rect width="1080" height="1920" fill="#000" opacity={0.6 * (1 - light)} />
+</SV>);
+// Retén del Ejército en la Autopista Sur al atardecer: cerros de Cali con las tres cruces, barricada, reflector
+export const Checkpoint: React.FC<{t: number; sky?: string; light?: number}> = ({t, sky = 'dusk', light = 1}) => { const c = SKY[sky] || SKY.night;
+  return (<SV><Defs />
+    <defs><linearGradient id={`ck-${sky}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c[0]} /><stop offset="1" stopColor={c[1]} /></linearGradient></defs>
+    <rect width="1080" height="1920" fill={`url(#ck-${sky})`} />
+    <path d="M-20 900 Q160 560 360 640 Q520 420 700 560 Q860 470 1100 640 L1100 1000 L-20 1000 Z" fill="#1c2430" />
+    {[[620, 470], [660, 455], [700, 470]].map(([x, y], i) => <path key={i} d={`M${x} ${y} v-70 M${x - 18} ${y - 48} h36`} stroke="#d8dcea" strokeWidth={8} />)}
+    {[...Array(8)].map((_, i) => { const h = 160 + ((i * 97) % 200); return <rect key={i} x={i * 140 - 20} y={1000 - h} width={120} height={h} fill="#10141c" />; })}
+    <rect y="1000" width="1080" height="80" fill="#4a4e57" stroke="#0c0c10" strokeWidth={6} />
+    <rect y="1080" width="1080" height="840" fill="#2a2c32" />
+    {[...Array(5)].map((_, i) => <rect key={i} x={i * 260 - 40} y={1500} width={150} height={16} fill="#e8e8e8" opacity={0.5} />)}
+    <g><rect x={40} y={1200} width={420} height={60} fill="#e8e8e8" stroke="#0c0c10" strokeWidth={6} />
+      {[0, 1, 2, 3].map(i => <polygon key={i} points={`${60 + i * 100},1200 ${110 + i * 100},1200 ${80 + i * 100},1260 ${30 + i * 100},1260`} fill="#c8202a" />)}
+      {[80, 420].map(lx => <rect key={lx} x={lx} y={1260} width={16} height={90} fill="#3a3c42" />)}</g>
+    <circle cx={980} cy={420} r={34 + 3 * Math.sin(t * 5)} fill="#fffbe8" opacity={light} /><circle cx={980} cy={420} r={260} fill="#fff6d0" opacity={0.14 * light} />
+    <polygon points="980,420 560,1600 1180,1600" fill="#fff6d0" opacity={0.07 * light} />
+  </SV>); };
+// Primer plano de un brazo: scratch = arañazos (morados con el tiempo, 0..1); grip = mano gris con uñas que aprieta; beam = linterna
+export const ArmCloseup: React.FC<{t: number; skin?: string; sleeve?: string; scratch?: number; purple?: number; grip?: number; beam?: number}> = ({t, skin = '#d49b74', sleeve = '#e05a9a', scratch = 0, purple = 0, grip = 0, beam = 0}) => (<SV>
+  <rect width="1080" height="1920" fill="#0a0b10" />
+  {beam > 0 && <ellipse cx={540} cy={960} rx={600} ry={520} fill="#fff6d0" opacity={0.12 * beam} />}
+  <g transform="rotate(-12 540 960)">
+    <rect x={-100} y={780} width={1300} height={360} rx={170} fill={skin} stroke="#0c0c10" strokeWidth={12} />
+    <rect x={-100} y={760} width={360} height={400} rx={40} fill={sleeve} stroke="#0c0c10" strokeWidth={12} />
+    <ellipse cx={1120} cy={960} rx={160} ry={190} fill={skin} stroke="#0c0c10" strokeWidth={12} />
+    {scratch > 0 && [0, 1, 2, 3].map(i => <path key={i} d={`M${470 + i * 70} ${850 + i * 6} q30 ${120 * scratch} ${70} ${230 * scratch}`} stroke={purple > 0.5 ? '#5a2a6a' : '#b01818'} strokeWidth={18} fill="none" strokeLinecap="round" />)}
+    {purple > 0 && <ellipse cx={600} cy={960} rx={230} ry={150} fill="#5a2a6a" opacity={0.35 * purple} />}
+    {purple > 0 && [...Array(10)].map((_, i) => { const a = random('vn' + i) * 6.28; return <path key={i} d={`M${600 + Math.cos(a) * 120} ${960 + Math.sin(a) * 80} q${Math.cos(a) * 60} ${Math.sin(a) * 30 + 20} ${Math.cos(a) * 180} ${Math.sin(a) * 100}`} stroke="#3a1a4a" strokeWidth={6} fill="none" opacity={0.6 * purple} />; })}
+  </g>
+  {grip > 0 && <g transform={`translate(0,${-260 * (1 - grip)})`} opacity={Math.min(1, grip * 2)}>
+    <path d="M380 520 L460 900 L780 900 L820 520 Z" fill="#7f9479" stroke="#0c0c10" strokeWidth={12} />
+    {[0, 1, 2, 3].map(i => <g key={i}><rect x={430 + i * 90} y={860} width={70} height={230} rx={34} fill="#7f9479" stroke="#0c0c10" strokeWidth={10} />
+      <path d={`M${438 + i * 90} 1070 l27 60 l27 -60 Z`} fill="#e6dcbc" stroke="#0c0c10" strokeWidth={5} /></g>)}
+    <path d="M400 520 L380 300 M800 520 L830 300" stroke="#3a3c42" strokeWidth={30} />
+  </g>}
+</SV>);
+// Mano envuelta en un trapo (primer plano). col pasa de blanco a negro; drip = gotas
+export const RagHand: React.FC<{t: number; col?: string; drip?: number; skin?: string}> = ({t, col = '#e8e4da', drip = 0, skin = '#c68a62'}) => (<SV>
+  <rect width="1080" height="1920" fill="#0a0b10" />
+  <rect x={430} y={1250} width={260} height={700} rx={60} fill="#7d3c98" stroke="#0c0c10" strokeWidth={12} />
+  <rect x={460} y={1050} width={210} height={260} rx={50} fill={skin} stroke="#0c0c10" strokeWidth={12} />
+  <path d="M380 1100 Q360 760 560 700 Q760 720 740 1100 Q560 1180 380 1100 Z" fill={col} stroke="#0c0c10" strokeWidth={12} />
+  {[0, 1, 2].map(i => <path key={i} d={`M${400 + i * 20} ${900 + i * 70} Q560 ${860 + i * 70} ${720 - i * 10} ${920 + i * 70}`} stroke="#0c0c10" strokeWidth={5} fill="none" opacity={0.35} />)}
+  {[0, 1, 2, 3].map(i => <rect key={'f' + i} x={420 + i * 75} y={600 - (i === 1 || i === 2 ? 40 : 0)} width={62} height={150} rx={30} fill="#8aa082" stroke="#0c0c10" strokeWidth={8} />)}
+  {[0, 1, 2, 3].map(i => <path key={'n' + i} d={`M${428 + i * 75} ${606 - (i === 1 || i === 2 ? 40 : 0)} l23 -50 l23 50 Z`} fill="#e6dcbc" stroke="#0c0c10" strokeWidth={4} />)}
+  {drip > 0 && [0, 1, 2].map(i => { const p = (t * 0.8 + i / 3) % 1; return <ellipse key={i} cx={520 + i * 50} cy={1130 + p * 500} rx={12} ry={18} fill="#1a0a0a" opacity={drip * (1 - p)} />; })}
+</SV>);
+// Celular con un audio de WhatsApp (sin texto): burbuja verde con onda que avanza. play 0..1
+export const PhoneAudio: React.FC<{t: number; play?: number}> = ({t, play = 0}) => (<SV>
+  <rect width="1080" height="1920" fill="#0a0b10" />
+  <ellipse cx={540} cy={960} rx={520} ry={700} fill="#9ad0ff" opacity={0.08} />
+  <rect x={250} y={380} width={580} height={1160} rx={70} fill="#15161a" stroke="#0c0c10" strokeWidth={10} />
+  <rect x={280} y={440} width={520} height={1040} rx={30} fill="#e8dfd2" />
+  <rect x={280} y={440} width={520} height={110} fill="#1f6a5a" /><circle cx={340} cy={495} r={32} fill="#c8d0d8" />
+  <rect x={390} y={470} width={180} height={20} rx={10} fill="#e8f0ea" opacity={0.8} />
+  <g transform="translate(330,900)"><rect x={0} y={0} width={440} height={150} rx={30} fill="#d8f8c8" stroke="#0c0c10" strokeWidth={4} />
+    <polygon points="40,45 40,105 90,75" fill="#4a5a60" />
+    {[...Array(22)].map((_, i) => { const h = 16 + 50 * Math.abs(Math.sin(i * 1.7 + 0.5)) * (i / 22 < play ? 0.8 + 0.2 * Math.sin(t * 20 + i) : 1);
+      return <rect key={i} x={120 + i * 13} y={75 - h / 2} width={7} height={h} rx={3} fill={i / 22 < play ? '#1f8a5a' : '#8aa0a0'} />; })}
+    <circle cx={120 + 286 * play} cy={75} r={13} fill="#1f8a5a" /></g>
+  <rect x={190} y={1250} width={220} height={420} rx={100} fill="#d49b74" stroke="#0c0c10" strokeWidth={10} transform="rotate(-20 300 1460)" />
+</SV>);

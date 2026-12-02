@@ -134,7 +134,10 @@ Pasos para una historia nueva <slug> (3 partes):
    blancos repetidos o mirando una hoja de cuadros cada 0,2 s antes de publicar.
    Historias hechas con este motor: zombi_super (supermercado), zombi_transmi (TransMilenio), zombi_metrocable (Metrocable de Medellín),
    zombi_centrocomercial (centro comercial de Bogotá en diciembre, Papá Noel zombi),
-   zombi_estadio (El Campín en la final del fútbol: Stadium, Tunnel, Locker, Bench, Oblea, Ball, StadiumGate, BusDoor; BusSide acepta col=).
+   zombi_estadio (El Campín en la final del fútbol: Stadium, Tunnel, Locker, Bench, Oblea, Ball, StadiumGate, BusDoor; BusSide acepta col=),
+   zombi_conjunto (conjunto residencial de Cali en la noche de las velitas: Conjunto, Farol, FarolRow, BigCandle, Salon + SalonGlass (zombis pegados al vidrio),
+   Rimax, KEYS_NECK, Pool + PoolFront + WindowFrame (cuerpos flotando que se levantan), Stairwell (linterna del celular), Sotano, Car, Checkpoint (Autopista Sur,
+   cerro de las Tres Cruces), ArmCloseup (arañazos/mano zombi que agarra), RagHand, PhoneAudio (audio de WhatsApp sin texto)).
    Escenarios del Metrocable en sets.tsx: Ladera, CableLine, Pylon, Cabin, CabinInside, VoidOutside, CabinDoorFrame, Barrio, Estacion.
    Escenarios del centro comercial: Mall (esc, tree), Garland, XmasTree, SantaThrone, ToyStore, FoodCourt, FoodTable, Rooftop (cerros de Bogotá),
    Helicopter, MallOutside, Extinguisher, PowderCloud, Radio. Char acepta over= (dibujo encima, p. ej. SANTA_HAT / SANTA_ZOMBIE) y zclothes= (ropa del zombi);
