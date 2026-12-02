@@ -32,8 +32,8 @@ EXTRA = {"L": ("asplit[a][b];[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=1
                "vibrato=f=5.5:d=0.3,tremolo=f=6:d=0.45,highpass=f=90,"
                "aecho=0.8:0.75:110|230|420|700:0.5|0.38|0.26|0.16"),
          # A = voz que no es del todo humana: se oye a través de la puerta, con una segunda voz grave que va un pelo atrasada
-         "A": ("asplit[a][b];[b]rubberband=pitch=0.62:formant=shifted,adelay=38,volume=0.5[g];[a][g]amix=inputs=2:normalize=0,"
-               "lowpass=f=2300,highpass=f=110,vibrato=f=3:d=0.12,aecho=0.7:0.6:35|80:0.35|0.2")}
+         "A": ("asplit[a][b];[b]rubberband=pitch=0.55:formant=shifted,adelay=45,volume=0.85[g];[a][g]amix=inputs=2:normalize=0,"
+               "lowpass=f=2100,highpass=f=90,vibrato=f=3:d=0.18,tremolo=f=9:d=0.25,aecho=0.7:0.6:35|80|160:0.4|0.25|0.15")}
 def chain(pitch):
     return (f"rubberband=pitch={pitch}:formant=preserved,highpass=f=55,equalizer=f=120:t=q:w=1.2:g=3,"
             "equalizer=f=2800:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2,"

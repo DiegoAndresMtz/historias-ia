@@ -178,8 +178,11 @@ def whine(d=1.6):
         v = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)
         v = bp(v, 600, 3800) + bp(rng.normal(0, 1, len(t)), 1500, 5000) * 0.12
         v *= np.sin(np.pi * t / dd) ** 0.7
+        f2 = f * 0.5 + 8 * np.sin(2 * np.pi * 2.1 * t); ph2 = 2 * np.pi * np.cumsum(f2) / SR    # debajo, algo grave imita el mismo quejido
+        v += bp(np.tanh(2.5 * np.sin(ph2)), 150, 1400) * 0.45 * np.sin(np.pi * t / dd) ** 2
         put(o, v, s)
-    return o * 0.55
+    o += np.concatenate([np.zeros(int(0.03 * SR)), o[:-int(0.03 * SR)]]) * 0.35                 # eco corto: suena «hueco»
+    return o * 0.6
 def scratch(n=6):
     """Uñas rascando madera."""
     o = np.zeros(int((n * 0.22 + 0.4) * SR))
@@ -237,7 +240,7 @@ for (a, kind), (b, _) in zip(bounds, bounds[1:]):
     fade[:fl] = np.linspace(0, 1, fl); fade[-fl:] = np.linspace(1, 0, fl)
     if kind and kind.startswith("amb:"):   # capas de ambiente grabado, en bucle
         for j, nm in enumerate(kind[4:].split("+")):
-            x = real(nm); x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.09 * (1 if j == 0 else 0.6)
+            x = real(nm); x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * (0.11 if getattr(G, 'STYLE', '') == '3d' else 0.09) * (1 if j == 0 else 0.6)
             reps = int(np.ceil((ib - ia) / len(x))) + 1; seg = np.tile(x, reps)[:ib - ia]
             mus[ia:ib] += seg * fade
         continue
@@ -270,7 +273,13 @@ ir_t = np.arange(int(2.4 * SR)) / SR; ir = rng.normal(0, 1, len(ir_t)) * np.exp(
 bed = (out + mus) * dip + fftconvolve(mix_rev * dip, ir)[:N] * 0.3
 sr, v = wavfile.read(f"{B}/voz.wav"); v = v.astype(float) / 32768; v = np.pad(v, (0, max(0, N - len(v))))[:N]
 ve = np.convolve(np.abs(v), np.ones(4410) / 4410, mode="same"); ve /= ve.max()
-bed *= 1 - 0.5 * np.clip(ve * 3, 0, 1)
-bed /= np.abs(bed).max() / 0.55
-final = v + bed * 0.8; final /= np.abs(final).max() / 0.95
+if getattr(G, "STYLE", "") == "3d":   # 3D: efectos y ambiente más presentes (Diego: «no da casi miedo»); los golpes se comprimen para que no tapen todo
+    bed *= 1 - 0.6 * np.clip(ve * 3, 0, 1)
+    pk = np.percentile(np.abs(bed), 99.7); bed = np.tanh(bed / (pk + 1e-9) * 0.9) * 0.8
+    final = v * 0.92 + bed * 0.85
+else:
+    bed *= 1 - 0.5 * np.clip(ve * 3, 0, 1)
+    bed /= np.abs(bed).max() / 0.55
+    final = v + bed * 0.8
+final /= np.abs(final).max() / 0.95
 wavfile.write(f"{B}/mix.wav", SR, (final * 32767).astype(np.int16)); print(PART, "mix ok")

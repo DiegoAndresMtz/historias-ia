@@ -22,12 +22,13 @@ const talkAt = (t: number, voice: string) => { const l = TL1.lines.find(x => t >
 
 export const FILES = ['readyplayer.me.glb', 'facecap.glb', 'ShibaInu.glb', 'Door_1.glb', 'Couch_Medium1.glb', 'Table_RoundLarge.glb', 'Chair_1.glb', 'Window_Large1.glb',
   'Light_Floor1.glb', 'Carpet_1.glb', 'Bookshelf.glb', 'Houseplant_1.glb', 'Shelf_1.glb', 'CommonTree_Dead_1.glb', 'CommonTree_Dead_3.glb', 'PineTree_1.glb', 'PineTree_3.glb',
-  'Bush_1.glb', 'Rock_1.glb',
+  'Bush_1.glb', 'Rock_1.glb', 'anims/M_Standing_Idle_001.glb',
   'anims/M_Standing_Idle_Variations_002.glb', 'anims/M_Standing_Idle_Variations_005.glb', 'anims/M_Standing_Expressions_012.glb', 'anims/M_Standing_Expressions_018.glb',
   'anims/M_Talking_Variations_005.glb', 'anims/M_Talking_Variations_002.glb', 'anims/M_Walk_001.glb', 'anims/M_Walk_Backwards_001.glb', 'anims/M_Crouch_Walk_003.glb'];
 
 // ---------------- reparto ----------------
-const YOU = {tints: {Outfit_Top: '#6d5a44', Outfit_Bottom: '#3d3a36', Headwear: '#e8cf96'}};
+// tú: un muchacho joven (sin bigote, chaqueta y jean), sombrero de paja
+const YOU = {tints: {Outfit_Top: '!#3b4656', Outfit_Bottom: '!#2a3550', Footwear: '!#d8d8d8', Headwear: '#e8cf96'}, hide: ['Beard']};
 const ABUELO = {tints: {Headwear: '!#6f6a63', Beard: '!#c9c6bf', Outfit_Top: '#5a4a3a', Outfit_Bottom: '#3a332c'}};
 const COSA = {tints: {Wolf3D_Head: '#6f766a', Wolf3D_Body: '#6f766a', EyeLeft: '!#000000', EyeRight: '!#000000', Headwear: '!#3a3836', Beard: '!#8a8a86',
   Outfit_Top: '#1e1a18', Outfit_Bottom: '#141210', Teeth: '#5a5040'}};
@@ -52,7 +53,7 @@ const Canvas: React.FC<{children: any; fog?: string; dens?: number; exp?: number
 // ---------------- sala de la finca ----------------
 const Box: React.FC<{p: V3; s: V3; c: string; r?: number; e?: string; ei?: number}> = ({p, s, c, r = 0.9, e, ei = 1}) => (
   <mesh position={p} castShadow receiveShadow><boxGeometry args={s} /><meshStandardMaterial color={c} roughness={r} emissive={e || '#000'} emissiveIntensity={e ? ei : 0} /></mesh>);
-const Room: React.FC<{t: number; lamp?: number; doorShake?: number; under?: number}> = ({t, lamp = 1, doorShake = 0, under = 1}) => {
+const Room: React.FC<{t: number; lamp?: number; doorShake?: number; under?: number; bedUser?: boolean}> = ({t, lamp = 1, doorShake = 0, under = 1, bedUser = false}) => {
   const fl = 1 - 0.12 * (Math.sin(t * 13) > 0.93 ? 1 : 0);
   const ds = doorShake * Math.sin(t * 60) * 0.012;
   return (<>
@@ -75,7 +76,10 @@ const Room: React.FC<{t: number; lamp?: number; doorShake?: number; under?: numb
     <group position={[-3.08, 1.0, -0.6]} rotation={[0, Math.PI / 2, 0]}><Prop file="Window_Large1.glb" h={1.3} /></group>
     <mesh position={[-3.09, 1.65, -0.6]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[1.2, 1.2]} /><meshBasicMaterial color="#1b2747" /></mesh>
     {/* muebles */}
-    <group position={[2.3, 0, 0.3]} rotation={[0, -Math.PI / 2, 0]}><Prop file="Couch_Medium1.glb" h={0.85} tint="#9a7a5a" /></group>
+    {/* cama sencilla de madera (cabecera hacia la lámpara), cobija roja */}
+    <Box p={[BED[0], 0.18, BED[2]]} s={[1.0, 0.36, 2.0]} c="#4a3020" /><Box p={[BED[0], 0.45, BED[2]]} s={[0.95, 0.18, 1.95]} c="#d6cdbb" />
+    {bedUser ? <Box p={[BED[0], 0.72, BED[2] + 0.45]} s={[0.99, 0.27, 1.12]} c="#7a2e2a" r={1} /> : <Box p={[BED[0], 0.56, BED[2] + 0.3]} s={[0.99, 0.06, 1.35]} c="#7a2e2a" />}<Box p={[BED[0], 0.6, BED[2] - 0.78]} s={[0.6, 0.12, 0.34]} c="#ece6da" />
+    <Box p={[BED[0], 0.55, BED[2] - 1.0]} s={[1.0, 1.1, 0.07]} c="#3f2818" /><Box p={[BED[0], 0.35, BED[2] + 1.0]} s={[1.0, 0.7, 0.06]} c="#3f2818" />
     <group position={[1.9, 0, -1.2]}><Prop file="Light_Floor1.glb" h={1.6} emissive="#ffb060" /></group>
     <group position={[1.3, 0, -0.9]}><Prop file="Table_RoundLarge.glb" h={0.76} tint="#8a6a4a" /></group>
     <group position={[0.65, 0, -0.95]} rotation={[0, Math.PI / 2, 0]}><Prop file="Chair_1.glb" h={0.95} tint="#8a6a4a" /></group>
@@ -115,6 +119,9 @@ const Outside: React.FC<{t: number; bulb?: number}> = ({t, bulb = 1}) => {
 
 // ---------------- estado del mundo en el tiempo ----------------
 const YOU_POS: V3 = [-0.25, 0, 0.35];
+// la cama contra la pared derecha; tú acostado de lado mirando a la pared, Canela dormida a tus pies
+const BED: V3 = [2.55, 0, 0.35]; const MAT = 0.6;
+const SLEEP_YOU: V3 = [2.6, 0.66, 1.38], SLEEP_DOG: V3 = [2.4, 0.85, 1.0];
 const DOG_SLEEP: V3 = [0.15, 0, 0.75], TABLE: V3 = [1.3, 0, -0.85];
 const DOOR_IN: V3 = [0.2, 1.2, -2.5];
 
@@ -124,17 +131,18 @@ const p01: S = ({t}) => { const k = ramp(t, 0, 4.6);   // afuera: «tu perra» r
     <Outside t={t} />
     <Dog t={t} position={[0.25, 0.05, 0.45]} rotY={Math.PI + 0.15} anims={[[0, 'Attack']]} speed={0.55} tint="#9a8a7a" h={0.58} />
   </Canvas>); };
-const p02: S = ({t}) => { const k = ramp(t, 6.0, 1.5);   // adentro: Canela dormida a tus pies; la cámara sube a tu cara
-  return (<Canvas fog="#120c08" dens={0.03}><Cam t={t} pos={lerp3([0.9, 0.3, 1.6], [0.55, 1.15, 1.75], k)} look={lerp3([0.05, 0.15, 0.6], [-0.25, 1.55, 0.35], k)} fov={40} />
-    <Room t={t} />
-    <Person t={t} position={YOU_POS} rotY={0.35} clips={[[0, IDLE]]} look={[[0, DOOR_IN]]} fear={0.35} seed={2} {...YOU} />
-    <Dog t={t} position={DOG_SLEEP} rotY={1.2} anims={[[0, 'Death']]} h={0.5} />
+const Sleeper: React.FC<{t: number}> = ({t}) => <Person t={t} position={SLEEP_YOU} rotY={Math.PI / 2} lie clips={[[0, 'anims/M_Standing_Idle_001.glb']]} seed={2} {...YOU} />;
+const p02: S = ({t}) => { const k = ramp(t, 5.6, 1.9);   // adentro: estás dormido; Canela dormida a tus pies, en la cama
+  return (<Canvas fog="#120c08" dens={0.03}><Cam t={t} pos={lerp3([0.55, 1.85, 2.15], [1.15, 1.55, 1.75], ramp(t, 5.0, 2.5))} look={lerp3([2.45, 0.8, 0.9], [2.5, 0.75, 0.2], ramp(t, 5.0, 2.5))} fov={44} />
+    <Room t={t} lamp={0.6} bedUser />
+    <Sleeper t={t} />
+    <Dog t={t} position={SLEEP_DOG} rotY={1.2} anims={[[0, 'Death']]} h={0.45} />
   </Canvas>); };
-const p03: S = ({t}) => { const up = WT('p03', 'cabeza');   // plano general; Canela levanta la cabeza
-  return (<Canvas fog="#120c08" dens={0.025}><Cam t={t} pos={lerp3([2.4, 1.75, 2.3], [2.0, 1.5, 1.9], ramp(t, 8.2, 6))} look={[-0.05, 0.75, 0.45]} fov={46} />
-    <Room t={t} />
-    <Person t={t} position={YOU_POS} rotY={0.35} clips={[[0, IDLE], [11.5, WORRY]]} look={[[0, DOOR_IN], [up, [DOG_SLEEP[0], 0.3, DOG_SLEEP[2]]]]} fear={0.4} seed={2} {...YOU} />
-    <Dog t={t} position={DOG_SLEEP} rotY={1.2} anims={[[0, 'Death'], [up - 0.2, 'Idle_2_HeadLow']]} h={0.5} />
+const p03: S = ({t}) => { const up = WT('p03', 'cabeza');   // plano general del cuarto; a las tres, Canela levanta la cabeza
+  return (<Canvas fog="#120c08" dens={0.025}><Cam t={t} pos={lerp3([-0.9, 2.35, 2.35], [-0.5, 2.1, 2.25], ramp(t, 8.2, 6))} look={[2.3, 0.75, 0.3]} fov={46} />
+    <Room t={t} lamp={0.6} bedUser />
+    <Sleeper t={t} />
+    <Dog t={t} position={SLEEP_DOG} rotY={1.2} anims={[[0, 'Death'], [up - 0.2, 'Idle_2_HeadLow']]} h={0.45} tuck={ramp(t, up + 0.5, 1)} />
   </Canvas>); };
 const p04: S = ({t}) => { const wh = WT('p04', 'llorar'), hb = WT('p04', 'hambre');   // por encima del hombro: la puerta
   return (<Canvas fog="#120c08" dens={0.03}><Cam t={t} pos={[0.35, 1.68, 1.45]} look={lerp3([0.0, 1.3, -2.4], [0.15, 1.0, -2.5], ramp(t, 14.7, 5))} fov={lerp(40, 30, ramp(t, 14.7, 5.5))} />

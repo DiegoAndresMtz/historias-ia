@@ -34,8 +34,9 @@ export type PersonP = {t: number; file?: string; position: V3; rotY?: number;
   scale?: V3;                                // estirar (la cosa es más alta y flaca)
   bend?: number;                             // 0..1 doblado hacia delante, manos al piso (en cuatro patas)
   tilt?: number;                             // cabeza ladeada (radianes)
-  arms?: number};                            // brazos: rotación extra hacia delante (prueba)
-export const Person: React.FC<PersonP> = ({t, file = 'readyplayer.me.glb', position, rotY = 0, clips, look = [], talk = 0, fear = 0, tints = {}, hide = [], seed = 1, scale = [1, 1, 1], bend = 0, tilt = 0, arms}) => {
+  arms?: number;                             // brazos: rotación extra hacia delante (prueba)
+  lie?: boolean};                            // acostado de lado (en la cama): la cabeza apunta a -z, la cara a +x
+export const Person: React.FC<PersonP> = ({t, file = 'readyplayer.me.glb', position, rotY = 0, clips, look = [], talk = 0, fear = 0, tints = {}, hide = [], seed = 1, scale = [1, 1, 1], bend = 0, tilt = 0, arms, lie = false}) => {
   const g = LOADED[file];
   const rig = useMemo(() => {
     const o = skClone(g.scene);
@@ -70,10 +71,7 @@ export const Person: React.FC<PersonP> = ({t, file = 'readyplayer.me.glb', posit
   const yaw = ya + (yb - ya) * L.k + noise(t * 0.6, seed) * 0.05, pit = pa + (pb - pa) * L.k + noise(t * 0.5, seed + 3) * 0.03;
   if (B.Neck) { B.Neck.rotateY(yaw * 0.4); B.Neck.rotateX(-pit * 0.35); }
   if (B.Head) { B.Head.rotateY(yaw * 0.55); B.Head.rotateX(-pit * 0.55); }
-  // ojos: pequeños saltos (sacádicos), más rápidos con miedo
-  const sacc = Math.floor(t * (1.3 + 2.5 * fear) + seed);
-  const ex = (Math.sin(sacc * 12.9898 + seed) * 43758.5453 % 1) * 0.18 * (0.5 + fear), ey = (Math.sin(sacc * 78.233 + seed) * 12345.678 % 1) * 0.08;
-  for (const e of ['LeftEye', 'RightEye']) if (B[e]) { B[e].rotateY(ex + yaw * 0.25); B[e].rotateX(ey - pit * 0.2); }
+  // ojos: quietos (siguen la cabeza); antes se movían solos y parecían dar vueltas (Diego, 2-dic)
   // la cosa: doblada en cuatro patas, cabeza ladeada
   if (bend > 0) {
     if (B.Spine) B.Spine.rotateX(0.55 * bend); if (B.Spine1) B.Spine1.rotateX(0.4 * bend); if (B.Spine2) B.Spine2.rotateX(0.3 * bend);
@@ -87,6 +85,7 @@ export const Person: React.FC<PersonP> = ({t, file = 'readyplayer.me.glb', posit
   // boca
   for (const m of rig.faces) { const d = m.morphTargetDictionary; m.morphTargetInfluences[d.mouthOpen] = clamp(talk * 0.85 + fear * 0.12);
     if (d.mouthSmile !== undefined) m.morphTargetInfluences[d.mouthSmile] = -0.0; }
+  if (lie) return <group position={position} rotation={[-Math.PI / 2, 0, 0]}><primitive object={rig.o} rotation={[0, rotY, 0]} scale={scale} /></group>;
   return <primitive object={rig.o} position={position} rotation={[0, rotY, 0]} scale={scale} />;
 };
 
