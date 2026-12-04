@@ -161,7 +161,7 @@ Sintetizados nuevos: whine (chillido de perro), scratch (uñas en la puerta), kn
 ## Banco de historias virales (investigado 2-dic; copiar la FÓRMULA, la historia siempre original y con final cerrado)
 1. «Tu perro llora afuera… pero tu perro está adentro» (#skinwalker 800M+ vistas, #mimic ene-2026) → HECHA: cambiapieles.
 2. La voz de alguien que quieres te pide que abras (mimic) → ya hecha como Remedadora; no repetir pronto.
-3. «Si escuchas esta alerta de emergencia, no mires por la ventana» (analog horror, 2.3 mil millones de vistas en la categoría).
+3. «Si escuchas esta alerta de emergencia, no mires por la ventana» (analog horror, 2.3 mil millones de vistas en la categoría) → HECHA 4-dic: alerta_emergencia (Bogotá, las reglas eran la trampa).
 4. Lugares liminales: el piso del centro comercial que no existe / el pasillo que no termina (liminal spaces 4.9 mil millones).
 5. Criaturas grabadas «por un testigo» en la calle, estilo Cloverfield (cuentas de mini-películas de criaturas).
 6. Conspiración contada como ficción: «lo que el Ejército encontró en la represa» / el gobierno esconde criaturas (los videos de «el gobierno captura monstruos» son tendencia). Siempre como historia, nunca como noticia real.
@@ -185,3 +185,7 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   nunca la historia ni los personajes de otros. Gancho en el primer segundo (la primera frase ya es el conflicto), giro en cada parte, primer susto antes del segundo 15.
   Ambienta en Colombia. No repitas historias de stories/.
 - Render: `bash engine/remo_render.sh <slug> <N> videos/<fecha>/<slug>_pN.mp4` (~6 min por parte; sin GL). Revisa 10+ cuadros con `npx remotion still` antes y después.
+- Piezas nuevas en flat.tsx (4-dic, «Alerta de emergencia»): AlertPhone (alerta roja / noticia azul en el celular), Building (edificio de ladrillo de enfrente con
+  pisos que se apagan `off`, árbol de Navidad en el piso 9, la cosa trepando `climb`, varias `many`, `dawn`), FlacoFace (monstruo flaco: grito `scream`, linterna `burn`, `s` encoge),
+  Gloria (vecina con rulos y gafas; `cosa`, `cry`, `candle`), Peephole (mirilla ojo de pez con algo que se desdobla `unfold`), Keys y Fingers (hijos de Door), CandleHall.
+  Sonido sintetizado nuevo en sfx.py: "alerta" (tono de alerta de emergencia del celular).

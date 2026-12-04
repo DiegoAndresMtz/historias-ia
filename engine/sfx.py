@@ -208,7 +208,15 @@ def phonebuzz():
     """Celular vibrando sobre madera."""
     t = T(1.2); v = np.sign(np.sin(2 * np.pi * 170 * t)) * (np.sin(2 * np.pi * 2.5 * t) > 0)
     return lp(v, 900) * 0.35
-FX.update({"whine": whine, "scratch": scratch, "knock": knock_real, "rooster": rooster, "buzz": phonebuzz})
+def alerta(d=3.0):
+    """Tono de alerta de emergencia del celular (dos tonos juntos, 853 + 960 Hz, en pulsos largos y cortos)."""
+    t = T(d); v = 0.5 * (np.sin(2 * np.pi * 853 * t) + np.sin(2 * np.pi * 960 * t))
+    g = np.zeros(len(t))
+    for a, b in ((0.0, 1.1), (1.35, 1.95), (2.2, 2.85)):
+        ia, ib = int(a * SR), min(len(t), int(b * SR)); n = ib - ia
+        g[ia:ib] = np.minimum(1, np.minimum(np.arange(n), np.arange(n)[::-1]) / (0.01 * SR))
+    return np.tanh(1.6 * v * g) * 0.55
+FX.update({"whine": whine, "scratch": scratch, "knock": knock_real, "rooster": rooster, "buzz": phonebuzz, "alerta": alerta})
 
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():
