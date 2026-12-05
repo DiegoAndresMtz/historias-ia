@@ -189,3 +189,9 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   pisos que se apagan `off`, árbol de Navidad en el piso 9, la cosa trepando `climb`, varias `many`, `dawn`), FlacoFace (monstruo flaco: grito `scream`, linterna `burn`, `s` encoge),
   Gloria (vecina con rulos y gafas; `cosa`, `cry`, `candle`), Peephole (mirilla ojo de pez con algo que se desdobla `unfold`), Keys y Fingers (hijos de Door), CandleHall.
   Sonido sintetizado nuevo en sfx.py: "alerta" (tono de alerta de emergencia del celular).
+- Piezas nuevas en flat.tsx (5-dic, «Reglas de la clínica»): Rosa (abuela paciente: `sleep`, `odd` = la que la imita casi igual, `cosa`, `grin` = boca enorme para el susto, `cry`),
+  NurseFace (la enfermera de blanco: `scream`, `talk`, `tilt`), Hall (pasillo de clínica en perspectiva: `extra` = la 413 de frente al fondo con luz roja, `open`, `nurse` 0→1 se acerca,
+  `flicker`, `dark`, `wall` + `dawn` para el final), DoorPlate (placa de habitación; `red`, `open`, `eyes`), Room (habitación con monitor y suero; `who` rosa/odd/nurse/empty, `dark`, `cap`, `flat`, `dawn`),
+  Hands (manos con la camándula; `side`, `you`, `pull`, `cold`), Note (hoja de reglas escrita a mano; `hi`, `back`), Gap (rendija de la puerta: `nurse` / `drag`).
+  Sonidos sintetizados nuevos en sfx.py: "monitor" (pitidos de clínica) y "flatline" (línea plana). Escena partida A/B: `Split` en remo/src/stories/reglas_clinica.tsx.
+- Banco de historias: 8. Liminal + reglas en un lugar cotidiano (la puerta de más en el pasillo de la clínica) → HECHA 5-dic: reglas_clinica (las reglas las escribió la abuela en 1985).

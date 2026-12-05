@@ -216,7 +216,18 @@ def alerta(d=3.0):
         ia, ib = int(a * SR), min(len(t), int(b * SR)); n = ib - ia
         g[ia:ib] = np.minimum(1, np.minimum(np.arange(n), np.arange(n)[::-1]) / (0.01 * SR))
     return np.tanh(1.6 * v * g) * 0.55
-FX.update({"whine": whine, "scratch": scratch, "knock": knock_real, "rooster": rooster, "buzz": phonebuzz, "alerta": alerta})
+def monitor(n=3, gap=0.85):
+    """Monitor de signos vitales de clínica: pitidos cortos a 1 kHz."""
+    o = np.zeros(int((n * gap + 0.3) * SR)); t = T(0.14)
+    b = (np.sin(2 * np.pi * 980 * t) + 0.25 * np.sin(2 * np.pi * 1960 * t)) * np.minimum(1, np.minimum(np.arange(len(t)), np.arange(len(t))[::-1]) / (0.006 * SR))
+    for i in range(n): put(o, b * 0.45, i * gap)
+    return o
+def flatline(d=3.2):
+    """Monitor en línea plana: un pitido largo y continuo."""
+    t = T(d); v = np.sin(2 * np.pi * 980 * t) + 0.25 * np.sin(2 * np.pi * 1960 * t)
+    return v * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.4) * 0.4
+FX.update({"whine": whine, "scratch": scratch, "knock": knock_real, "rooster": rooster, "buzz": phonebuzz, "alerta": alerta,
+           "monitor": monitor, "flatline": flatline})
 
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():
