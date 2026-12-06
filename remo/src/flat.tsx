@@ -973,3 +973,364 @@ export const Gap: React.FC<{t: number; what: 'nurse' | 'drag'; k?: number}> = ({
     </g>
   </g>);
 };
+
+// =====================================================================================
+// «Las reglas del duende» (6-dic): el duende de Navidad de trapo (muñeco y criatura estirada), Samuel (hermanito),
+// la tarjeta de reglas, la sala con el árbol y el pesebre (Monserrate por la ventana), el cuarto con el clóset,
+// manos que se vuelven de trapo, la caja del duende.
+// =====================================================================================
+const FELT = '#c8202c', FELT_D = '#8f1219', SKIN_E = '#f1c7a3', SKIN_ED = '#d9a882';
+// muñeco de trapo sentado (origen = asiento). eyes: 0 pintados / 1 de verdad; grin: la costura se abre en dientes;
+// tall: la cosa se estira (piernas y brazos largos); you: con tu cara y tu buzo amarillo de la Selección
+export const DollG: React.FC<{t: number; x: number; y: number; s?: number; eyes?: number; grin?: number; tall?: number; you?: boolean; tilt?: number; stand?: boolean}> =
+  ({t, x, y, s = 1, eyes = 0, grin = 0, tall = 0, you = false, tilt = 0, stand = false}) => {
+  const suit = you ? '#f2c230' : FELT, suitD = you ? '#c99a18' : FELT_D, skin = you ? '#c99070' : SKIN_E, skinD = you ? '#a87252' : SKIN_ED;
+  const legL = 150 + 1000 * tall, armL = 150 + 620 * tall, tor = 170 + 260 * tall; const sway = Math.sin(t * 2.2) * 4 * (tall > 0 ? 1 : 0.3);
+  const hy = -tor - 75;
+  const eye = (cx: number) => eyes > 0.05
+    ? <g><ellipse cx={cx} cy={hy} rx={17} ry={20 * eyes} fill="#f6f2e8" /><circle cx={cx + Math.sin(t * 1.3) * 3} cy={hy + 2} r={6} fill="#120404" /><circle cx={cx + 3} cy={hy - 2} r={2} fill="#fff" /></g>
+    : <circle cx={cx} cy={hy} r={10} fill="#111" />;
+  return (<g transform={`translate(${x},${y}) scale(${s}) rotate(${tilt + sway}) translate(0,${stand || tall > 0 ? -legL - 10 : 0})`}>
+    {/* piernas: sentado (hacia adelante) o de pie (largas) */}
+    {stand || tall > 0 ? [-30, 30].map((lx, i) => <g key={i}><path d={`M${lx} -10 L${lx * 1.6} ${legL}`} stroke={suit} strokeWidth={34} strokeLinecap="round" />
+        <path d={`M${lx * 1.6 - 22} ${legL} Q${lx * 1.6 + (i ? 60 : -60)} ${legL + 10} ${lx * 1.6 + (i ? 70 : -70)} ${legL - 30}`} stroke="#1b5e2a" strokeWidth={30} strokeLinecap="round" fill="none" /></g>)
+      : [-35, 35].map((lx, i) => <g key={i}><path d={`M${lx} -10 Q${lx * 1.3} 60 ${lx * 1.5} ${legL}`} stroke={suit} strokeWidth={36} strokeLinecap="round" fill="none" />
+        <path d={`M${lx * 1.5 - 20} ${legL + 8} Q${lx * 1.5 + (i ? 50 : -50)} ${legL + 22} ${lx * 1.5 + (i ? 62 : -62)} ${legL - 20}`} stroke="#1b5e2a" strokeWidth={30} strokeLinecap="round" fill="none" /></g>)}
+    {/* cuerpo */}
+    <path d={`M-62 0 Q-70 ${-tor * 0.6} -48 ${-tor} L48 ${-tor} Q70 ${-tor * 0.6} 62 0 Z`} fill={suit} />
+    <path d={`M20 ${-tor} Q66 ${-tor * 0.6} 62 0 L30 0 Q40 ${-tor * 0.5} 20 ${-tor} Z`} fill={suitD} opacity={0.7} />
+    <rect x={-64} y={-26} width={128} height={20} rx={8} fill="#1d1d1d" /><rect x={-14} y={-28} width={28} height={24} rx={4} fill="#d9b24a" />
+    {/* brazos de trapo */}
+    {[-1, 1].map(sd => <g key={sd}><path d={`M${sd * 48} ${-tor + 20} Q${sd * (90 + 40 * tall)} ${-tor + armL * 0.5} ${sd * (70 + 60 * tall)} ${-tor + armL}`} stroke={suit} strokeWidth={30} strokeLinecap="round" fill="none" />
+      <ellipse cx={sd * (70 + 60 * tall)} cy={-tor + armL + 8} rx={22} ry={26} fill="#f4efe4" /></g>)}
+    {/* cuello blanco en picos */}
+    <path d={`M-70 ${-tor} ${[...Array(7)].map((_, i) => `L${-60 + i * 20} ${-tor + (i % 2 ? 30 : 4)}`).join(' ')} L70 ${-tor} Q0 ${-tor - 20} -70 ${-tor} Z`} fill="#f4efe4" />
+    {/* cabeza */}
+    <path d={`M-76 ${hy - 10} L-112 ${hy - 40} L-70 ${hy + 20} Z M76 ${hy - 10} L112 ${hy - 40} L70 ${hy + 20} Z`} fill={skinD} />
+    <circle cx={0} cy={hy} r={78} fill={skin} />
+    <path d={`M30 ${hy - 74} Q86 ${hy - 40} 76 ${hy + 10} Q60 ${hy + 66} 0 ${hy + 78} Q56 ${hy + 30} 40 ${hy - 30} Z`} fill={skinD} opacity={0.6} />
+    {you && <path d={`M-80 ${hy - 6} Q-84 ${hy - 86} 0 ${hy - 88} Q84 ${hy - 86} 80 ${hy - 6} Q60 ${hy - 50} 0 ${hy - 50} Q-60 ${hy - 50} -80 ${hy - 6} Z`} fill="#241712" />}
+    <circle cx={-44} cy={hy + 26} r={18} fill="#e8707a" opacity={0.55} /><circle cx={44} cy={hy + 26} r={18} fill="#e8707a" opacity={0.55} />
+    {eye(-30)}{eye(30)}
+    {grin > 0.05 ? <g><path d={`M-50 ${hy + 34} Q0 ${hy + 50 + 50 * grin} 50 ${hy + 34} Q0 ${hy + 40} -50 ${hy + 34} Z`} fill="#1a0505" />
+        {[...Array(8)].map((_, i) => <path key={i} d={`M${-44 + i * 12} ${hy + 37} l6 ${10 + 10 * grin} l6 ${-10 - 10 * grin}`} fill="#efe6cc" />)}</g>
+      : <g><path d={`M-36 ${hy + 34} Q0 ${hy + 56} 36 ${hy + 34}`} stroke="#9a1c24" strokeWidth={5} fill="none" />
+        {[-24, -8, 8, 24].map(sx => <path key={sx} d={`M${sx - 4} ${hy + 38 + (Math.abs(sx) < 10 ? 8 : 2)} l8 6`} stroke="#9a1c24" strokeWidth={3} />)}</g>}
+    {/* gorro con cascabel */}
+    <path d={`M-84 ${hy - 40} Q-60 ${hy - 190} 30 ${hy - 250} Q120 ${hy - 300} 150 ${hy - 220} Q90 ${hy - 250} 60 ${hy - 160} Q40 ${hy - 90} 84 ${hy - 40} Z`} fill={you ? '#1b4fa0' : FELT} />
+    <path d={`M30 ${hy - 250} Q120 ${hy - 300} 150 ${hy - 220} Q110 ${hy - 240} 70 ${hy - 200} Z`} fill={you ? '#133a78' : FELT_D} />
+    <rect x={-92} y={hy - 62} width={184} height={36} rx={18} fill="#f4efe4" />
+    <circle cx={152} cy={hy - 214} r={20} fill="#e2b93c" stroke="#9a7a1c" strokeWidth={4} /><path d={`M140 ${hy - 210} h24`} stroke="#5a4210" strokeWidth={4} />
+  </g>);
+};
+
+// el duende en primer plano (cara de trapo que llena la pantalla). open = ojos de verdad; grin = la costura se raja en dientes; scream = grito
+export const Duende: React.FC<{t: number; open?: number; grin?: number; scream?: number; tilt?: number; you?: boolean; talk?: number; bg?: string}> =
+  ({t, open = 0, grin = 0, scream = 0, tilt = 0, you = false, talk = 0, bg = '#0a0608'}) => {
+  const skin = you ? '#c99070' : SKIN_E, skinD = you ? '#a87252' : SKIN_ED; const mo = Math.max(scream, grin, talk * 0.35);
+  const eye = (cx: number) => open > 0.05
+    ? <g><ellipse cx={cx} cy={860} rx={70 + 16 * scream} ry={(64 + 20 * scream) * open} fill={scream > 0.3 ? '#050202' : '#f4efe6'} />
+        {scream <= 0.3 && <><circle cx={cx + Math.sin(t * 1.7) * 6} cy={866} r={20} fill="#140404" /><circle cx={cx + 6} cy={856} r={6} fill="#fff" /></>}
+        {scream > 0.3 && <circle cx={cx} cy={862} r={7} fill="#ff2a2a" />}
+        {[0, 1, 2].map(i => <path key={i} d={`M${cx - 66} ${850 + i * 9} q20 ${5 - i * 3} 34 ${-3 + i}`} stroke="#d05050" strokeWidth={3} fill="none" opacity={0.6 * open} />)}</g>
+    : <g><circle cx={cx} cy={860} r={40} fill="#111" /><circle cx={cx + 12} cy={846} r={10} fill="#fff" opacity={0.75} /></g>;
+  return (<Frame bg={bg}>
+    <g transform={`rotate(${tilt} 540 900)`}>
+      {/* traje y cuello */}
+      <path d="M90 1920 Q120 1520 330 1430 L750 1430 Q960 1520 990 1920 Z" fill={you ? '#f2c230' : FELT} />
+      <path d="M620 1430 L750 1430 Q960 1520 990 1920 L800 1920 Q760 1600 620 1430 Z" fill={you ? '#c99a18' : FELT_D} opacity={0.8} />
+      <path d={`M260 1440 ${[...Array(9)].map((_, i) => `L${300 + i * 60} ${1440 + (i % 2 ? 110 : 20)}`).join(' ')} L820 1440 Q540 1380 260 1440 Z`} fill="#f4efe4" />
+      {/* orejas puntudas */}
+      <path d="M190 800 L40 640 L210 960 Z M890 800 L1040 640 L870 960 Z" fill={skinD} />
+      {/* cara de trapo con costuras */}
+      <circle cx={540} cy={900} r={370} fill={skin} />
+      <path d="M700 560 Q920 700 900 960 Q860 1220 540 1270 Q800 1100 780 860 Q760 680 700 560 Z" fill={skinD} opacity={0.55} />
+      <path d="M540 532 Q560 900 540 1268" stroke={skinD} strokeWidth={6} strokeDasharray="22 16" fill="none" opacity={0.8} />
+      {you && <path d="M170 880 Q160 520 540 510 Q920 520 910 880 Q860 700 700 690 Q620 640 540 670 Q460 640 380 690 Q220 700 170 880 Z" fill="#241712" />}
+      <circle cx={330} cy={1010} r={70} fill="#e8707a" opacity={0.5} /><circle cx={750} cy={1010} r={70} fill="#e8707a" opacity={0.5} />
+      {eye(400)}{eye(680)}
+      <ellipse cx={540} cy={960} rx={34} ry={26} fill={skinD} />
+      {/* boca: sonrisa cosida / rajada con dientes / grito */}
+      {mo > 0.05 ? <g>
+          <path d={`M${330 - 40 * mo} 1060 Q540 ${1110 + 140 * mo} ${750 + 40 * mo} 1060 Q540 ${1080 - 20 * mo} ${330 - 40 * mo} 1060 Z`} fill="#140303" />
+          {[...Array(13)].map((_, i) => <path key={i} d={`M${330 + i * 33} ${1064 + Math.sin(i / 12 * 3.14) * 18} l15 ${30 + 30 * mo} l15 ${-30 - 30 * mo}`} fill="#efe6cc" />)}
+          {mo > 0.3 && [...Array(11)].map((_, i) => <path key={'b' + i} d={`M${370 + i * 33} ${1090 + 120 * mo - Math.sin(i / 10 * 3.14) * 22} l15 ${-26 - 20 * mo} l15 ${26 + 20 * mo}`} fill="#d8ceae" />)}
+          {[...Array(7)].map((_, i) => <path key={'h' + i} d={`M${300 + i * 80} ${1050 + Math.sin(i / 6 * 3.14) * 22} l-6 -18 M${300 + i * 80} ${1050 + Math.sin(i / 6 * 3.14) * 22} l6 -18`} stroke="#3a0a0a" strokeWidth={4} />)}</g>
+        : <g><path d="M380 1060 Q540 1150 700 1060" stroke="#9a1c24" strokeWidth={14} fill="none" strokeLinecap="round" />
+            {[400, 450, 500, 540, 580, 630, 680].map((sx, i) => <path key={i} d={`M${sx - 12} ${1060 + Math.sin((sx - 380) / 320 * 3.14) * 46 - 14} l24 28`} stroke="#9a1c24" strokeWidth={7} />)}</g>}
+      {/* gorro */}
+      <path d="M140 700 Q190 330 520 230 Q860 120 1000 300 Q860 230 760 360 Q700 460 940 700 Z" fill={you ? '#1b4fa0' : FELT} />
+      <path d="M520 230 Q860 120 1000 300 Q880 250 790 330 Z" fill={you ? '#133a78' : FELT_D} />
+      <rect x={120} y={640} width={840} height={110} rx={55} fill="#f4efe4" />
+      {[...Array(10)].map((_, i) => <circle key={i} cx={170 + i * 82} cy={690 + (i % 2) * 14} r={12} fill="#dcd5c6" />)}
+      <g transform={`rotate(${Math.sin(t * 9) * 12} 1000 300)`}><circle cx={1000} cy={330} r={46} fill="#e2b93c" stroke="#9a7a1c" strokeWidth={8} /><path d="M970 340 h60" stroke="#5a4210" strokeWidth={8} /></g>
+    </g>
+  </Frame>);
+};
+
+// Samuel (7 años) en primer plano. cosa = el que lo imita (ojos de botón negro, costuras)
+export type KidExpr = 'calm' | 'scared' | 'cry' | 'sleep' | 'hush';
+export const Samuel: React.FC<{t: number; expr?: KidExpr; talk?: number; cosa?: number; look?: number; bg?: string; light?: string}> =
+  ({t, expr = 'calm', talk = 0, cosa = 0, look = 0, bg = '#121a2a', light = '#9fd0ff'}) => {
+  const bl = expr === 'sleep' ? 1 : cosa > 0.5 ? 0 : blinkAt(t, 2);
+  const wide = expr === 'scared' || expr === 'cry' ? 1.2 : 1;
+  const tr = expr === 'scared' || expr === 'cry' ? Math.sin(t * 37) * 2.5 : 0; const br = Math.sin(t * (expr === 'sleep' ? 1.5 : 3.5)) * 4;
+  const mo = Math.max(expr === 'cry' ? 0.45 + 0.15 * Math.sin(t * 7) : expr === 'scared' ? 0.25 : 0, clamp(talk));
+  const eye = (cx: number, s: number) => { if (cosa > 0.5) return <g><circle cx={cx} cy={820} r={58} fill="#0a0a0a" /><circle cx={cx + 16} cy={802} r={12} fill="#fff" opacity={0.7} />
+      {[0, 1, 2, 3].map(i => <circle key={i} cx={cx + (i % 2 ? 14 : -14)} cy={820 + (i < 2 ? -14 : 14)} r={6} fill="#2a2a2a" />)}</g>;
+    const h = 48 * wide * (1 - bl);
+    return (<g><ellipse cx={cx} cy={820} rx={62} ry={Math.max(2, h)} fill="#f6f1e8" />
+      {h > 6 && <g><clipPath id={'kc' + s}><ellipse cx={cx} cy={820} rx={62} ry={h} /></clipPath><g clipPath={`url(#kc${s})`}>
+        <circle cx={cx + look * 20} cy={824} r={32} fill="#3c2414" /><circle cx={cx + look * 20} cy={824} r={16} fill="#0e0704" /><circle cx={cx + look * 20 + 10} cy={812} r={9} fill="#fff" /></g></g>}
+      {h <= 6 && <path d={`M${cx - 52} 820 q52 20 104 0`} stroke="#3a2214" strokeWidth={7} fill="none" strokeLinecap="round" />}
+      {expr === 'cry' && <path d={`M${cx - 20} ${870} q-10 ${60 + 30 * Math.abs(Math.sin(t * 2 + s))} 4 ${120}`} stroke="#bfe3ff" strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.85} />}</g>); };
+  return (<Frame bg={bg}>
+    <defs><radialGradient id="kl" cx="0.4" cy="0.3" r="0.9"><stop offset="0" stopColor={light} stopOpacity="0.3" /><stop offset="1" stopColor={light} stopOpacity="0" /></radialGradient></defs>
+    <rect width={FW} height={FH} fill="url(#kl)" />
+    <g transform={`translate(${tr},${br})`}>
+      {/* piyama azul con dinosaurios */}
+      <path d="M120 1920 Q150 1480 330 1400 Q540 1350 750 1400 Q930 1480 960 1920 Z" fill="#3f7fc4" />
+      {[[300, 1680], [620, 1760], [800, 1640], [450, 1860]].map(([dx, dy], i) => <g key={i} transform={`translate(${dx},${dy})`}><ellipse cx={0} cy={0} rx={40} ry={24} fill="#8fd16a" /><circle cx={38} cy={-22} r={16} fill="#8fd16a" /><path d="M-40 0 l-26 -8 l20 18 Z" fill="#8fd16a" /></g>)}
+      <path d="M330 1400 Q540 1500 750 1400 Q540 1460 330 1400 Z" fill="#2f63a0" />
+      <path d="M460 1200 L455 1405 Q540 1440 625 1405 L620 1200 Z" fill={cosa > 0.5 ? '#c48a74' : '#c98d66'} />
+      {/* cara redonda de niño */}
+      <ellipse cx={270} cy={880} rx={44} ry={64} fill="#c98d66" /><ellipse cx={810} cy={880} rx={44} ry={64} fill="#b97e59" />
+      <path d="M265 800 Q265 470 540 460 Q815 470 815 800 Q815 1060 720 1160 Q630 1240 540 1240 Q450 1240 360 1160 Q265 1060 265 800 Z" fill="#d79a72" />
+      <path d="M650 490 Q815 560 815 800 Q815 1060 720 1160 Q630 1240 540 1240 Q700 1100 710 810 Q710 600 650 490 Z" fill="#c4865f" opacity={0.75} />
+      {cosa > 0.3 && <path d="M300 900 Q540 940 780 900 M540 470 Q560 870 540 1270" stroke="#7a3c30" strokeWidth={5} strokeDasharray="18 14" fill="none" opacity={cosa} />}
+      {[...Array(9)].map((_, i) => <circle key={i} cx={380 + (i % 3) * 22 + (i > 5 ? 320 : 0) - (i > 2 && i < 6 ? 0 : 0)} cy={960 + Math.floor((i % 6) / 3) * 18} r={6} fill="#a8623e" opacity={0.6} />)}
+      <ellipse cx={380} cy={1000} rx={52} ry={28} fill="#e07a6a" opacity={0.28} /><ellipse cx={700} cy={1000} rx={52} ry={28} fill="#e07a6a" opacity={0.28} />
+      {/* pelo despeinado */}
+      <path d="M262 800 Q230 470 420 410 Q540 360 660 400 Q850 450 818 800 Q800 640 720 600 Q690 530 610 560 Q560 500 480 560 Q400 500 370 600 Q290 640 262 800 Z" fill="#3a2414" />
+      <path d="M380 470 Q400 380 470 410 Q500 350 570 395 Q630 360 660 440 Q600 420 560 440 Q500 420 460 450 Q420 440 380 470 Z" fill="#3a2414" />
+      {/* cejas */}
+      <path d={`M340 ${720 - (expr === 'calm' || expr === 'sleep' ? 0 : 20)} Q400 ${700 - (expr === 'calm' || expr === 'sleep' ? 0 : 34)} 470 ${716 - (expr === 'calm' || expr === 'sleep' ? 0 : 26)}`} stroke="#3a2414" strokeWidth={18} strokeLinecap="round" fill="none" />
+      <path d={`M610 ${716 - (expr === 'calm' || expr === 'sleep' ? 0 : 26)} Q680 ${700 - (expr === 'calm' || expr === 'sleep' ? 0 : 34)} 740 ${720 - (expr === 'calm' || expr === 'sleep' ? 0 : 20)}`} stroke="#3a2414" strokeWidth={18} strokeLinecap="round" fill="none" />
+      {eye(405, 0)}{eye(675, 1)}
+      <path d="M540 880 Q522 960 510 980 Q540 1000 570 980" stroke="#b07250" strokeWidth={8} fill="none" strokeLinecap="round" />
+      {cosa > 0.5 ? <g><path d="M360 1070 Q540 1200 720 1070" stroke="#7a1c1c" strokeWidth={12} fill="none" strokeLinecap="round" />
+          {[390, 440, 490, 540, 590, 640, 690].map((sx, i) => <path key={i} d={`M${sx - 10} ${1070 + Math.sin((sx - 360) / 360 * 3.14) * 62 - 12} l20 24`} stroke="#7a1c1c" strokeWidth={6} />)}</g>
+        : expr === 'hush' ? <path d="M500 1090 Q540 1080 580 1090" stroke="#7a3c30" strokeWidth={10} fill="none" strokeLinecap="round" />
+        : mo > 0.05 ? <g><ellipse cx={540} cy={1090} rx={46 + 14 * mo} ry={10 + 54 * mo} fill="#3a1414" /><ellipse cx={540} cy={1090 + 34 * mo} rx={26} ry={10 * mo} fill="#c0505a" /></g>
+        : <path d={`M490 1086 Q540 ${expr === 'sleep' || expr === 'calm' ? 1110 : 1080} 590 1086`} stroke="#7a3c30" strokeWidth={9} fill="none" strokeLinecap="round" />}
+    </g>
+  </Frame>);
+};
+
+// manos sobre las rodillas (Samuel, kid) o tus manos (kid=false); felt 0→1 = se vuelven de trapo rojo con costuras
+export const FeltHands: React.FC<{t: number; felt?: number; kid?: boolean; dark?: number}> = ({t, felt = 0, kid = true, dark = 0}) => {
+  const f = clamp(felt); const mix = (a: string, b: string) => { const p = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(',')})`; };
+  const sk = mix(kid ? '#d79a72' : '#b47c57', FELT), sh = mix(kid ? '#c4865f' : '#9c6845', FELT_D);
+  const s = kid ? 0.85 : 1.1; const tr = Math.sin(t * 33) * 3;
+  const hand = (x: number, flip: number) => (<g transform={`translate(${x},${1000 + tr}) scale(${flip * s},${s})`}>
+    <path d="M-170 160 Q-150 40 -40 10 L60 0 Q130 10 140 60 L120 120 Q40 160 -40 170 Z" fill={sk} />
+    {[0, 1, 2, 3].map(i => <path key={i} d={`M${60 + i * 4} ${4 + i * 30} Q${160 + i * 4} ${-10 + i * 40} ${180 - i * 12} ${40 + i * 34}`} stroke={sh} strokeWidth={44} fill="none" strokeLinecap="round" />)}
+    {[0, 1, 2, 3].map(i => <path key={'f' + i} d={`M${60 + i * 4} ${4 + i * 30} Q${160 + i * 4} ${-10 + i * 40} ${180 - i * 12} ${40 + i * 34}`} stroke={sk} strokeWidth={36} fill="none" strokeLinecap="round" />)}
+    <path d="M-10 30 Q40 -40 100 -30" stroke={sh} strokeWidth={42} fill="none" strokeLinecap="round" /><path d="M-10 30 Q40 -40 100 -30" stroke={sk} strokeWidth={34} fill="none" strokeLinecap="round" />
+    {f > 0.3 && <path d="M-150 120 Q-40 60 120 70 M30 10 Q60 60 40 150" stroke="#f4efe4" strokeWidth={5} strokeDasharray="16 12" fill="none" opacity={f} />}
+    {f < 0.7 && [0, 1, 2, 3].map(i => <ellipse key={'n' + i} cx={178 - i * 12} cy={38 + i * 34} rx={12} ry={9} fill="#f2dccb" opacity={0.8 * (1 - f)} />)}
+    <path d="M-170 160 Q-150 40 -40 10" stroke={kid ? '#3f7fc4' : '#33505f'} strokeWidth={80} fill="none" />
+  </g>);
+  return (<Frame bg="#0c1018">
+    <rect width={FW} height={FH} fill={kid ? '#1a2234' : '#151a26'} />
+    {/* rodillas / piernas */}
+    <path d="M0 1300 Q540 1180 1080 1300 L1080 1920 L0 1920 Z" fill={kid ? '#3f7fc4' : '#26323c'} />
+    <path d="M0 1300 Q540 1180 1080 1300" stroke={kid ? '#2f63a0' : '#1a2228'} strokeWidth={20} fill="none" />
+    {kid && [...Array(4)].map((_, i) => <g key={i} transform={`translate(${180 + i * 240},${1500 + (i % 2) * 140})`}><ellipse cx={0} cy={0} rx={40} ry={24} fill="#8fd16a" /><circle cx={38} cy={-22} r={16} fill="#8fd16a" /></g>)}
+    {hand(300, 1)}{hand(780, -1)}
+    {f > 0.5 && <rect width={FW} height={FH} fill="#ff1a2a" opacity={0.08 * f} />}
+    {dark > 0 && <rect width={FW} height={FH} fill="#01020a" opacity={0.75 * dark} />}
+  </Frame>);
+};
+
+// tarjeta de reglas que venía con el duende (navideña, escrita a máquina adelante y a mano atrás)
+const CARD_F = ['1. Nunca lo toques con las manos.', '    Si lo tocas, te escoge.', '2. Si suenan cascabeles después', '    de las 3, apaga el árbol.'];
+const CARD_B = ['3. Si alguien de la casa te llama,', '    pregúntale qué le pidió', '    al Niño Dios.', '4. Antes de las 4, el duende', '    vuelve a su caja. Si no,', '    alguien se va en su lugar.'];
+const RF = [1, 1, 2, 2], RB = [3, 3, 3, 4, 4, 4];
+export const Card: React.FC<{t: number; hi?: number; back?: boolean; shake?: number}> = ({t, hi = 0, back = false, shake = 0}) => {
+  const sx = shake * Math.sin(t * 41) * 5; const L = back ? CARD_B : CARD_F, R = back ? RB : RF;
+  return (<Frame bg="#07090f">
+    <defs><radialGradient id="cl" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stopColor="#cfe2ff" stopOpacity="0.3" /><stop offset="1" stopColor="#cfe2ff" stopOpacity="0" /></radialGradient></defs>
+    <rect width={FW} height={FH} fill="url(#cl)" />
+    <g transform={`translate(${sx},0) rotate(${back ? 3 : -3} 540 760)`}>
+      <rect x={100} y={320} width={880} height={820} rx={18} fill="#f7f1e1" />
+      <rect x={124} y={344} width={832} height={772} rx={12} fill="none" stroke={FELT} strokeWidth={14} />
+      <rect x={146} y={366} width={788} height={728} rx={8} fill="none" stroke="#1b5e2a" strokeWidth={5} strokeDasharray="14 10" />
+      {/* acebo */}
+      {[[170, 390], [910, 1070]].map(([hx, hy], k) => <g key={k} transform={`translate(${hx},${hy}) rotate(${k ? 180 : 0})`}>
+        <path d="M0 0 q40 -30 80 0 q-10 20 0 40 q-40 -20 -80 0 q10 -20 0 -40 Z" fill="#1b5e2a" transform="rotate(30)" /><path d="M0 0 q40 -30 80 0 q-10 20 0 40 q-40 -20 -80 0 q10 -20 0 -40 Z" fill="#24733a" transform="rotate(80)" />
+        <circle cx={6} cy={10} r={14} fill={FELT} /><circle cx={24} cy={2} r={12} fill={FELT} /></g>)}
+      {!back && <g><text x={540} y={470} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={50} fill={FELT}>DUENDE DE NOCHEBUENA</text>
+        <text x={540} y={530} textAnchor="middle" fontFamily={F} fontWeight={700} fontSize={32} fill="#1b5e2a">Reglas de la casa</text></g>}
+      {back && <text x={540} y={470} textAnchor="middle" fontFamily={F} fontStyle="italic" fontWeight={800} fontSize={40} fill="#1d2a6b">(atrás, a mano)</text>}
+      {L.map((l, i) => { const on = hi > 0 && R[i] === hi; const red = back && R[i] === 4; const y = (back ? 580 : 640) + i * 74;
+        return (<g key={i}>{on && <rect x={180} y={y - 44} width={730} height={58} fill="#ffe14a" opacity={0.6} />}
+          <text x={190} y={y} fontFamily={F} fontStyle={back ? 'italic' : 'normal'} fontWeight={on ? 800 : 700} fontSize={40}
+            fill={red ? '#a01218' : back ? '#1d2a6b' : '#2a1a10'} opacity={hi > 0 && !on ? 0.5 : 1}>{l}</text></g>); })}
+      {back && hi === 4 && <path d="M190 1040 Q540 1030 900 1044 M200 1054 Q540 1046 880 1058" stroke="#a01218" strokeWidth={5} fill="none" />}
+    </g>
+    <path d="M60 1920 Q40 1500 160 1180 Q200 1120 260 1150 L300 1240 Q240 1500 330 1920 Z" fill="#b47c57" />
+    <path d="M150 1200 Q170 1100 250 1110 Q300 1130 280 1200" fill="#b47c57" />
+  </Frame>);
+};
+
+// árbol de Navidad con luces (lights 0 = apagado; red = todas rojas)
+const Tree: React.FC<{t: number; x: number; y: number; s?: number; lights?: number; red?: boolean}> = ({t, x, y, s = 1, lights = 1, red = false}) => {
+  const cols = ['#ff3b3b', '#ffd23a', '#3bd1ff', '#7dff6a', '#ff7af0'];
+  return (<g transform={`translate(${x},${y}) scale(${s})`}>
+    <rect x={-22} y={-60} width={44} height={70} fill="#4a2f1d" /><path d="M-70 10 L70 10 L55 70 L-55 70 Z" fill="#8a1c20" />
+    {[0, 1, 2, 3].map(i => <path key={i} d={`M${-230 + i * 40} ${-60 - i * 170} L0 ${-300 - i * 170} L${230 - i * 40} ${-60 - i * 170} Z`} fill={i % 2 ? '#1d4a2a' : '#235a32'} />)}
+    <path d="M0 -860 l18 40 l44 4 l-34 28 l10 44 l-38 -24 l-38 24 l10 -44 l-34 -28 l44 -4 Z" fill={lights > 0.1 ? '#ffd23a' : '#6a5a2a'} />
+    {[...Array(34)].map((_, i) => { const row = Math.floor(i / 7), k = (i % 7) / 6; const w = 200 - row * 38;
+      const lx = -w + 2 * w * k + (row % 2) * 16, ly = -100 - row * 160 - Math.sin(k * 3.14) * 30;
+      const on = lights * (red ? (0.6 + 0.4 * Math.sin(t * 9 + i)) : ((Math.floor(t * 3) + i) % 3 === 0 ? 0.5 : 1));
+      const c = red ? '#ff1a1a' : cols[i % 5];
+      return <g key={i}><circle cx={lx} cy={ly} r={13} fill={on > 0.1 ? c : '#2a2a2a'} opacity={on > 0.1 ? 1 : 0.6} />{on > 0.1 && <circle cx={lx} cy={ly} r={34} fill={c} opacity={0.22 * on} />}</g>; })}
+  </g>);
+};
+// la sala: ventana con Bogotá y Monserrate, árbol, pesebre, repisa con la caja (y el duende), sofá, pasillo
+export const Sala: React.FC<{t: number; elf?: 'shelf' | 'none'; box?: 'open' | 'closed' | 'shake'; lights?: number; red?: boolean; dark?: number; thing?: number; kid?: boolean; dawn?: boolean; youElf?: boolean; flash?: number; glint?: number}> =
+  ({t, elf = 'none', box = 'open', lights = 1, red = false, dark = 0, thing = 0, kid = false, dawn = false, youElf = false, flash = 0, glint = 0}) => {
+  const bx = box === 'shake' ? Math.sin(t * 60) * 5 : 0;
+  return (<Frame bg="#0d1220">
+    <rect width={FW} height={1380} fill={dawn ? '#8d9aa8' : '#1e2840'} /><rect y={1380} width={FW} height={540} fill={dawn ? '#6b5440' : '#2a2018'} />
+    {[...Array(6)].map((_, i) => <rect key={i} x={0} y={1420 + i * 84} width={FW} height={5} fill="#000" opacity={0.25} />)}
+    {/* ventana: Bogotá de noche, Monserrate con la iglesia iluminada */}
+    <rect x={380} y={300} width={400} height={520} fill={dawn ? '#f1c9a0' : '#0a1226'} />
+    {!dawn && <path d="M380 640 L470 520 L540 470 L600 430 L660 470 L780 560 L780 820 L380 820 Z" fill="#05080f" />}
+    {dawn && <path d="M380 640 L470 520 L540 470 L600 430 L660 470 L780 560 L780 820 L380 820 Z" fill="#6a7a74" />}
+    <rect x={590} y={404} width={22} height={28} fill={dawn ? '#ddd' : '#fff4c8'} /><path d="M586 404 L601 386 L616 404 Z" fill={dawn ? '#ddd' : '#fff4c8'} />
+    {!dawn && [...Array(30)].map((_, i) => <circle key={i} cx={396 + (i * 53) % 370} cy={690 + (i * 31) % 120} r={4} fill={['#ffe9b0', '#ffd23a', '#ff3b3b', '#3bd1ff'][i % 4]} opacity={0.85} />)}
+    <rect x={380} y={300} width={400} height={520} fill="none" stroke="#e9e6dc" strokeWidth={16} /><path d="M580 300 V820 M380 560 H780" stroke="#e9e6dc" strokeWidth={8} />
+    {/* pasillo oscuro a la izquierda */}
+    <rect x={40} y={420} width={260} height={960} fill="#05070c" /><rect x={30} y={410} width={280} height={970} fill="none" stroke="#3a2a1c" strokeWidth={18} />
+    {thing > 0 && <g opacity={clamp(thing * 1.5)}><clipPath id="hallc"><rect x={40} y={420} width={260} height={960} /></clipPath>
+      <g clipPath="url(#hallc)"><DollG t={t} x={170} y={1380} s={0.55} tall={0.75} eyes={1} grin={0.6} stand /></g></g>}
+    {/* repisa con la caja */}
+    <rect x={40} y={1000} width={0} height={0} />
+    <rect x={820} y={380} width={240} height={22} fill="#5a3a24" /><path d="M840 402 l20 40 M1040 402 l-20 40" stroke="#3e2716" strokeWidth={10} />
+    <g transform={`translate(${bx},-180)`}>
+      <path d="M850 560 L850 470 L990 470 L990 560 Z" fill="#b98a52" /><path d="M850 470 L990 470 L970 450 L870 450 Z" fill={box === 'open' ? '#8a6238' : '#c99c62'} />
+      {box === 'open' && <path d="M850 470 L800 420 L870 450 Z M990 470 L1040 420 L970 450 Z" fill="#a37a48" />}
+      {box !== 'open' && <rect x={905} y={448} width={30} height={112} fill="#d8cfb0" opacity={0.85} />}
+      <rect x={866} y={500} width={108} height={30} fill={FELT} /><text x={920} y={522} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={18} fill="#fff">DUENDE</text>
+    </g>
+    {elf === 'shelf' && <DollG t={t} x={930} y={380} s={0.3} you={youElf} />}
+    {glint > 0 && <g opacity={glint}><circle cx={170} cy={1250} r={60} fill="#e2b93c" opacity={0.15} /><circle cx={170} cy={1250} r={16} fill="#e2b93c" /><circle cx={210} cy={1262} r={12} fill="#e2b93c" opacity={0.8} /></g>}
+    {/* árbol y pesebre */}
+    <Tree t={t} x={880} y={1360} s={0.95} lights={lights} red={red} />
+    <rect x={620} y={1290} width={300} height={90} fill="#5a3a24" /><path d="M640 1290 L700 1220 L760 1290 Z" fill="#7a5a3a" />
+    {[[690, 1280, '#2f5fa0'], [740, 1280, '#7a4a2a'], [715, 1288, '#f2e4c8']].map(([px, py, c], i) => <g key={i}><ellipse cx={px as number} cy={(py as number) - 16} rx={12} ry={20} fill={c as string} /><circle cx={px as number} cy={(py as number) - 40} r={9} fill="#e0b088" /></g>)}
+    <path d="M800 1290 q30 -40 60 0 Z" fill="#c9c4b8" />
+    {/* sofá */}
+    <path d="M0 1260 L520 1260 Q560 1260 560 1300 L560 1560 L0 1560 Z" fill="#6a2f3a" /><rect x={0} y={1380} width={540} height={110} rx={20} fill="#7c3a46" />
+    <rect x={480} y={1300} width={90} height={260} rx={30} fill="#5a2630" />
+    {kid && <g><ellipse cx={180} cy={1350} rx={60} ry={54} fill="#d79a72" /><path d="M120 1340 Q120 1280 180 1282 Q240 1286 242 1330 Q200 1310 160 1320 Z" fill="#3a2414" />
+      <path d="M160 1356 q12 8 24 0" stroke="#3a2214" strokeWidth={5} fill="none" /><path d="M220 1360 Q350 1310 470 1350 L470 1400 L220 1400 Z" fill="#3f7fc4" /></g>}
+    {lights > 0.1 && !dawn && <rect width={FW} height={FH} fill={red ? '#ff1a1a' : '#ffcf8a'} opacity={red ? 0.1 + 0.05 * Math.sin(t * 9) : 0.05} />}
+    {!dawn && <rect width={FW} height={FH} fill="#0a1830" opacity={0.25} />}
+    {dark > 0 && <rect width={FW} height={FH} fill="#01020a" opacity={0.94 * dark} />}
+    {flash > 0 && <g><defs><radialGradient id="fl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff6d8" stopOpacity="0.5" /><stop offset="1" stopColor="#fff6d8" stopOpacity="0" /></radialGradient></defs>
+      <ellipse cx={540} cy={1500} rx={420 * flash} ry={300 * flash} fill="url(#fl)" /></g>}
+  </Frame>);
+};
+
+// piso del pasillo alumbrado con la linterna del celular: el duende sentado mirándote
+export const FloorElf: React.FC<{t: number; eyes?: number; near?: number; grin?: number}> = ({t, eyes = 0, near = 0, grin = 0}) => (<Frame bg="#020306">
+  <defs><radialGradient id="fe" cx="0.5" cy="0.62" r="0.45"><stop offset="0" stopColor="#fff3d0" stopOpacity="0.55" /><stop offset="0.7" stopColor="#fff3d0" stopOpacity="0.12" /><stop offset="1" stopColor="#fff3d0" stopOpacity="0" /></radialGradient></defs>
+  <path d="M0 900 L1080 900 L1080 1920 L0 1920 Z" fill="#3a2c20" />
+  {[...Array(8)].map((_, i) => <path key={i} d={`M${-400 + i * 260} 1920 L${380 + i * 50} 900`} stroke="#1e160f" strokeWidth={6} />)}
+  <rect width={FW} height={900} fill="#151a26" /><rect y={860} width={FW} height={40} fill="#2a2018" />
+  <rect width={FW} height={FH} fill="url(#fe)" />
+  <ellipse cx={540} cy={1250} rx={220} ry={40} fill="#000" opacity={0.45} />
+  <DollG t={t} x={540} y={1180} s={1.25 + 0.6 * near} eyes={eyes} grin={grin} />
+  <rect width={FW} height={FH} fill="#000" opacity={0.25} />
+</Frame>);
+
+// cuarto de Samuel: su cama vacía, el clóset entreabierto (ojos en la rendija)
+export const KidRoom: React.FC<{t: number; empty?: boolean; open?: number; eyes?: number; kid?: boolean}> = ({t, empty = true, open = 0.08, eyes = 0, kid = false}) => (<Frame bg="#121828">
+  <defs><linearGradient id="kr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#9fb7ff" stopOpacity="0.3" /><stop offset="1" stopColor="#9fb7ff" stopOpacity="0" /></linearGradient></defs>
+  <rect width={FW} height={1300} fill="#24304a" /><rect y={1300} width={FW} height={620} fill="#2e2418" />
+  {[...Array(8)].map((_, i) => <rect key={i} x={0} y={1340 + i * 74} width={FW} height={4} fill="#1c150e" />)}
+  {/* afiche de dinosaurio */}
+  <rect x={80} y={330} width={260} height={320} fill="#e9d9a8" stroke="#3a2a1c" strokeWidth={8} /><ellipse cx={210} cy={520} rx={80} ry={50} fill="#5aa04a" /><circle cx={270} cy={460} r={34} fill="#5aa04a" /><path d="M130 520 l-50 -10 l40 30 Z" fill="#5aa04a" />
+  {/* ventana */}
+  <rect x={120} y={760} width={0} height={0} />
+  <path d="M0 640 L380 640 L760 1500 L0 1500 Z" fill="url(#kr)" />
+  {/* clóset */}
+  <rect x={600} y={330} width={420} height={1000} fill="#4a3220" /><rect x={612} y={342} width={396} height={976} fill="#020203" />
+  {kid && open > 0.4 && <g transform="translate(810,1316) scale(0.42)"><circle cx={0} cy={-330} r={130} fill="#d79a72" /><path d="M-130 -340 Q-140 -470 0 -470 Q140 -470 130 -340 Q90 -400 0 -400 Q-90 -400 -130 -340 Z" fill="#3a2414" />
+    <circle cx={-46} cy={-330} r={22} fill="#fff" /><circle cx={46} cy={-330} r={22} fill="#fff" /><circle cx={-46} cy={-328} r={11} fill="#111" /><circle cx={46} cy={-328} r={11} fill="#111" />
+    <path d="M-200 0 Q-200 -200 0 -210 Q200 -200 200 0 Z" fill="#3f7fc4" /><ellipse cx={-80} cy={-120} rx={70} ry={90} fill="#3f7fc4" /><ellipse cx={80} cy={-120} rx={70} ry={90} fill="#3f7fc4" /></g>}
+  {eyes > 0 && <g opacity={eyes}><ellipse cx={652} cy={760} rx={46} ry={24} fill="#ffe9b0" opacity={0.18} /><circle cx={636} cy={760} r={13} fill="#fff" /><circle cx={670} cy={760} r={13} fill="#fff" /><circle cx={637} cy={762} r={6} fill="#000" /><circle cx={671} cy={762} r={6} fill="#000" /></g>}
+  <g transform={`translate(1008,0) scale(${1 - 0.9 * open},1) translate(-1008,0)`}><rect x={612} y={342} width={396} height={976} fill="#6a4a30" />
+    <rect x={650} y={380} width={320} height={420} fill="none" stroke="#4a3220" strokeWidth={10} /><rect x={650} y={860} width={320} height={420} fill="none" stroke="#4a3220" strokeWidth={10} /><circle cx={640} cy={830} r={14} fill="#c9a24a" /></g>
+  <g transform="translate(0,300)">{/* cama de Samuel */}
+  <rect x={40} y={1150} width={50} height={300} rx={8} fill="#3a5a8a" /><rect x={60} y={1260} width={600} height={160} rx={20} fill="#3a5a8a" />
+  <rect x={70} y={1210} width={580} height={80} rx={26} fill="#e9e3d6" /><ellipse cx={170} cy={1200} rx={100} ry={44} fill="#f6f2ea" />
+  {empty ? <path d="M200 1220 Q350 1160 480 1230 Q560 1250 650 1236 L650 1300 L200 1300 Z" fill="#8fd16a" />
+    : <path d="M200 1200 Q400 1150 650 1210 L650 1300 L200 1300 Z" fill="#8fd16a" />}
+  <path d="M260 1250 q40 -30 70 0 M420 1240 q40 -30 70 0" stroke="#6aa84a" strokeWidth={8} fill="none" />
+  </g>
+  <rect width={FW} height={FH} fill="#0a1830" opacity={0.3} />
+</Frame>);
+
+// la caja del duende de cerca: cerrada con cinta, temblando; open = tapa abierta; doll = el duende adentro asomado
+export const BoxClose: React.FC<{t: number; shake?: number; open?: number; doll?: number; you?: boolean; dawn?: boolean; hands?: number}> = ({t, shake = 0, open = 0, doll = 0, you = false, dawn = false, hands = 0}) => {
+  const dx = shake * Math.sin(t * 63) * 8, dr = shake * Math.sin(t * 41) * 1.5;
+  return (<Frame bg={dawn ? '#5c5a58' : '#06070b'}>
+    <defs><radialGradient id="bxl" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stopColor={dawn ? '#ffe2b0' : '#cfe2ff'} stopOpacity="0.35" /><stop offset="1" stopColor="#cfe2ff" stopOpacity="0" /></radialGradient></defs>
+    <rect width={FW} height={FH} fill="url(#bxl)" />
+    <rect x={0} y={1060} width={FW} height={60} fill="#5a3a24" /><rect x={0} y={1120} width={FW} height={30} fill="#3e2716" />
+    <g transform={`translate(${dx},0) rotate(${dr} 540 1060)`}>
+      {doll > 0 && <g><clipPath id="bxc"><rect x={200} y={0} width={680} height={700} /></clipPath>
+        <g clipPath="url(#bxc)"><DollG t={t} x={540} y={980 - 280 * doll} s={1.3} you={you} eyes={you ? 1 : 0} /></g></g>}
+      <path d="M220 1060 L220 690 L860 690 L860 1060 Z" fill="#b98a52" />
+      <path d="M640 690 L860 690 L860 1060 L700 1060 Z" fill="#a37a48" />
+      {open > 0.05 ? <g><path d={`M220 690 L${220 - 120 * open} ${690 - 160 * open} L${300 - 40 * open} ${690 - 60 * open} Z`} fill="#c99c62" /><path d={`M860 690 L${860 + 120 * open} ${690 - 160 * open} L${780 + 40 * open} ${690 - 60 * open} Z`} fill="#c99c62" /></g>
+        : <g><rect x={200} y={660} width={680} height={50} fill="#c99c62" /><rect x={500} y={650} width={80} height={420} fill="#e3dcc4" opacity={0.85} /></g>}
+      <rect x={290} y={800} width={500} height={130} fill={FELT} /><text x={540} y={880} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={66} fill="#fff">DUENDE</text>
+      <text x={540} y={990} textAnchor="middle" fontFamily={F} fontWeight={700} fontSize={30} fill="#4a3220">hecho a mano · San Victorino</text>
+    </g>
+    {hands > 0 && [-1, 1].map(sd => <g key={sd} transform={`translate(${540 + sd * (420 - 140 * hands)},${doll > 0.3 ? 560 : 700}) scale(${sd},1)`}>
+      <path d="M-400 120 L-120 60 Q-40 40 0 70 L10 130 Q-60 170 -140 170 L-400 220 Z" fill="#b47c57" /><path d="M-400 120 L-250 90 L-250 205 L-400 220 Z" fill="#f2c230" />
+      {[0, 1, 2].map(i => <path key={i} d={`M-10 ${80 + i * 30} q50 0 60 ${20}`} stroke="#9c6845" strokeWidth={28} strokeLinecap="round" fill="none" />)}</g>)}
+    {!dawn && <rect width={FW} height={FH} fill="#000" opacity={0.2} />}
+  </Frame>);
+};
+
+// el brazo de Samuel agarrado por una mano larga de trapo que lo jala (k = cuánto lo arrastra)
+export const Grab: React.FC<{t: number; k?: number}> = ({t, k = 0}) => {
+  const dx = 380 * clamp(k); const tr = Math.sin(t * 40) * 4;
+  return (<Frame bg="#020306">
+    <defs><radialGradient id="gb" cx="0.45" cy="0.5" r="0.55"><stop offset="0" stopColor="#fff3d0" stopOpacity="0.35" /><stop offset="1" stopColor="#fff3d0" stopOpacity="0" /></radialGradient></defs>
+    <rect width={FW} height={FH} fill="url(#gb)" />
+    <g transform={`translate(${dx + tr},0)`}>
+      {/* brazo del niño (manga de piyama) */}
+      <path d="M-200 820 L380 860 L380 1000 L-200 1020 Z" fill="#3f7fc4" /><ellipse cx={120} cy={930} rx={44} ry={26} fill="#8fd16a" />
+      <path d="M380 870 L560 880 Q620 885 640 930 Q620 980 560 985 L380 990 Z" fill="#d79a72" />
+      {[0, 1, 2, 3].map(i => <path key={i} d={`M600 ${895 + i * 24} q60 ${-4 + i * 3} 80 ${10}`} stroke="#c4865f" strokeWidth={22} strokeLinecap="round" fill="none" />)}
+      {/* mano de trapo que lo agarra desde la derecha (brazo largo hacia afuera de la pantalla) */}
+      <path d="M1400 760 Q900 800 560 860" stroke={FELT} strokeWidth={70} strokeLinecap="round" fill="none" />
+      <path d="M1400 760 Q900 800 560 860" stroke={FELT_D} strokeWidth={6} strokeDasharray="20 16" fill="none" />
+      <path d="M560 860 Q470 850 450 900 Q440 960 470 1010 Q520 1040 600 1010" stroke="#f4efe4" strokeWidth={56} strokeLinecap="round" fill="none" />
+      {[0, 1, 2].map(i => <path key={i} d={`M${470 + i * 40} 1010 q10 30 -10 50`} stroke="#f4efe4" strokeWidth={34} strokeLinecap="round" fill="none" />)}
+    </g>
+    <rect width={FW} height={FH} fill="#000" opacity={0.15} />
+  </Frame>);
+};
+
+// pasillo del apartamento: la cosa de trapo estirada hasta el techo (stretch 0→1), ustedes en primer plano de espaldas
+export const HomeHall: React.FC<{t: number; stretch?: number; dark?: number}> = ({t, stretch = 1, dark = 0}) => (<Frame bg="#06080e">
+  <path d="M0 0 L380 600 L700 600 L1080 0 Z" fill="#141a28" /><path d="M0 1920 L380 1300 L700 1300 L1080 1920 Z" fill="#2a2018" />
+  <path d="M0 0 L380 600 L380 1300 L0 1920 Z" fill="#1c2436" /><path d="M1080 0 L700 600 L700 1300 L1080 1920 Z" fill="#18202f" />
+  <rect x={380} y={600} width={320} height={700} fill="#0a0d14" />
+  {[0, 1].map(i => <path key={i} d={`M${100 + i * 160} ${300 + i * 200} L${100 + i * 160} ${1600 - i * 200} L${220 + i * 130} ${1470 - i * 160} L${220 + i * 130} ${400 + i * 170} Z`} fill="#3a2a1c" />)}
+  <ellipse cx={540} cy={1300} rx={260} ry={40} fill="#ff2a2a" opacity={0.08} />
+  <DollG t={t} x={540} y={1300} s={0.55} tall={stretch} eyes={1} grin={0.9} stand />
+  {/* ustedes de espaldas (silueta) */}
+  <path d="M330 1920 Q340 1640 440 1600 Q540 1570 640 1600 Q740 1640 750 1920 Z" fill="#000" /><ellipse cx={540} cy={1510} rx={100} ry={110} fill="#000" />
+  <path d="M760 1920 Q770 1760 830 1740 Q890 1730 930 1760 Q970 1800 970 1920 Z" fill="#000" /><ellipse cx={860} cy={1690} rx={62} ry={66} fill="#000" />
+  {dark > 0 && <rect width={FW} height={FH} fill="#000" opacity={0.9 * dark} />}
+</Frame>);

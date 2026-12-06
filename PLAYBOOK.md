@@ -195,3 +195,12 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Hands (manos con la camándula; `side`, `you`, `pull`, `cold`), Note (hoja de reglas escrita a mano; `hi`, `back`), Gap (rendija de la puerta: `nurse` / `drag`).
   Sonidos sintetizados nuevos en sfx.py: "monitor" (pitidos de clínica) y "flatline" (línea plana). Escena partida A/B: `Split` en remo/src/stories/reglas_clinica.tsx.
 - Banco de historias: 8. Liminal + reglas en un lugar cotidiano (la puerta de más en el pasillo de la clínica) → HECHA 5-dic: reglas_clinica (las reglas las escribió la abuela en 1985).
+- Piezas nuevas en flat.tsx (6-dic, «Las reglas del duende»): DollG (duende de trapo de cuerpo entero: `eyes` de verdad, `grin` costura rajada, `tall` la cosa estirada,
+  `stand`, `you` = con tu cara y buzo amarillo), Duende (cara del duende en primer plano: `open`, `grin`, `scream`, `you`), Samuel (niño de 7 años en piyama de dinosaurios:
+  `expr` calm/scared/cry/sleep/hush, `talk`, `cosa` ojos de botón), FeltHands (manos que se vuelven de trapo rojo; `kid`), Card (tarjeta de reglas navideña; `back`, `hi`),
+  Sala (sala de Bogotá con Monserrate, árbol con luces `lights`/`red`, pesebre, repisa con caja, `glint` cascabel en el pasillo, `dawn`, `kid` en el sofá), FloorElf (duende en el piso
+  con la linterna), KidRoom (cuarto con clóset: `open`, `eyes`, `kid`), BoxClose (caja del duende: `open`, `doll`, `hands`, `shake`), Grab (mano de trapo que jala un brazo),
+  HomeHall (pasillo del apartamento con la cosa estirada `stretch`). Pan (en reglas_duende.tsx) centra un punto antes del zoom.
+  Sonido sintetizado nuevo: "cascabel" (cascabeles del duende). Voz nueva "J" (niño con la segunda voz grave, para la cosa).
+  `remo/stills.mjs <comp> <carpeta> <seg>...` saca muchos cuadros de prueba con un solo bundle (más rápido que `npx remotion still` uno por uno).
+- Banco de historias: 9. Duende de Navidad (#elfideas, dic) + reglas + mimic «¿cuál es el de verdad?» → HECHA 6-dic: reglas_duende (para el 8-dic).

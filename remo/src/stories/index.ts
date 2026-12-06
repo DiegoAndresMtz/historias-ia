@@ -9,4 +9,5 @@ import {CAMBIAPIELES} from './cambiapieles';
 import {REGLAS_FINCA} from './reglas_finca';
 import {ALERTA_EMERGENCIA} from './alerta_emergencia';
 import {REGLAS_CLINICA} from './reglas_clinica';
-export const STORIES = {zombi_super: ZOMBI_SUPER, zombi_transmi: ZOMBI_TRANSMI, zombi_metrocable: ZOMBI_METROCABLE, zombi_centrocomercial: ZOMBI_CENTROCOMERCIAL, zombi_estadio: ZOMBI_ESTADIO, zombi_conjunto: ZOMBI_CONJUNTO, cambiapieles: CAMBIAPIELES, reglas_finca: REGLAS_FINCA, alerta_emergencia: ALERTA_EMERGENCIA, reglas_clinica: REGLAS_CLINICA};
+import {REGLAS_DUENDE} from './reglas_duende';
+export const STORIES = {zombi_super: ZOMBI_SUPER, zombi_transmi: ZOMBI_TRANSMI, zombi_metrocable: ZOMBI_METROCABLE, zombi_centrocomercial: ZOMBI_CENTROCOMERCIAL, zombi_estadio: ZOMBI_ESTADIO, zombi_conjunto: ZOMBI_CONJUNTO, cambiapieles: CAMBIAPIELES, reglas_finca: REGLAS_FINCA, alerta_emergencia: ALERTA_EMERGENCIA, reglas_clinica: REGLAS_CLINICA, reglas_duende: REGLAS_DUENDE};

@@ -226,6 +226,16 @@ def flatline(d=3.2):
     """Monitor en línea plana: un pitido largo y continuo."""
     t = T(d); v = np.sin(2 * np.pi * 980 * t) + 0.25 * np.sin(2 * np.pi * 1960 * t)
     return v * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.4) * 0.4
+def cascabel(d=1.1, n=9):
+    """Cascabeles de duende navideño: golpecitos metálicos inarmónicos, irregulares."""
+    out_ = np.zeros(int((d + 0.5) * SR))
+    for i in range(n):
+        t0 = (i / n) * d + rng.uniform(0, 0.06); m = int(0.35 * SR); tt = T(0.35)
+        f = rng.uniform(2300, 3000); v = sum(a * np.sin(2 * np.pi * f * r * tt + rng.uniform(0, 6)) for r, a in ((1, 1), (1.47, 0.6), (2.09, 0.45), (2.76, 0.3)))
+        v = v * env(m, 0.001, 0.07) * rng.uniform(0.5, 1.0) + hp(rng.normal(0, 1, m), 5000) * env(m, 0.0005, 0.01) * 0.3
+        a0 = int(t0 * SR); out_[a0:a0 + m] += v[:len(out_) - a0]
+    return out_ * 0.35
+FX.update({"cascabel": cascabel})
 FX.update({"whine": whine, "scratch": scratch, "knock": knock_real, "rooster": rooster, "buzz": phonebuzz, "alerta": alerta,
            "monitor": monitor, "flatline": flatline})
 
