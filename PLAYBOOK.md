@@ -204,3 +204,13 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Sonido sintetizado nuevo: "cascabel" (cascabeles del duende). Voz nueva "J" (niño con la segunda voz grave, para la cosa).
   `remo/stills.mjs <comp> <carpeta> <seg>...` saca muchos cuadros de prueba con un solo bundle (más rápido que `npx remotion still` uno por uno).
 - Banco de historias: 9. Duende de Navidad (#elfideas, dic) + reglas + mimic «¿cuál es el de verdad?» → HECHA 6-dic: reglas_duende (para el 8-dic).
+- Piezas nuevas en flat.tsx (7-dic, «Las reglas de la escalera»): Stairwell (rellano del piso 7: puerta 702 con corona, «PISO 7» pintado, extintor, escalera que sube y
+  que baja; anomalías `eyes` corona con ojos, `ajar` puerta entreabierta con vapor, `hand` plato de buñuelos, `red`, `flicker`, `crawl` la cosa asomando, `efrain` sentado con
+  linterna, `you` fantasma, `seven` cambia el número), StairsDown (escalera vista hacia abajo: `count` números en los escalones, `glow13` el escalón de más en rojo,
+  `thing` la cosa subiendo en cuatro patas, `foot`), Crawler (la cosa en cuatro patas, uniforme azul), Ankle (tenis en el escalón + mano gris que agarra el tobillo `k`),
+  Ajar (puerta entreabierta de cerca: `eye`, `talk`, `hand` con buñuelos), Efrain (celador: `cold`, `stare` sin parpadear, `hand` te extiende la mano, `free` al amanecer),
+  Reves (cara al revés para el susto: `scream`), WallSheet (hoja de reglas pegada en la pared: `upto` el resto doblado, `hi`, `five` regla nueva con tu letra),
+  Porteria (portería al amanecer: `mom` entra con uniforme, `you` fantasma, `efrain` sale), Body (figura de cuerpo entero plana: `hair` short/bun/cap/gray, `tint` fantasma).
+  Phone acepta `time`. `Big` (número gigante del conteo) está en reglas_escalera.tsx.
+- Banco de historias: 10. Liminal en bucle (Backrooms / Exit 8: «si ves algo distinto, devuélvete») + reglas + mimic de mamá → HECHA 7-dic: reglas_escalera (para el 9-dic;
+  la escalera se queda con uno: pisas el escalón 13 y sueltas al celador atrapado desde 1998).
