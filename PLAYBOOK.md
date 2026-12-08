@@ -214,3 +214,13 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Phone acepta `time`. `Big` (número gigante del conteo) está en reglas_escalera.tsx.
 - Banco de historias: 10. Liminal en bucle (Backrooms / Exit 8: «si ves algo distinto, devuélvete») + reglas + mimic de mamá → HECHA 7-dic: reglas_escalera (para el 9-dic;
   la escalera se queda con uno: pisas el escalón 13 y sueltas al celador atrapado desde 1998).
+- Piezas nuevas en flat.tsx (8-dic, «Las reglas de la antena»): Alto (criatura gris de 3 m, cabeza de huevo y ojos negros rasgados; `jacket` con la chaqueta del ingeniero,
+  `neck` cuello que crece, `look` voltea, `up` mira al cielo), Tatacoa (desierto de noche con cárcavas, cardones, la estación y la torre con la antena: `light`/`hover` la luz que cae,
+  `altos` 0–7, `dish` la antena gira, `off`, `beam` te alumbra, `you` caminas a la torre, `dawn`, `prints` huellas, `army` soldados y camioneta, `nodish` antena desarmada),
+  Control (sala de control: `dark` se fue la luz, `win` alto/near/many en la ventana, `knock`, `rx`, `under`), Radar (`blip`, `stop`, `many`), CamFeed (cámara de visión nocturna con `face`),
+  RadioSet (radio de onda corta: `rx`, `mic` tu mano), Recorder (grabadora con casete: `play`, `label`, `rec`, `dawn`), AntSheet (hoja plastificada de reglas), Arturo (ingeniero de gafas
+  y barba; envuélvelo en un filtro sepia para «foto vieja»), AltoFace (primer plano: `smile` pegado al vidrio con `glass`, `scream` boca de anillos de dientes), TowerBase (caja de tacos
+  con `lever`, `hand`, lentes rotos), LookUp (mirar la luz desde abajo con la silueta `who`), Aerial (la estación vista desde arriba alejándose `k`).
+  Voces nuevas en tts.py: "R" (soldado por radio), "T" (casete viejo), "Z" (tu propia voz imitada saliendo por la radio).
+- Banco de historias: 11. «Cinta recuperada» de un incidente de 2011 (fórmula del meme «Jupiter Incident 2011», meme del mes de nov-2026) + mimic por radio + reglas
+  → HECHA 8-dic: reglas_antena (para el 10-dic; estación inventada en el desierto de la Tatacoa; la antena los llama y ellos aprenden tu voz).

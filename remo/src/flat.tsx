@@ -1696,3 +1696,378 @@ export const Porteria: React.FC<{t: number; mom?: number; you?: number; efrain?:
   {you > 0 && <Body t={t} x={520} y={1860} s={1.3} op={0.4 * clamp(you)} tint="#bcd6ff" />}
   <rect width={FW} height={FH} fill="#ffcf8a" opacity={0.08} />
 </Frame>);
+
+// ======================= «Las reglas de la antena» (8-dic) =======================
+const STARS = [...Array(90)].map((_, i) => [(i * 211.7) % 1080, (i * 97.3 + (i % 7) * 31) % 980, 1.5 + (i % 4) * 0.9, (i % 5) * 1.3]);
+// un «alto»: flaco, gris, de tres metros, cabeza de huevo y ojos negros rasgados (pies en x,y). jacket = con la chaqueta del ingeniero;
+// neck = el cuello que crece (0→1); look = voltea la cabeza (−1…1); up = mira hacia arriba (0→1)
+export const Alto: React.FC<{t: number; x: number; y: number; s?: number; jacket?: boolean; neck?: number; look?: number; up?: number; seed?: number; op?: number; dawn?: boolean}> =
+  ({t, x, y, s = 1, jacket = false, neck = 0, look = 0, up = 0, seed = 0, op = 1, dawn = false}) => {
+  const sk = dawn ? '#9aa1a3' : '#8e979c', sh = dawn ? '#757c7e' : '#687176';
+  const sw = Math.sin(t * 1.3 + seed) * 6; const ny = -800 - neck * 620; const hx = look * 14;
+  return (<g transform={`translate(${x},${y}) scale(${s})`} opacity={op}>
+    <ellipse cx={0} cy={6} rx={110} ry={16} fill="#000" opacity={0.35} />
+    <path d="M-26 -430 Q-40 -220 -38 0 M26 -430 Q40 -220 38 0" stroke={sh} strokeWidth={30} fill="none" strokeLinecap="round" />
+    <path d="M-38 0 l-30 6 M38 0 l30 6" stroke={sh} strokeWidth={22} strokeLinecap="round" />
+    <path d={`M-72 -745 Q${-110 + sw} -520 ${-98 + sw} -300 M72 -745 Q${110 - sw} -520 ${98 - sw} -300`} stroke={sk} strokeWidth={24} fill="none" strokeLinecap="round" />
+    {[-1, 1].map(d => [0, 1, 2].map(k => <path key={d + '' + k} d={`M${d * (98 - d * sw)} -300 q${d * (6 - k * 10)} 60 ${d * (4 - k * 12)} 120`} stroke={sh} strokeWidth={9} fill="none" strokeLinecap="round" />))}
+    <path d="M-74 -760 Q-80 -600 -44 -420 L44 -420 Q80 -600 74 -760 Q0 -790 -74 -760 Z" fill={sk} />
+    <path d="M20 -770 Q80 -700 60 -430 L44 -420 Q60 -600 20 -770 Z" fill={sh} />
+    {[0, 1, 2, 3].map(i => <path key={i} d={`M-40 ${-700 + i * 34} q40 12 80 0`} stroke={sh} strokeWidth={5} fill="none" />)}
+    {jacket && <g>
+      <path d="M-92 -770 Q-100 -600 -70 -440 L70 -440 Q100 -600 92 -770 Q0 -800 -92 -770 Z" fill="#7a6a3e" />
+      <path d="M-92 -770 Q-120 -680 -110 -600 L-84 -600 Q-90 -690 -70 -760 Z M92 -770 Q120 -680 110 -600 L84 -600 Q90 -690 70 -760 Z" fill="#6a5a32" />
+      <path d="M0 -790 L0 -440" stroke="#4a3e22" strokeWidth={5} /><rect x={-70} y={-680} width={50} height={44} fill="#6a5a32" /><rect x={20} y={-680} width={50} height={44} fill="#6a5a32" />
+      <path d="M-40 -800 L0 -760 L40 -800" stroke="#5a4c2a" strokeWidth={14} fill="none" /></g>}
+    <path d={`M0 -770 Q${hx * 0.5} ${(ny - 770) / 2} ${hx} ${ny + 40}`} stroke={sh} strokeWidth={22} fill="none" />
+    <g transform={`translate(${hx},${ny}) rotate(${look * 18})`}>
+      <ellipse cx={0} cy={-70} rx={66} ry={92} fill={sk} />
+      <path d="M30 -150 Q70 -100 62 -40 Q50 10 10 22 Q50 -30 30 -150 Z" fill={sh} />
+      {[-1, 1].map(d => <g key={d} transform={`translate(${d * 30 + look * 14},${-74 - up * 30}) rotate(${d * 26})`}>
+        <ellipse cx={0} cy={0} rx={30} ry={15} fill="#030303" /><circle cx={d * 6} cy={-2} r={3} fill="#ff3030" opacity={0.6 + 0.4 * Math.sin(t * 3 + seed)} /></g>)}
+      <path d={`M${-10 + look * 10} ${-20 - up * 20} q10 4 20 0`} stroke="#3a3f42" strokeWidth={4} fill="none" />
+    </g>
+  </g>);
+};
+// el desierto de la Tatacoa de noche con la estación y la antena
+export const Tatacoa: React.FC<{t: number; light?: number; hover?: boolean; altos?: number; jacket?: boolean; neck?: number; dish?: number; off?: boolean; look?: number; up?: number;
+  beam?: number; you?: number; dawn?: boolean; prints?: boolean; army?: boolean; nodish?: boolean; dark?: number}> =
+  ({t, light = -1, hover = false, altos = 0, jacket = false, neck = 0, dish = 0, off = false, look = 0, up = 0, beam = 0, you = -1, dawn = false, prints = false, army = false, nodish = false, dark = 0}) => {
+  const ly = 110 + 560 * clamp(light) + (hover ? Math.sin(t * 2) * 10 : 0); const lx = 540 + (light >= 0 ? 60 * (1 - clamp(light)) : 0) + (beam > 0 ? 100 * beam : 0);
+  const yx = 470 + 330 * clamp(you);
+  const AL: [number, number, number][] = [[560, 1108, 0.42], [330, 1260, 0.5], [990, 1210, 0.44], [150, 1420, 0.62], [800, 1440, 0.64], [460, 1650, 0.82], [1000, 1700, 0.8]];
+  const dishA = -18 - 52 * clamp(dish) + (dish > 0 && dish < 1 ? Math.sin(t * 20) * 1.5 : 0);
+  return (<Frame bg={dawn ? '#f3c28c' : '#04060f'}>
+    <defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor={dawn ? '#7ea6d4' : '#03050d'} /><stop offset="0.6" stopColor={dawn ? '#c9c4c0' : '#0e1433'} /><stop offset="1" stopColor={dawn ? '#f5c189' : '#3a2240'} /></linearGradient>
+      <linearGradient id="tgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={dawn ? '#c8693c' : '#4a2418'} /><stop offset="1" stopColor={dawn ? '#a2502c' : '#1d0d08'} /></linearGradient>
+      <radialGradient id="tlit" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffffff" /><stop offset="0.25" stopColor="#d8f3ff" stopOpacity="0.8" /><stop offset="1" stopColor="#9fd8ff" stopOpacity="0" /></radialGradient>
+      <linearGradient id="tbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity="0.85" /><stop offset="1" stopColor="#cfefff" stopOpacity="0.25" /></linearGradient></defs>
+    <rect width={FW} height={FH} fill="url(#tsky)" />
+    {!dawn && STARS.map(([sx, sy, r, p], i) => <circle key={i} cx={sx} cy={sy} r={r} fill="#fff" opacity={0.35 + 0.4 * Math.abs(Math.sin(t * 1.5 + p))} />)}
+    {!dawn && <path d="M-50 650 Q400 300 1130 120" stroke="#b9a9ff" strokeWidth={140} opacity={0.06} fill="none" />}
+    {/* cárcavas del desierto (rojas, con surcos) */}
+    <path d="M0 880 L60 820 L120 860 L190 760 L260 830 L330 790 L400 850 L470 800 L560 870 L640 780 L720 840 L800 770 L880 830 L960 790 L1080 850 L1080 1040 L0 1040 Z" fill={dawn ? '#b4502e' : '#3d1c1a'} />
+    {[...Array(26)].map((_, i) => <path key={i} d={`M${i * 42 + 10} ${840 + Math.sin(i * 1.9) * 40} l${(i % 3) - 1} ${120 + (i % 4) * 30}`} stroke={dawn ? '#8d3a20' : '#2a1210'} strokeWidth={6} />)}
+    <path d="M0 960 Q300 930 600 960 Q850 985 1080 950 L1080 1060 L0 1060 Z" fill={dawn ? '#9a4426' : '#331614'} />
+    <rect y={1040} width={FW} height={880} fill="url(#tgr)" />
+    {[...Array(12)].map((_, i) => <path key={i} d={`M${(i * 173) % 1080 - 80} ${1100 + i * 66} q120 -14 240 0`} stroke={dawn ? '#b85d34' : '#2e140c'} strokeWidth={5} fill="none" opacity={0.7} />)}
+    {/* cardones */}
+    {[[60, 1150, 1], [980, 1080, 0.7], [700, 1700, 1.4]].map(([cx, cy, k], i) => <g key={i} transform={`translate(${cx},${cy}) scale(${k})`} fill={dawn ? '#4f6b3a' : '#0f1a12'}>
+      <rect x={-14} y={-200} width={28} height={200} rx={14} /><path d="M-14 -90 h-30 v-60" stroke={dawn ? '#4f6b3a' : '#0f1a12'} strokeWidth={22} fill="none" strokeLinecap="round" />
+      <path d="M14 -120 h28 v-50" stroke={dawn ? '#4f6b3a' : '#0f1a12'} strokeWidth={22} fill="none" strokeLinecap="round" /></g>)}
+    {/* estación (caseta blanca) */}
+    <rect x={90} y={770} width={380} height={340} fill={dawn ? '#e6e2da' : '#7d8799'} /><rect x={380} y={770} width={90} height={340} fill={dawn ? '#c9c4ba' : '#626b7c'} />
+    <rect x={70} y={748} width={420} height={30} fill={dawn ? '#b8b2a6' : '#4c5464'} />
+    <path d="M150 748 L150 640 M140 660 h40 M135 690 h30" stroke={dawn ? '#666' : '#2a3040'} strokeWidth={6} />
+    <rect x={140} y={850} width={150} height={110} fill={off ? '#141a28' : '#ffd98a'} stroke="#3a4050" strokeWidth={8} />
+    {!off && <path d="M140 960 L80 1110 L360 1110 L290 960 Z" fill="#ffd98a" opacity={0.12} />}
+    <rect x={360} y={890} width={90} height={220} fill={dawn ? '#9aa0a8' : '#454c5a'} stroke="#2a3040" strokeWidth={6} /><circle cx={440} cy={1000} r={6} fill="#c9c9c9" />
+    {dawn && <rect x={360} y={890} width={90} height={220} fill="#2a2a2a" opacity={0.85} />}
+    <text x={280} y={815} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={30} fill={dawn ? '#8a2a20' : '#2b3140'}>ESTACIÓN TATACOA</text>
+    {/* torre y antena parabólica */}
+    {!nodish ? <g>
+      <path d="M720 1120 L800 600 M940 1120 L860 600 M736 1020 L924 1020 M752 920 L908 920 M768 820 L892 820 M784 720 L876 720" stroke={dawn ? '#8a8f96' : '#3a4250'} strokeWidth={10} />
+      {[0, 1, 2, 3, 4].map(i => <path key={i} d={`M${728 + i * 16} ${1100 - i * 100} L${924 - i * 16} ${1000 - i * 100} M${932 - i * 16} ${1100 - i * 100} L${736 + i * 16} ${1000 - i * 100}`} stroke={dawn ? '#8a8f96' : '#3a4250'} strokeWidth={5} />)}
+      <circle cx={830} cy={590} r={9} fill="#ff2a2a" opacity={0.5 + 0.5 * (Math.sin(t * 4) > 0 ? 1 : 0)} />
+      <g transform={`translate(830,560) rotate(${dishA})`}>
+        <ellipse cx={0} cy={0} rx={200} ry={70} fill={dawn ? '#f2f2ee' : '#c4ccd6'} /><ellipse cx={0} cy={-6} rx={180} ry={56} fill={dawn ? '#dcdcd6' : '#a6afbb'} />
+        <path d="M-150 -20 L0 -190 L150 -20" stroke={dawn ? '#9a9a96' : '#7d8592'} strokeWidth={7} fill="none" /><rect x={-14} y={-214} width={28} height={36} fill={dawn ? '#8a8a86' : '#5c6470'} />
+        {dish > 0 && <ellipse cx={0} cy={-200} rx={30} ry={30} fill="#9fe0ff" opacity={0.3 + 0.3 * Math.sin(t * 9)} />}</g></g>
+      : <g><path d="M720 1120 L760 980 M940 1120 L900 990 M736 1060 L924 1060" stroke="#6a6e74" strokeWidth={10} />{[0, 1, 2].map(i => <rect key={i} x={760 + i * 60} y={1090 + (i % 2) * 14} width={50} height={18} fill="#8a8f96" transform={`rotate(${i * 14 - 10} ${780 + i * 60} 1100)`} />)}</g>}
+    {/* la luz que cae */}
+    {light >= 0 && <g>{!hover && <path d={`M${lx + 30} ${ly - 260} L${lx} ${ly}`} stroke="#cfefff" strokeWidth={10} opacity={0.4} />}
+      <circle cx={lx} cy={ly} r={150 + (hover ? 20 * Math.sin(t * 3) : 0)} fill="url(#tlit)" /><circle cx={lx} cy={ly} r={22} fill="#fff" /></g>}
+    {beam > 0 && <path d={`M${lx - 40} ${ly} L${yx - 150 * beam} 1250 L${yx + 150 * beam} 1250 L${lx + 40} ${ly} Z`} fill="url(#tbeam)" opacity={0.75 * beam} />}
+    {beam > 0 && <ellipse cx={yx} cy={1240} rx={170 * beam} ry={36 * beam} fill="#fff" opacity={0.6 * beam} />}
+    {prints && [...Array(9)].map((_, i) => <ellipse key={i} cx={430 + i * 75 + (i % 2) * 20} cy={1120 + i * 70 + (i % 2) * 18} rx={12 + i * 1.5} ry={34 + i * 3} fill="#5a2412" opacity={0.85} transform={`rotate(${-30} ${430 + i * 75} ${1120 + i * 70})`} />)}
+    {/* los altos (el primero junto a la puerta) */}
+    {AL.slice(0, altos).map(([ax, ay, as], i) => <Alto key={i} t={t} x={ax} y={ay} s={as} seed={i * 1.7} jacket={jacket && i === 0} neck={i === 0 ? neck : 0}
+      look={clamp(look + (i % 2 ? 0.1 : -0.1), -1, 1)} up={up} dawn={dawn} />)}
+    {you >= 0 && <Body t={t} x={yx} y={1230} s={0.42} walk={you > 0 && you < 1 ? 1 : 0} back={you > 0 && you < 1} top="#33505f" />}
+    {army && <g><Body t={t} x={300} y={1280} s={0.5} top="#4a5a32" pants="#3c4a28" hair="cap" skin="#b98260" /><Body t={t} x={620} y={1330} s={0.55} top="#4a5a32" pants="#3c4a28" hair="cap" skin="#c99b78" back />
+      <g transform="translate(130,1400)"><rect x={-20} y={-120} width={300} height={110} rx={14} fill="#4a5a32" /><rect x={40} y={-190} width={160} height={80} rx={10} fill="#3c4a28" /><rect x={60} y={-178} width={120} height={50} fill="#9fb3c4" />
+        <circle cx={40} cy={-6} r={40} fill="#151515" /><circle cx={220} cy={-6} r={40} fill="#151515" /></g></g>}
+    {dark > 0 && <rect width={FW} height={FH} fill="#000" opacity={dark} />}
+  </Frame>);
+};
+// sala de control de la estación: ventana al desierto, puerta de metal, escritorio con radar, cámara, radio, grabadora, la hoja y el tinto.
+// dark = se fue la luz (solo queda la radio); win = qué se ve por la ventana; knock = la puerta tiembla; rx = la radio recibe
+export const Control: React.FC<{t: number; dark?: number; win?: 'none' | 'alto' | 'many' | 'near'; knock?: number; rx?: number; red?: number; under?: number}> =
+  ({t, dark = 0, win = 'none', knock = 0, rx = 0, red = 0, under = 0}) => {
+  const kx = knock * Math.sin(t * 60) * 7; const led = rx > 0 ? 0.5 + 0.5 * Math.abs(Math.sin(t * 18)) * rx : 0;
+  return (<Frame bg="#141a22">
+    <defs><linearGradient id="cwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#03050d" /><stop offset="0.7" stopColor="#141a3a" /><stop offset="1" stopColor="#3a2240" /></linearGradient>
+      <radialGradient id="cled" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ff5a2a" stopOpacity="0.7" /><stop offset="1" stopColor="#ff5a2a" stopOpacity="0" /></radialGradient></defs>
+    <rect width={FW} height={1080} fill="#2a3440" /><rect y={1080} width={FW} height={420} fill="#1e252e" /><rect y={1500} width={FW} height={420} fill="#14181e" />
+    {[...Array(9)].map((_, i) => <rect key={i} x={i * 120} y={0} width={4} height={1080} fill="#000" opacity={0.15} />)}
+    {/* ventana */}
+    <rect x={200} y={200} width={640} height={440} fill="url(#cwin)" />
+    {STARS.slice(0, 30).map(([sx, sy, r], i) => <circle key={i} cx={210 + (sx * 0.58)} cy={210 + sy * 0.28} r={r * 0.8} fill="#fff" opacity={0.6} />)}
+    <path d="M200 560 L260 530 L320 555 L400 515 L470 548 L560 520 L640 552 L720 518 L840 545 L840 640 L200 640 Z" fill="#2c1412" />
+    <rect x={200} y={600} width={640} height={40} fill="#3d1c14" />
+    {win === 'alto' && <Alto t={t} x={600} y={630} s={0.26} />}
+    {win === 'near' && <Alto t={t} x={520} y={700} s={0.55} />}
+    {win === 'many' && [[330, 625, 0.2], [600, 630, 0.26], [760, 622, 0.18], [470, 640, 0.3]].map(([x, y, s], i) => <Alto key={i} t={t} x={x} y={y} s={s} seed={i} />)}
+    <path d="M220 220 L420 220 L250 520 L220 520 Z" fill="#fff" opacity={0.05} />
+    <rect x={200} y={200} width={640} height={440} fill="none" stroke="#11151c" strokeWidth={26} /><path d="M520 200 V640" stroke="#11151c" strokeWidth={16} />
+    {/* afiche y extintor */}
+    <rect x={40} y={240} width={120} height={160} fill="#d9d2b8" /><circle cx={100} cy={300} r={36} fill="none" stroke="#3a4a6a" strokeWidth={6} /><path d="M70 360 h60 M70 380 h40" stroke="#555" strokeWidth={5} />
+    {/* puerta de metal */}
+    <g transform={`translate(${kx},0)`}>
+      <rect x={880} y={260} width={190} height={1240} fill="#59626e" stroke="#2a3038" strokeWidth={10} />
+      {[...Array(8)].map((_, i) => <circle key={i} cx={900} cy={300 + i * 150} r={6} fill="#3a424c" />)}
+      <rect x={900} y={820} width={60} height={22} rx={8} fill="#c9c9c9" /><rect x={880} y={700} width={190} height={30} fill="#3a424c" />
+      {under > 0 && <rect x={885} y={1490} width={180} height={10} fill="#bfe6ff" opacity={0.5 * under} />}</g>
+    {/* escritorio */}
+    <rect x={0} y={1080} width={870} height={70} fill="#5a4632" /><rect x={0} y={1150} width={870} height={350} fill="#3f3124" />
+    <rect x={40} y={1180} width={360} height={140} fill="#352819" /><rect x={460} y={1180} width={360} height={140} fill="#352819" />
+    {/* monitor del radar */}
+    <rect x={30} y={780} width={290} height={290} rx={20} fill="#2c2f33" /><rect x={50} y={800} width={250} height={230} fill="#031a0c" />
+    <circle cx={175} cy={915} r={100} fill="none" stroke="#2cff7a" strokeWidth={3} opacity={0.7} /><circle cx={175} cy={915} r={50} fill="none" stroke="#2cff7a" strokeWidth={2} opacity={0.5} />
+    <path d={`M175 915 L${175 + 100 * Math.cos(t * 2)} ${915 + 100 * Math.sin(t * 2)}`} stroke="#2cff7a" strokeWidth={4} />
+    <circle cx={175} cy={870} r={8} fill="#aaffcc" opacity={0.6 + 0.4 * Math.sin(t * 6)} /><rect x={150} y={1070} width={50} height={14} fill="#2c2f33" />
+    {/* monitor de la cámara */}
+    <rect x={340} y={810} width={250} height={260} rx={18} fill="#2c2f33" /><rect x={358} y={828} width={214} height={196} fill="#0c1a14" />
+    {[...Array(14)].map((_, i) => <rect key={i} x={358} y={828 + i * 14} width={214} height={3} fill="#9fd" opacity={0.06 + 0.06 * Math.sin(t * 20 + i)} />)}
+    <circle cx={465} cy={900} r={16} fill="#e8fff4" opacity={0.8} />
+    {/* radio */}
+    <rect x={610} y={940} width={250} height={140} rx={12} fill="#2b2f33" /><rect x={630} y={960} width={110} height={44} fill="#ff9a3a" opacity={0.85 - 0.5 * dark + 0.5 * dark * led} />
+    <text x={685} y={994} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={30} fill="#3a1a00">6.705</text>
+    <circle cx={800} cy={1010} r={44} fill="#1a1c1f" />{[...Array(5)].map((_, i) => <path key={i} d={`M770 ${990 + i * 10} h60`} stroke="#333" strokeWidth={4} />)}
+    <circle cx={650} cy={1050} r={10} fill={led > 0 ? '#ff3a2a' : '#5a1a14'} />
+    <path d="M740 1070 q-40 40 -80 10 q-30 -20 -60 10" stroke="#111" strokeWidth={6} fill="none" /><rect x={560} y={1060} width={46} height={70} rx={14} fill="#1a1a1a" />
+    {/* grabadora, hoja y tinto sobre el escritorio */}
+    <rect x={40} y={1090} width={220} height={50} rx={6} fill="#9aa0a8" /><rect x={90} y={1098} width={110} height={30} fill="#2a2a2a" /><circle cx={240} cy={1112} r={7} fill="#ff2a2a" />
+    <path d="M300 1098 L520 1092 L530 1140 L292 1146 Z" fill="#f3eedf" />{[0, 1, 2].map(i => <path key={i} d={`M320 ${1108 + i * 12} L${470 - i * 30} ${1105 + i * 12}`} stroke="#1d2a6b" strokeWidth={3} />)}
+    <rect x={790} y={1060} width={46} height={56} rx={6} fill="#d8d2c4" /><path d="M836 1072 q20 10 0 30" stroke="#d8d2c4" strokeWidth={8} fill="none" />
+    {/* se fue la luz: todo azul oscuro menos la radio */}
+    {dark > 0 && <g><rect width={FW} height={FH} fill="#020512" opacity={0.68 * dark} />
+      <rect x={200} y={200} width={640} height={440} fill="#5a7ab8" opacity={0.08 * dark} />
+      <circle cx={690} cy={990} r={200} fill="url(#cled)" opacity={dark * (0.4 + led)} />
+      <rect x={630} y={960} width={110} height={44} fill="#ff9a3a" opacity={dark * (0.5 + 0.5 * led)} />
+      <circle cx={650} cy={1050} r={10} fill="#ff3a2a" opacity={dark * led} /></g>}
+    {red > 0 && <rect width={FW} height={FH} fill="#ff0018" opacity={0.18 * red} />}
+  </Frame>);
+};
+// radar de cerca: pantalla verde con el barrido; blip = lo que cae (0 arriba → 1 casi en el centro); many = muchos puntos
+export const Radar: React.FC<{t: number; blip?: number; stop?: boolean; many?: number}> = ({t, blip = 0, stop = false, many = 0}) => {
+  const a = t * 2.2; const by = 450 + 330 * clamp(blip);
+  return (<Frame bg="#0a0c0e">
+    <rect x={60} y={260} width={960} height={1260} rx={60} fill="#2c2f33" /><rect x={90} y={290} width={900} height={1000} rx={40} fill="#020d06" />
+    <defs><radialGradient id="rdg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#0d3a1c" /><stop offset="1" stopColor="#020d06" /></radialGradient></defs>
+    <circle cx={540} cy={790} r={420} fill="url(#rdg)" />
+    {[140, 280, 420].map(r => <circle key={r} cx={540} cy={790} r={r} fill="none" stroke="#2cff7a" strokeWidth={4} opacity={0.45} />)}
+    <path d="M120 790 H960 M540 370 V1210" stroke="#2cff7a" strokeWidth={3} opacity={0.35} />
+    <path d={`M540 790 L${540 + 420 * Math.cos(a)} ${790 + 420 * Math.sin(a)} A420 420 0 0 0 ${540 + 420 * Math.cos(a - 0.6)} ${790 + 420 * Math.sin(a - 0.6)} Z`} fill="#2cff7a" opacity={0.18} />
+    <path d={`M540 790 L${540 + 420 * Math.cos(a)} ${790 + 420 * Math.sin(a)}`} stroke="#8affb8" strokeWidth={6} />
+    {blip >= 0 && <g><circle cx={540} cy={by} r={stop ? 22 + 8 * Math.sin(t * 10) : 18} fill="#ccffdd" opacity={stop ? 0.7 + 0.3 * Math.sin(t * 12) : 0.9} />
+      <circle cx={540} cy={by} r={46} fill="none" stroke="#8affb8" strokeWidth={4} opacity={0.6} />
+      {!stop && <path d={`M540 ${by - 30} V${by - 140}`} stroke="#8affb8" strokeWidth={5} opacity={0.4} strokeDasharray="10 12" />}</g>}
+    {many > 0 && [...Array(9)].map((_, i) => { const ang = i * 0.7 + 0.4, r = 120 + (i * 53) % 260; return <circle key={i} cx={540 + r * Math.cos(ang)} cy={790 + r * Math.sin(ang)} r={13} fill="#ccffdd" opacity={many * (0.6 + 0.4 * Math.sin(t * 6 + i))} />; })}
+    <text x={540} y={400} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={34} fill="#2cff7a" opacity={0.7}>N</text>
+    {[0, 1, 2, 3].map(i => <circle key={i} cx={250 + i * 190} cy={1400} r={44} fill="#1a1c1f" stroke="#555" strokeWidth={6} />)}
+  </Frame>);
+};
+// monitor de la cámara de la antena: visión nocturna verde; light = la luz en el cielo; face = la cara que aparece en la luz
+export const CamFeed: React.FC<{t: number; face?: number; noise?: number}> = ({t, face = 0, noise = 0.3}) => (<Frame bg="#0a0c0e">
+  <rect x={50} y={280} width={980} height={1000} rx={50} fill="#2c2f33" /><rect x={90} y={320} width={900} height={860} fill="#0c2618" />
+  <defs><radialGradient id="cfl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#f4fff8" /><stop offset="0.3" stopColor="#bfffd8" stopOpacity="0.6" /><stop offset="1" stopColor="#3aff8a" stopOpacity="0" /></radialGradient></defs>
+  {STARS.slice(0, 40).map(([sx, sy, r], i) => <circle key={i} cx={100 + sx * 0.83} cy={330 + sy * 0.8} r={r} fill="#bfffd8" opacity={0.5} />)}
+  <circle cx={540 + Math.sin(t * 1.3) * 6} cy={720} r={260} fill="url(#cfl)" />
+  {face > 0 && <g opacity={face} transform={`translate(540,720) scale(${0.5 + 0.2 * face})`}>
+    <ellipse cx={0} cy={0} rx={150} ry={200} fill="#cfe8d8" opacity={0.85} />
+    {[-1, 1].map(d => <ellipse key={d} cx={d * 62} cy={-20} rx={58} ry={28} transform={`rotate(${d * 26} ${d * 62} -20)`} fill="#020402" />)}
+    <path d="M-20 90 q20 6 40 0" stroke="#0a1a10" strokeWidth={6} fill="none" /></g>}
+  {[...Array(60)].map((_, i) => <rect key={i} x={90} y={320 + i * 14.3} width={900} height={4} fill="#000" opacity={0.25} />)}
+  {[...Array(30)].map((_, i) => { const x = 90 + ((i * 331 + t * 4000) % 900), y = 320 + ((i * 197 + t * 2500) % 860); return <rect key={'n' + i} x={x} y={y} width={30} height={3} fill="#dfffe8" opacity={noise} />; })}
+  <circle cx={150} cy={380} r={14} fill="#ff2a2a" opacity={Math.sin(t * 5) > 0 ? 1 : 0.2} />
+  <text x={180} y={392} fontFamily="monospace" fontWeight={900} fontSize={36} fill="#dfffe8">REC  CAM-2 ANTENA</text>
+  <text x={970} y={1160} textAnchor="end" fontFamily="monospace" fontWeight={900} fontSize={34} fill="#dfffe8">03:00:41</text>
+</Frame>);
+// la radio de onda corta de cerca: rx = recibe (parlante vibra, LED rojo); mic = tu mano levanta el micrófono
+export const RadioSet: React.FC<{t: number; rx?: number; mic?: number; dark?: number}> = ({t, rx = 0, mic = 0, dark = 0.6}) => {
+  const v = rx * Math.abs(Math.sin(t * 23)) ; const led = rx > 0 ? 0.6 + 0.4 * Math.abs(Math.sin(t * 15)) : 0;
+  return (<Frame bg="#07090d">
+    <defs><radialGradient id="rsg" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stopColor="#ff8a3a" stopOpacity={0.35 * (0.5 + led)} /><stop offset="1" stopColor="#ff8a3a" stopOpacity="0" /></radialGradient></defs>
+    <rect width={FW} height={FH} fill="url(#rsg)" />
+    <rect x={0} y={1180} width={FW} height={740} fill="#3f3124" /><rect x={0} y={1160} width={FW} height={40} fill="#5a4632" />
+    <rect x={90} y={420} width={900} height={760} rx={40} fill="#2b2f33" /><rect x={110} y={440} width={860} height={60} rx={20} fill="#373c42" />
+    <rect x={150} y={540} width={420} height={170} rx={14} fill="#140a02" /><rect x={165} y={555} width={390} height={140} rx={8} fill="#ff9a3a" opacity={0.25 + 0.7 * (0.4 + led * 0.6)} />
+    <text x={360} y={660} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={96} fill="#2a1000">6.705</text>
+    <text x={540} y={690} textAnchor="end" fontFamily="monospace" fontWeight={900} fontSize={26} fill="#2a1000">MHz</text>
+    <g transform={`translate(760,800) scale(${1 + 0.03 * v})`}><circle r={170} fill="#15171a" stroke="#444" strokeWidth={10} />
+      {[...Array(9)].map((_, r) => [...Array(9)].map((_, c) => { const x = -120 + c * 30, y = -120 + r * 30; return x * x + y * y < 140 * 140 ? <circle key={r + '-' + c} cx={x} cy={y} r={7} fill="#050506" /> : null; }))}</g>
+    <circle cx={190} cy={800} r={22} fill={led > 0 ? '#ff3a2a' : '#4a1410'} />{led > 0 && <circle cx={190} cy={800} r={60} fill="#ff3a2a" opacity={0.3 * led} />}
+    <text x={230} y={812} fontFamily={F} fontWeight={900} fontSize={30} fill="#9aa">RX</text>
+    {[0, 1, 2].map(i => <g key={i} transform={`translate(${200 + i * 140},990)`}><circle r={54} fill="#1a1c1f" stroke="#555" strokeWidth={6} /><path d={`M0 0 L${40 * Math.cos(i + 0.5)} ${40 * Math.sin(i + 0.5)}`} stroke="#ddd" strokeWidth={8} /></g>)}
+    {rx > 0 && [1, 2, 3].map(i => <path key={i} d={`M${960 + i * 18} ${700 - i * 50} q${40 + i * 10} ${100 + i * 50} 0 ${200 + i * 100}`} stroke="#ff9a3a" strokeWidth={6} fill="none" opacity={v * 0.6 / i} />)}
+    {/* micrófono de mano con su cable */}
+    <g transform={`translate(${0},${-380 * clamp(mic)}) rotate(${-14 * clamp(mic)} 300 1400)`}>
+      <path d="M300 1180 q-80 120 40 160 q120 40 20 140" stroke="#111" strokeWidth={14} fill="none" />
+      <rect x={220} y={1250} width={170} height={250} rx={60} fill="#1a1a1a" /><rect x={250} y={1290} width={110} height={70} rx={16} fill="#2a2a2a" />
+      {[0, 1, 2, 3].map(i => <path key={i} d={`M262 ${1300 + i * 14} h86`} stroke="#111" strokeWidth={4} />)}
+      {mic > 0 && <g><path d="M150 1560 Q160 1400 230 1360 L400 1360 Q470 1420 470 1560 Z" fill="#b47c57" /><rect x={390} y={1300} width={50} height={110} rx={25} fill="#b47c57" /><path d="M150 1560 L470 1560 L480 1920 L140 1920 Z" fill="#33505f" /></g>}
+    </g>
+    {dark > 0 && <rect width={FW} height={FH} fill="#020512" opacity={0.35 * dark} />}
+  </Frame>);
+};
+// grabadora de la bitácora con el casete: play = las ruedas giran; label = lo que dice el casete; rec = luz roja
+export const Recorder: React.FC<{t: number; play?: number; label?: string; rec?: boolean; dawn?: boolean}> = ({t, play = 0, label = 'ARTURO · 2011', rec = false, dawn = false}) => {
+  const ang = t * 200 * clamp(play);
+  const reel = (cx: number) => (<g transform={`translate(${cx},790) rotate(${ang})`}><circle r={70} fill="#eee" /><circle r={56} fill="#2a1c12" />
+    {[0, 1, 2, 3, 4, 5].map(i => <rect key={i} x={-6} y={-60} width={12} height={20} fill="#eee" transform={`rotate(${i * 60})`} />)}<circle r={18} fill="#ddd" /></g>);
+  return (<Frame bg={dawn ? '#8a7860' : '#08090c'}>
+    <rect y={1300} width={FW} height={620} fill={dawn ? '#6b5236' : '#3f3124'} />
+    <rect x={80} y={420} width={920} height={880} rx={40} fill="#a9afb6" /><rect x={80} y={1200} width={920} height={100} rx={20} fill="#7d838a" />
+    <rect x={180} y={560} width={720} height={460} rx={24} fill="#141414" />
+    <rect x={220} y={590} width={640} height={400} rx={18} fill="#2a2a2a" />
+    <rect x={250} y={610} width={580} height={110} rx={8} fill="#f3eedf" /><text x={540} y={685} textAnchor="middle" fontFamily="Comic Sans MS, Montserrat" fontWeight={700} fontSize={54} fill={label.includes('2011') ? '#1d2a6b' : '#a01818'}>{label}</text>
+    <rect x={330} y={730} width={420} height={120} rx={60} fill="#0d0d0d" />{reel(410)}{reel(670)}
+    <path d={`M410 860 L670 860`} stroke="#4a3020" strokeWidth={12} />
+    {['◀◀', '▶', '■', '▶▶', '●'].map((s, i) => <g key={i}><rect x={170 + i * 150} y={1080 + (i === 1 && play > 0 ? 14 : 0)} width={130} height={90} rx={12} fill={i === 4 ? '#7a1a1a' : '#55595e'} />
+      <text x={235 + i * 150} y={1140 + (i === 1 && play > 0 ? 14 : 0)} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={40} fill="#eee">{s}</text></g>)}
+    <circle cx={930} cy={480} r={18} fill={rec ? '#ff2a2a' : '#4a1a1a'} opacity={rec ? 0.6 + 0.4 * Math.sin(t * 6) : 1} />
+    {play > 0 && <circle cx={880} cy={480} r={18} fill="#4aff7a" />}
+  </Frame>);
+};
+// la hoja plastificada del ingeniero Arturo pegada en el escritorio
+const AN_NOTE: [number, string][] = [[0, 'ESTACIÓN TATACOA'], [0, 'turno de noche — 3 a. m.'], [1, '1. Si algo baja del cielo, no salga.'], [2, '2. Nadie viene antes de las 6.'],
+  [3, '3. No le hable a la radio.'], [3, '    Ellos aprenden su voz.'], [4, '4. Si la luz lo alumbra,'], [4, '    no mire hacia arriba.']];
+export const AntSheet: React.FC<{t: number; upto?: number; hi?: number; shake?: number; dark?: boolean}> = ({t, upto = 2, hi = 0, shake = 0, dark = true}) => {
+  const sx = shake * Math.sin(t * 41) * 5; const shown = AN_NOTE.filter(([r]) => r <= upto); const h = 260 + shown.length * 74 + 160;
+  return (<Frame bg="#2a1e14">
+    <rect width={FW} height={FH} fill="#5a4632" />{[...Array(14)].map((_, i) => <path key={i} d={`M0 ${120 + i * 140} q540 ${30 * Math.sin(i)} 1080 0`} stroke="#4a3826" strokeWidth={6} fill="none" />)}
+    <g transform={`translate(${sx},0) rotate(-3 540 800)`}>
+      <rect x={90} y={280} width={900} height={h + 20} rx={20} fill="#dfe6ea" opacity={0.6} />
+      <rect x={100} y={290} width={880} height={h} fill="#f3eedf" />
+      {shown.map(([r, l], i) => { const on = hi > 0 && r === hi; const y = 390 + i * 74 + (i > 1 ? 40 : 0);
+        return (<g key={i}>{on && <rect x={140} y={y - 50} width={800} height={64} fill="#ffe14a" opacity={0.65} />}
+          <text x={r === 0 ? 540 : 150} y={y} textAnchor={r === 0 ? 'middle' : 'start'} fontFamily={F} fontStyle="italic" fontWeight={r === 0 && i === 0 ? 900 : 700}
+            fontSize={r === 0 ? (i === 0 ? 54 : 34) : 40} fill="#1d2a6b" opacity={hi > 0 && !on && r > 0 ? 0.5 : 1}>{l}</text></g>); })}
+      <text x={930} y={290 + h - 50} textAnchor="end" fontFamily={F} fontStyle="italic" fontWeight={700} fontSize={32} fill="#1d2a6b">— Ing. Arturo Peña · 2011</text>
+      <path d={`M140 300 L380 300 L160 ${300 + h * 0.6} L140 ${300 + h * 0.6} Z`} fill="#fff" opacity={0.25} />
+      {upto < 3 && <g><rect x={100} y={290 + h - 20} width={880} height={110} fill="#e3dcc6" /><path d={`M100 ${290 + h - 20} L980 ${290 + h - 20}`} stroke="#b8b09a" strokeWidth={4} /></g>}
+    </g>
+    {dark && <rect width={FW} height={FH} fill="#ff6a20" opacity={0.08} />}{dark && <rect width={FW} height={FH} fill="#020512" opacity={0.25} />}
+  </Frame>);
+};
+// el ingeniero Arturo (la foto del carné / la voz del casete): gafas, barba gris, chaqueta caqui
+export const Arturo: React.FC<{t: number; talk?: number; old?: boolean; bg?: string}> = ({t, talk = 0, old = false, bg = '#3a4a5a'}) => {
+  const bl = blinkAt(t, 5); const mo = clamp(talk);
+  return (<Frame bg={bg}>
+    <g>
+    <path d="M40 1920 Q80 1540 300 1460 Q540 1410 780 1460 Q1000 1540 1040 1920 Z" fill="#7a6a3e" />
+    <path d="M330 1460 L540 1640 L750 1460 L700 1430 L540 1560 L380 1430 Z" fill="#5a4c2a" /><rect x={160} y={1620} width={180} height={150} fill="#6a5a32" /><rect x={740} y={1620} width={180} height={150} fill="#6a5a32" />
+    <path d="M445 1170 L435 1470 Q540 1520 645 1470 L635 1170 Z" fill="#b8865f" />
+    <ellipse cx={282} cy={850} rx={40} ry={66} fill="#b8865f" /><ellipse cx={798} cy={850} rx={40} ry={66} fill="#b8865f" />
+    <path d="M295 720 Q295 470 540 465 Q785 470 785 720 Q785 1010 700 1140 Q620 1230 540 1230 Q460 1230 380 1140 Q295 1010 295 720 Z" fill="#cf9e78" />
+    <path d="M650 480 Q785 540 785 730 Q785 1010 700 1140 Q620 1230 540 1230 Q690 1060 700 760 Q700 580 650 480 Z" fill="#b8865f" opacity={0.7} />
+    <path d="M300 700 Q290 520 380 470 Q540 400 700 470 Q790 520 780 700 Q760 580 700 560 Q540 600 380 560 Q320 580 300 700 Z" fill="#cfcac0" />
+    <path d="M330 940 Q340 1180 540 1250 Q740 1180 750 940 Q700 1080 540 1090 Q380 1080 330 940 Z" fill="#d7d3cb" />
+    {[405, 675].map(cx => <g key={cx}><ellipse cx={cx} cy={830} rx={40} ry={24 * (1 - bl) + 2} fill="#f2ece0" />{bl < 0.5 && <><circle cx={cx} cy={832} r={16} fill="#3a2a1a" /><circle cx={cx + 5} cy={826} r={4} fill="#fff" /></>}
+      <rect x={cx - 80} y={775} width={160} height={110} rx={30} fill="#fff" opacity={0.08} stroke="#2a2a2a" strokeWidth={10} /></g>)}
+    <path d="M485 830 h110" stroke="#2a2a2a" strokeWidth={10} />
+    <path d="M345 750 Q400 725 470 742 M610 742 Q680 725 735 750" stroke="#bdb8ae" strokeWidth={18} strokeLinecap="round" fill="none" />
+    <path d="M540 850 Q512 960 490 990 Q540 1018 590 990" stroke="#a8764f" strokeWidth={9} fill="none" strokeLinecap="round" />
+    {mo > 0.05 ? <ellipse cx={540} cy={1075} rx={46} ry={10 + 30 * mo} fill="#2a1010" /> : <path d="M470 1075 Q540 1090 610 1075" stroke="#5a2a24" strokeWidth={9} fill="none" strokeLinecap="round" />}
+    <path d="M420 1040 Q540 1000 660 1040 Q600 1060 540 1052 Q480 1060 420 1040 Z" fill="#c9c4ba" />
+    </g>
+    {old && <rect width={FW} height={FH} fill="#c8a060" opacity={0.25} />}
+  </Frame>);
+};
+// la cara del alto de cerca: ojos negros rasgados, sin nariz; smile = sonrisa con demasiados dientes (pegado al vidrio);
+// scream = la boca se abre en un círculo con anillos de dientes; glass = pegado a la ventana (manos y vaho)
+export const AltoFace: React.FC<{t: number; scream?: number; smile?: number; glass?: boolean; bg?: string; jacket?: boolean}> = ({t, scream = 0, smile = 0, glass = false, bg = '#03050c', jacket = false}) => {
+  const m = clamp(scream), sm = clamp(smile) * (1 - m); const sk = '#a9b2b6', sh = '#7f888d'; const tw = Math.sin(t * 2.7) > 0.93 ? 5 : 0;
+  return (<Frame bg={bg}>
+    <g transform={`rotate(${tw} 540 900)`}>
+      <path d="M470 1300 L460 1920 L620 1920 L610 1300 Z" fill={sh} />
+      {jacket ? <path d="M100 1920 Q180 1620 440 1580 L640 1580 Q900 1620 980 1920 Z" fill="#7a6a3e" /> : <path d="M160 1920 Q220 1640 460 1600 L620 1600 Q860 1640 920 1920 Z" fill="#6d767b" />}
+      <path d="M540 120 Q900 140 900 620 Q900 980 720 1220 Q620 1360 540 1360 Q460 1360 360 1220 Q180 980 180 620 Q180 140 540 120 Z" fill={sk} />
+      <path d="M700 170 Q900 300 900 620 Q900 980 720 1220 Q620 1360 540 1360 Q760 1100 780 700 Q790 380 700 170 Z" fill={sh} opacity={0.7} />
+      <path d="M330 300 q40 60 20 120 M760 340 q-30 50 -10 110" stroke={sh} strokeWidth={6} fill="none" />
+      {[[360, 1], [720, -1]].map(([cx, d]) => <g key={cx} transform={`rotate(${d * -26} ${cx} 700)`}>
+        <ellipse cx={cx} cy={700} rx={160 + 20 * m} ry={78 + 26 * m} fill="#020203" />
+        <ellipse cx={cx - d * 40} cy={676} rx={34} ry={12} fill="#fff" opacity={0.18} />
+        <circle cx={cx + d * 30 + Math.sin(t * 2) * 10} cy={704} r={7} fill="#ff2a2a" opacity={0.7 + 0.3 * Math.sin(t * 7)} /></g>)}
+      <path d="M520 900 l-4 40 M560 900 l4 40" stroke="#5f676b" strokeWidth={8} strokeLinecap="round" />
+      {m > 0.05 ? <g>
+          <circle cx={540} cy={1110} r={70 + 210 * m} fill="#0a0202" />
+          {[0, 1, 2].map(ring => { const R = (70 + 210 * m) * (1 - ring * 0.28); const n = 16 - ring * 3;
+            return [...Array(n)].map((_, i) => { const a = (i / n) * Math.PI * 2 + ring * 0.3 + t * 0.6 * (ring % 2 ? 1 : -1); const x = 540 + R * Math.cos(a), y = 1110 + R * Math.sin(a);
+              const xi = 540 + (R - 40 - 20 * m) * Math.cos(a), yi = 1110 + (R - 40 - 20 * m) * Math.sin(a); const p = 0.12;
+              return <path key={ring + '-' + i} d={`M${540 + R * Math.cos(a - p)} ${1110 + R * Math.sin(a - p)} L${xi} ${yi} L${540 + R * Math.cos(a + p)} ${1110 + R * Math.sin(a + p)} Z`} fill={ring ? '#d9d2bc' : '#ece6d2'} opacity={1 - ring * 0.2} />; }); })}
+          <circle cx={540} cy={1110} r={(70 + 210 * m) * 0.25} fill="#3a0606" /></g>
+        : sm > 0.05 ? <g><path d={`M${360 - 40 * sm} 1060 Q540 ${1120 + 120 * sm} ${720 + 40 * sm} 1060 Q540 ${1150 + 60 * sm} ${360 - 40 * sm} 1060 Z`} fill="#140404" />
+            {[...Array(16)].map((_, i) => { const x = 350 - 40 * sm + i * (24 + 5 * sm); const y = 1066 + Math.sin(i / 15 * 3.14) * 70 * sm; return <rect key={i} x={x} y={y} width={18 + 3 * sm} height={22 + 10 * sm} rx={3} fill="#efe9d6" />; })}</g>
+        : <path d="M480 1090 q60 10 120 0" stroke="#4a5155" strokeWidth={8} fill="none" />}
+    </g>
+    {glass && <g>
+      {[[150, 1300, 1], [930, 1250, -1]].map(([hx, hy, d]) => <g key={hx} transform={`translate(${hx},${hy})`}>
+        <ellipse cx={0} cy={0} rx={90} ry={110} fill="#b9c2c6" opacity={0.9} />{[0, 1, 2, 3].map(i => <rect key={i} x={-60 + i * 36} y={-380 + Math.abs(1.5 - i) * 40} width={26} height={300} rx={13} fill="#b9c2c6" />)}
+        <path d={`M${d * 80} 20 q${d * 70} -30 ${d * 110} -120`} stroke="#b9c2c6" strokeWidth={30} fill="none" strokeLinecap="round" /></g>)}
+      <ellipse cx={540} cy={1140} rx={260} ry={120} fill="#e8f4ff" opacity={0.12 + 0.06 * Math.sin(t * 3)} />
+      <path d="M0 0 L380 0 L60 1920 L0 1920 Z" fill="#cfe4ff" opacity={0.06} />
+      <rect x={0} y={0} width={FW} height={FH} fill="none" stroke="#11151c" strokeWidth={60} /></g>}
+  </Frame>);
+};
+// base de la torre: caja de los tacos con la palanca (lever 0 arriba → 1 abajo), los lentes rotos del ingeniero en la arena, luz desde arriba
+export const TowerBase: React.FC<{t: number; lever?: number; glasses?: boolean; light?: number; hand?: number}> = ({t, lever = 0, glasses = true, light = 0, hand = 0}) => {
+  const la = -50 + 100 * clamp(lever);
+  return (<Frame bg="#05070f">
+    <defs><linearGradient id="tbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#03050d" /><stop offset="1" stopColor="#1a1430" /></linearGradient></defs>
+    <rect width={FW} height={1350} fill="url(#tbs)" />{STARS.slice(0, 40).map(([sx, sy, r], i) => <circle key={i} cx={sx} cy={sy * 0.9} r={r} fill="#fff" opacity={0.5} />)}
+    <rect y={1350} width={FW} height={570} fill="#3a1c12" />{[...Array(8)].map((_, i) => <path key={i} d={`M${(i * 211) % 1080 - 60} ${1400 + i * 60} q140 -16 280 0`} stroke="#2a120a" strokeWidth={6} fill="none" />)}
+    <path d="M120 1400 L330 0 M960 1400 L750 0 M180 1000 L900 1000 M230 650 L850 650 M280 300 L800 300" stroke="#3a4250" strokeWidth={26} />
+    {[0, 1, 2].map(i => <path key={i} d={`M${150 + i * 50} ${1380 - i * 350} L${900 - i * 50} ${1020 - i * 350} M${930 - i * 50} ${1380 - i * 350} L${180 + i * 50} ${1020 - i * 350}`} stroke="#2e3540" strokeWidth={12} />)}
+    {/* caja de los tacos */}
+    <rect x={290} y={520} width={420} height={520} rx={16} fill="#8a9098" stroke="#4a5058" strokeWidth={10} />
+    {[...Array(8)].map((_, i) => <path key={i} d={`M${290 + i * 60} 1040 l50 -60`} stroke="#e6c34a" strokeWidth={22} />)}<rect x={290} y={980} width={420} height={60} fill="none" />
+    <rect x={330} y={560} width={340} height={70} fill="#e6c34a" /><text x={500} y={610} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={40} fill="#1a1a1a">ANTENA</text>
+    {[0, 1, 2, 3].map(i => <rect key={i} x={340 + i * 60} y={680} width={40} height={90} rx={6} fill="#2a2a2a" />)}
+    <circle cx={600} cy={830} r={26} fill={lever > 0.6 ? '#3a1010' : '#ff2a2a'} opacity={lever > 0.6 ? 1 : 0.6 + 0.4 * Math.sin(t * 8)} />
+    <g transform={`translate(700,800) rotate(${la})`}><rect x={-14} y={-14} width={170} height={28} rx={14} fill="#c9c9c9" /><rect x={130} y={-30} width={70} height={60} rx={20} fill="#c02020" /></g>
+    {hand > 0 && <g transform={`translate(${700 + 150 * Math.cos(la * Math.PI / 180) + 40},${800 + 150 * Math.sin(la * Math.PI / 180)})`} opacity={clamp(hand)}>
+      <path d="M0 -30 Q120 -50 380 40 L380 200 Q140 120 0 60 Z" fill="#33505f" /><ellipse cx={0} cy={10} rx={60} ry={50} fill="#b47c57" /></g>}
+    {/* lentes rotos del ingeniero */}
+    {glasses && <g transform="translate(540,1600) rotate(-12)">
+      <rect x={-170} y={-50} width={140} height={100} rx={30} fill="#9fb3c4" opacity={0.35} stroke="#1a1a1a" strokeWidth={12} />
+      <rect x={30} y={-50} width={140} height={100} rx={30} fill="#9fb3c4" opacity={0.35} stroke="#1a1a1a" strokeWidth={12} />
+      <path d="M-30 -10 h60" stroke="#1a1a1a" strokeWidth={10} /><path d="M-170 -20 l-90 40 M170 -20 l70 70" stroke="#1a1a1a" strokeWidth={9} />
+      <path d="M-120 -45 l30 40 l-20 30 l40 25 M60 -40 l40 50 l30 -10" stroke="#fff" strokeWidth={4} fill="none" opacity={0.85} /></g>}
+    {light > 0 && <g><rect width={FW} height={FH} fill="#e8f6ff" opacity={0.35 * light} /><path d={`M300 0 L780 0 L1080 1920 L0 1920 Z`} fill="#fff" opacity={0.25 * light} /></g>}
+  </Frame>);
+};
+// mirando hacia arriba, a la luz: k = qué tan cerca baja; who = la silueta que baja dentro de la luz
+export const LookUp: React.FC<{t: number; k?: number; who?: number}> = ({t, k = 0.5, who = 0}) => (<Frame bg="#02030a">
+  <defs><radialGradient id="luL" cx="0.5" cy="0.42" r="0.5"><stop offset="0" stopColor="#ffffff" /><stop offset="0.35" stopColor="#dff4ff" stopOpacity="0.85" /><stop offset="1" stopColor="#6ab0ff" stopOpacity="0" /></radialGradient></defs>
+  {STARS.map(([sx, sy, r], i) => { const a = t * 0.05; const x = 540 + (sx - 540) * Math.cos(a) - (sy * 1.9 - 900) * Math.sin(a), y = 900 + (sx - 540) * Math.sin(a) + (sy * 1.9 - 900) * Math.cos(a);
+    return <circle key={i} cx={x} cy={y} r={r} fill="#fff" opacity={0.5} />; })}
+  <circle cx={540} cy={800} r={300 + 500 * k} fill="url(#luL)" />
+  {[0, 1, 2].map(i => { const p = ((t * 0.5 + i / 3) % 1); return <circle key={i} cx={540} cy={800} r={120 + p * 700 * (0.5 + k)} fill="none" stroke="#fff" strokeWidth={10} opacity={(1 - p) * 0.4} />; })}
+  {who > 0 && <g opacity={clamp(who)} transform={`translate(540,${800 + 120 * who}) scale(${0.35 + 0.6 * who})`}>
+    <path d="M-60 -260 Q-180 -120 -220 140 M60 -260 Q180 -120 220 140" stroke="#5a6266" strokeWidth={30} fill="none" strokeLinecap="round" />
+    <path d="M-70 -280 Q-80 0 -40 200 L40 200 Q80 0 70 -280 Z" fill="#5a6266" />
+    <ellipse cx={0} cy={-380} rx={90} ry={120} fill="#6d767b" />
+    {[-1, 1].map(d => <ellipse key={d} cx={d * 40} cy={-390} rx={40} ry={18} transform={`rotate(${d * 26} ${d * 40} -390)`} fill="#020203" />)}</g>}
+  <rect width={FW} height={FH} fill="#fff" opacity={0.08 + 0.1 * k} />
+</Frame>);
+// vista desde arriba mientras te llevan: la estación cada vez más pequeña (k 0→1), los altos mirando hacia arriba, la ventana prendida
+export const Aerial: React.FC<{t: number; k?: number}> = ({t, k = 0}) => {
+  const s = 1.6 - 1.4 * clamp(k);
+  return (<Frame bg="#1d0d08">
+    <g transform={`translate(540,960) scale(${s}) rotate(${k * 25}) translate(-540,-960)`}>
+      <rect x={-2000} y={-2000} width={5080} height={5920} fill="#2e140c" />
+      {[...Array(40)].map((_, i) => <path key={i} d={`M${-600 + (i * 137) % 2300} ${-400 + (i * 263) % 2800} q${80 + (i % 5) * 30} ${40 - (i % 3) * 30} ${200 + (i % 4) * 60} ${(i % 2 ? 1 : -1) * 50}`} stroke="#4a2418" strokeWidth={14} fill="none" />)}
+      <rect x={420} y={860} width={200} height={170} fill="#9aa2ae" /><rect x={430} y={870} width={180} height={150} fill="#7d8799" />
+      <ellipse cx={470} cy={1070} rx={120} ry={60} fill="#ffd98a" opacity={0.35} /><rect x={440} y={1025} width={60} height={12} fill="#ffd98a" />
+      <circle cx={760} cy={900} r={90} fill="#c4ccd6" /><circle cx={760} cy={900} r={70} fill="#a6afbb" /><circle cx={760} cy={900} r={12} fill="#5c6470" />
+      {[[560, 1180], [330, 1100], [700, 1140], [620, 780], [300, 860], [850, 1080]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx={26} ry={30} fill="#8e979c" />
+        <ellipse cx={x - 9} cy={y - 4} rx={8} ry={4} fill="#000" /><ellipse cx={x + 9} cy={y - 4} rx={8} ry={4} fill="#000" /></g>)}
+      <path d="M540 1000 L620 1150" stroke="#7a3a20" strokeWidth={6} strokeDasharray="12 18" />
+    </g>
+    <defs><radialGradient id="aeB" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stopColor="#ffffff" stopOpacity="0" /><stop offset="1" stopColor="#e6f6ff" stopOpacity="0.8" /></radialGradient></defs>
+    <rect width={FW} height={FH} fill="url(#aeB)" />
+  </Frame>);
+};
