@@ -239,6 +239,19 @@ FX.update({"cascabel": cascabel})
 FX.update({"whine": whine, "scratch": scratch, "knock": knock_real, "rooster": rooster, "buzz": phonebuzz, "alerta": alerta,
            "monitor": monitor, "flatline": flatline})
 
+def salto(n=4, gap=0.46):
+    """Un solo pie saltando sobre un techo de zinc (la Patasola): golpe sordo + lámina que vibra, siempre al mismo ritmo."""
+    o = np.zeros(int((n * gap + 0.9) * SR))
+    for i in range(n):
+        m = int(0.7 * SR); tt = T(0.7)
+        th = np.sin(2 * np.pi * (95 - 40 * tt) * tt) * env(m, 0.001, 0.07) * 1.2
+        ring = sum(a * np.sin(2 * np.pi * f * tt + rng.uniform(0, 6)) for f, a in ((233, 0.7), (377, 0.5), (611, 0.35), (947, 0.22), (1433, 0.12)))
+        ring = ring * env(m, 0.002, 0.16) * (1 + 0.3 * np.sin(2 * np.pi * 7 * tt))
+        nz = bp(rng.normal(0, 1, m), 300, 3000) * env(m, 0.0008, 0.02) * 0.8
+        put(o, (th + 0.55 * ring + nz) * (0.85 + 0.15 * rng.uniform()), i * gap + rng.uniform(0, 0.02))
+    return o * 0.7
+FX.update({"salto": salto, "salto2": lambda: salto(2), "salto8": lambda: salto(8, 0.3)})
+
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():
     if sc not in IDX: continue

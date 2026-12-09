@@ -224,3 +224,14 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Voces nuevas en tts.py: "R" (soldado por radio), "T" (casete viejo), "Z" (tu propia voz imitada saliendo por la radio).
 - Banco de historias: 11. «Cinta recuperada» de un incidente de 2011 (fórmula del meme «Jupiter Incident 2011», meme del mes de nov-2026) + mimic por radio + reglas
   → HECHA 8-dic: reglas_antena (para el 10-dic; estación inventada en el desierto de la Tatacoa; la antena los llama y ellos aprenden tu voz).
+- Piezas nuevas en flat.tsx (9-dic, «Las reglas del cafetal»): Pata (la Patasola de cuerpo entero: una pierna larguísima, vestido blanco roto, pelo hasta el suelo; `hop` salta
+  al ritmo del sonido «salto», `crouch` agachada encima de alguien, `perch` colgada de una rama, `reach`, `eyes`), PataFace (primer plano para el susto: `scream`, `laugh`, `reveal` el pelo se abre),
+  Cafetal (finca cafetera del Quindío de noche: cordillera, palmas de cera, guamo con rama, campamento con techo de zinc, cafetos con granos; `roof` ella en el techo, `eyes`, `lamp` linterna lejos,
+  `open`, `aurelio`/`you` figuras, `run`, `pata` 'branch'|'ground'|'drop' + `drop`, `fog`, `dawn`, `covered` los tres tapados bajo el guamo, `closed` finca cerrada),
+  Campamento (adentro: tablas, zinc que se hunde `dent`, camarote con la cama vacía, ventana con `eyes`, `phone` luz del celular, `dark`), PlankDoor (puerta de tablas con la sombra de UN pie `one`, `knock`),
+  Aurelio (mayordomo con sombrero aguadeño y ruana: `talk`, `fear`), Wilmer (recolector de gorra roja; `cosa` = la Patasola con su cara), CafeSheet (hoja de cuaderno con las reglas: `upto`, `hi`,
+  `wet` mojada, `back` la regla 5 que aparece con el agua), Barro (linterna, bota y huellas de un pie; `boots` las dos botas de don Aurelio, `machete`), Tanque (tanque del beneficiadero:
+  tú en el agua `out`, ella en el borde `pata`, `gallo` silueta en el poste). Hud3 de reglas_cafetal.tsx congela la cuenta regresiva (el «gallo» cantó 20 min antes).
+  Sonido sintetizado nuevo en sfx.py: "salto" / "salto2" / "salto8" (un solo pie saltando en techo de zinc). Voces nuevas en tts.py: "W" (amigo imitado detrás de la puerta, efecto A), "U" (mayordomo).
+- Banco de historias: 12. Leyenda colombiana viral (La Patasola; con La Llorona y la Bola de Fuego pasan de 40 millones de publicaciones en TikTok) + reglas + mimic → HECHA 9-dic: reglas_cafetal
+  (para el 11-dic; cosecha en una finca del Quindío; la regla 5 «en esta finca no hay gallo» aparece con el agua: el gallo de las 4:40 era ella). Quedan sin usar: Bola de Fuego, Madremonte, Mohán moderno, bus fantasma G66 de TransMilenio.
