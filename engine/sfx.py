@@ -252,6 +252,58 @@ def salto(n=4, gap=0.46):
     return o * 0.7
 FX.update({"salto": salto, "salto2": lambda: salto(2), "salto8": lambda: salto(8, 0.3)})
 
+# «Las reglas del Sombrerón» (10-dic): caballo, cadenas de los perros, cascos en la calle empedrada, campana de la iglesia, ronquido
+def relincho(d=1.5):
+    """Relincho de caballo: chillido nasal que sube y tiembla rápido (trino) y cae, con resoplido al final."""
+    t = T(d); u = t / d
+    f = 520 + 900 * np.sin(np.pi * np.clip(u * 1.3, 0, 1)) ** 0.7 - 300 * u + 120 * np.sin(2 * np.pi * 21 * t) * np.clip(u * 2, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    v = np.tanh(2.5 * (np.sin(ph) + 0.7 * np.sin(2 * ph) + 0.45 * np.sin(3 * ph) + 0.2 * np.sin(5 * ph)))
+    v = bp(v + bp(rng.normal(0, 1, len(t)), 900, 4000) * 0.35, 300, 5000) * np.minimum(1, t / 0.04) * np.clip((d - t) / 0.5, 0, 1)
+    m = int(0.45 * SR); sn = bp(rng.normal(0, 1, m), 200, 1500) * np.sin(np.pi * np.arange(m) / m) ** 2 * 0.8
+    o = np.zeros(len(t) + m); o[:len(t)] += v * 0.55; o[len(t) - int(0.1 * SR):len(t) - int(0.1 * SR) + m] += sn
+    return o
+def cadenas(d=1.6, n=16):
+    """Cadenas de hierro arrastradas sobre piedra: eslabones que chocan (metal inarmónico) + roce."""
+    o = np.zeros(int((d + 0.4) * SR))
+    for i in range(n):
+        t0 = rng.uniform(0, d); m = int(0.18 * SR); tt = T(0.18); f = rng.uniform(1800, 3600)
+        v = sum(a * np.sin(2 * np.pi * f * r * tt + rng.uniform(0, 6)) for r, a in ((1, 1), (1.53, 0.6), (2.31, 0.4))) * env(m, 0.0005, 0.03)
+        v += hp(rng.normal(0, 1, m), 3000) * env(m, 0.0003, 0.006) * 0.8
+        put(o, v * rng.uniform(0.4, 1.0), t0)
+    m = int(d * SR); put(o, bp(rng.normal(0, 1, m), 1500, 6000) * (0.4 + 0.6 * np.abs(np.sin(np.arange(m) / SR * 9))) * np.sin(np.pi * np.arange(m) / m) * 0.22, 0)
+    return o * 0.5
+def cascos(n=6, gap=0.34):
+    """Cascos de caballo en calle empedrada: tac-toc al paso."""
+    o = np.zeros(int((n * gap + 0.4) * SR))
+    for i in range(n):
+        for k, dt in enumerate((0, 0.09)):
+            m = int(0.09 * SR); tt = T(0.09); f = rng.uniform(700, 1000) if k == 0 else rng.uniform(500, 700)
+            v = (np.sin(2 * np.pi * f * tt) * 0.7 + bp(rng.normal(0, 1, m), 800, 5000)) * env(m, 0.0005, 0.015)
+            v += np.sin(2 * np.pi * 140 * tt) * env(m, 0.001, 0.03) * 0.6
+            put(o, v * (0.9 - 0.25 * k), i * gap + dt + rng.uniform(0, 0.02))
+    return o * 0.6
+def campana(n=3, gap=1.25):
+    """Campana de la iglesia dando la hora: parciales inarmónicos con cola larga."""
+    o = np.zeros(int((n * gap + 3.5) * SR)); f0 = 196.0
+    for i in range(n):
+        tt = T(3.5); m = len(tt)
+        v = sum(a * np.sin(2 * np.pi * f0 * r * tt) * np.exp(-tt / dd) for r, a, dd in ((0.5, 0.6, 2.8), (1, 1, 2.2), (1.19, 0.5, 1.6), (1.5, 0.45, 1.2), (2, 0.4, 0.9), (2.51, 0.3, 0.6), (3.01, 0.2, 0.4)))
+        v = v * np.minimum(1, tt / 0.003) + hp(rng.normal(0, 1, m), 2000) * env(m, 0.0005, 0.01) * 0.4
+        put(o, v, i * gap)
+    return o * 0.3
+def ronquido(n=2, gap=1.6):
+    """Ronquido lejano de una persona mayor, apagado por la pared."""
+    o = np.zeros(int((n * gap + 0.5) * SR))
+    for i in range(n):
+        d = 1.0; tt = T(d); f = 38 + 8 * np.sin(np.pi * tt / d)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        v = np.tanh(3 * np.sin(ph)) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 26 * tt))) + bp(rng.normal(0, 1, len(tt)), 150, 900) * 0.6
+        v = lp(v, 700) * np.sin(np.pi * tt / d) ** 1.5
+        put(o, v, i * gap)
+    return o * 0.8
+FX.update({"relincho": relincho, "cadenas": cadenas, "cascos": cascos, "campana": campana, "ronquido": ronquido})
+
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():
     if sc not in IDX: continue

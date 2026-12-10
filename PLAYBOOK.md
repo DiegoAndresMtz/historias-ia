@@ -235,3 +235,13 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Sonido sintetizado nuevo en sfx.py: "salto" / "salto2" / "salto8" (un solo pie saltando en techo de zinc). Voces nuevas en tts.py: "W" (amigo imitado detrás de la puerta, efecto A), "U" (mayordomo).
 - Banco de historias: 12. Leyenda colombiana viral (La Patasola; con La Llorona y la Bola de Fuego pasan de 40 millones de publicaciones en TikTok) + reglas + mimic → HECHA 9-dic: reglas_cafetal
   (para el 11-dic; cosecha en una finca del Quindío; la regla 5 «en esta finca no hay gallo» aparece con el agua: el gallo de las 4:40 era ella). Quedan sin usar: Bola de Fuego, Madremonte, Mohán moderno, bus fantasma G66 de TransMilenio.
+- Piezas nuevas en flat.tsx (10-dic, «Las reglas del Sombrerón»): Sombreron (cuerpo entero altísimo, ruana negra, sombrero de ala enorme, brasas rojas bajo el ala: `hat`, `lean` se agacha hacia ti,
+  `grin`, `reach`, `rim` borde de luz), SombreFace (primer plano para el susto: `scream`, `smile`, `hat`, `abuela` = con el pelo y la levantadora de la abuela), PerroFace (mastín negro: `snarl`),
+  Abuela (canosa con moño y malla, gafas, levantadora rosada: `talk`, `sleep` roncando, `cosa` la que la imita, `hat` con el sombrero encima, `cry`, `cup` chocolate), Pieza (cuarto visto desde la almohada:
+  parálisis del sueño; `som`, `lean`, `hat` sombrero en el pecho, `toe`, `mud`, `dawn`), Lids (párpados en primera persona: `k` cierra, `finger` dedo gris que abre el párpado — ponlo FUERA del Push),
+  Pie (pie descalzo con el dedo gordo: `k` se mueve, `still`, `cold`), SomSheet (hoja de reglas en el espaldar: `upto`, `hi`, `back` regla 5 temblorosa), Corredor (casa vieja de pueblo:
+  `lit` 0–3 bombillos, `abu`, `door`, `far`), Calle (calle empedrada de pueblo antioqueño con iglesia y reloj: `horse`, `dogs`, `som`, `somHat`, `abuela`, `abuelaHat`, `dogsRun`, `frame`, `you`, `dawn`),
+  Caballo, Perro, Torre (reloj de la iglesia en las 3:00: `bell`, `red`), Huellas (herraduras de barro en la baldosa). Young acepta `stare` (ojos fijos, sin parpadear).
+  Sonidos sintetizados nuevos en sfx.py: "relincho", "cadenas", "cascos", "campana", "ronquido".
+- Banco de historias: 13. Parálisis del sueño + «Hombre del sombrero» (Hat Man) + leyenda colombiana (El Sombrerón de Antioquia) + reglas + mimic de la abuela → HECHA 10-dic: reglas_sombreron
+  (para el 12-dic; el reloj de arriba nunca se mueve de las 3:00: regla 5 «si el reloj sigue en las tres, todavía no te has despertado»). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.
