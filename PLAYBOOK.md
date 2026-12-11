@@ -254,3 +254,4 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Gloria acepta `scrubs` (uniforme de enfermera, sin rulos). Selfie y DarkAbove están en reglas_cuenta.tsx. Sonidos sintetizados nuevos en sfx.py: "notif" (video nuevo) y "rec" (la cámara empieza a grabar).
 - Banco de historias: 14. Cuenta misteriosa de TikTok «que no maneja un humano» (Crampfire, viral fines de nov-2026) + videos de tu casa cada vez más cerca + reglas en la descripción + mimic
   → HECHA 11-dic: reglas_cuenta (para el 13-dic; la regla 5 «la cuenta se va cuando tenga un dueño nuevo»; tocas tu nombre para salvar a Tomás). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.
+- Buffer (11-dic): upload_asset falla («requires additional permissions»). Para create_post pasa el video directo por URL: `assets: [{"video": {"url": "https://raw.githubusercontent.com/.../x.mp4"}}]` (funciona).
