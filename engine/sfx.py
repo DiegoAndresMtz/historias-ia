@@ -303,6 +303,20 @@ def ronquido(n=2, gap=1.6):
         put(o, v, i * gap)
     return o * 0.8
 FX.update({"relincho": relincho, "cadenas": cadenas, "cascos": cascos, "campana": campana, "ronquido": ronquido})
+def notif():
+    """Notificación de video nuevo en el celular (dos notas que suben, cortas y limpias)."""
+    o = np.zeros(int(0.5 * SR))
+    for i, f in enumerate((1175, 1760)):
+        t = T(0.18); put(o, (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * env(len(t), 0.003, 0.06), i * 0.11)
+    return o * 0.7
+def rec():
+    """La cámara empieza a grabar sola: bip agudo + clic del obturador."""
+    o = np.zeros(int(0.6 * SR)); t = T(0.22)
+    put(o, np.sin(2 * np.pi * 2093 * t) * env(len(t), 0.002, 0.08) * 0.6, 0.0)
+    m = int(0.05 * SR); put(o, hp(rng.normal(0, 1, m), 1500) * env(m, 0.0005, 0.01) * 0.9, 0.25)
+    put(o, hp(rng.normal(0, 1, m), 1500) * env(m, 0.0005, 0.008) * 0.6, 0.33)
+    return o
+FX.update({"notif": notif, "rec": rec})
 
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():

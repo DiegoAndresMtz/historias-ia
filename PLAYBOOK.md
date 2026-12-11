@@ -245,3 +245,12 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Sonidos sintetizados nuevos en sfx.py: "relincho", "cadenas", "cascos", "campana", "ronquido".
 - Banco de historias: 13. Parálisis del sueño + «Hombre del sombrero» (Hat Man) + leyenda colombiana (El Sombrerón de Antioquia) + reglas + mimic de la abuela → HECHA 10-dic: reglas_sombreron
   (para el 12-dic; el reloj de arriba nunca se mueve de las 3:00: regla 5 «si el reloj sigue en las tres, todavía no te has despertado»). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.
+- Piezas nuevas en flat.tsx (11-dic, «Las reglas de la cuenta»): Grabador (la cosa que graba: gris, altísima, ojos de lente con punto rojo de REC y celular con flash;
+  `phone`, `grin`, `walk`, `dark` silueta, `tilt`), GrabaFace (primer plano para el susto: `scream`, `smile`, `tilt`, `flash`), PhoneShell (celular grande en pantalla; adentro va HTML de 816x1616),
+  Feed (video del «Para ti» con una escena adentro: `mode` night/cam/plain, `live` EN VIVO, `rec`, `liked` + `likeT` corazón que salta, `cap`, `ago`, `prog`, `buzz`),
+  Perfil (perfil de la cuenta @ya.te.vi: `upto`/`hi` reglas de la descripción, `five` regla 5 escondida, `followers`, `vids`, `dimTop` apaga el encabezado para zoom a la descripción,
+  `pick` ventana «¿Nuevo dueño?» con `you`/`kid` dedos, `gone` «Esta cuenta no existe»), Fachada (edificio de ladrillo desde la calle con lluvia; tu ventana del 3er piso con `who` thing/you/none),
+  CuartoCam (tu cuarto desde la esquina del techo: `thing` detrás del espaldar; `kids` cama vista desde arriba con `look`), Pasillo (pasillo del apartamento: `you` corre hacia la cámara, `thing` detrás; you=-1 sin nadie).
+  Gloria acepta `scrubs` (uniforme de enfermera, sin rulos). Selfie y DarkAbove están en reglas_cuenta.tsx. Sonidos sintetizados nuevos en sfx.py: "notif" (video nuevo) y "rec" (la cámara empieza a grabar).
+- Banco de historias: 14. Cuenta misteriosa de TikTok «que no maneja un humano» (Crampfire, viral fines de nov-2026) + videos de tu casa cada vez más cerca + reglas en la descripción + mimic
+  → HECHA 11-dic: reglas_cuenta (para el 13-dic; la regla 5 «la cuenta se va cuando tenga un dueño nuevo»; tocas tu nombre para salvar a Tomás). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.

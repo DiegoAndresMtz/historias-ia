@@ -506,7 +506,8 @@ export const FlacoFace: React.FC<{t: number; scream?: number; burn?: number; tal
 };
 
 // doña Gloria (vecina del 502): rulos rosados, gafas moradas, bata lila. cosa = la que la imita
-export const Gloria: React.FC<{t: number; cosa?: boolean; cry?: boolean; talk?: number; candle?: number; bg?: string}> = ({t, cosa = false, cry = false, talk = 0, candle = 0, bg = '#120c10'}) => {
+export const Gloria: React.FC<{t: number; cosa?: boolean; cry?: boolean; talk?: number; candle?: number; bg?: string; scrubs?: boolean}> = ({t, cosa = false, cry = false, talk = 0, candle = 0, bg = '#120c10', scrubs = false}) => {
+  // scrubs = uniforme de enfermera (la mamá de verdad en «Las reglas de la cuenta»): sin rulos, pelo recogido
   const sk = cosa ? '#a9ab9f' : '#d9a17c', sh = cosa ? '#87897e' : '#bf8762';
   const bl = cosa ? 0 : blinkAt(t, 5); const mo = clamp(talk);
   const tr = cry ? Math.sin(t * 23) * 2 : 0;
@@ -514,8 +515,8 @@ export const Gloria: React.FC<{t: number; cosa?: boolean; cry?: boolean; talk?: 
     <defs><radialGradient id="gc" cx="0.5" cy="0.95" r="0.75"><stop offset="0" stopColor="#ffb04a" stopOpacity={0.55 * candle} /><stop offset="1" stopColor="#ffb04a" stopOpacity="0" /></radialGradient></defs>
     <rect width={FW} height={FH} fill="url(#gc)" />
     <g transform={`translate(${tr},0)`}>
-      <path d="M40 1920 Q80 1540 300 1460 Q540 1410 780 1460 Q1000 1540 1040 1920 Z" fill={cosa ? '#5b4a66' : '#a77fc0'} />
-      <path d="M380 1450 Q540 1620 700 1450 L640 1430 Q540 1520 440 1430 Z" fill="#f1ece4" />
+      <path d="M40 1920 Q80 1540 300 1460 Q540 1410 780 1460 Q1000 1540 1040 1920 Z" fill={scrubs ? '#3f9a9a' : cosa ? '#5b4a66' : '#a77fc0'} />
+      {scrubs ? <path d="M400 1450 L540 1600 L680 1450 L640 1440 L540 1540 L440 1440 Z" fill="#2c7676" /> : <path d="M380 1450 Q540 1620 700 1450 L640 1430 Q540 1520 440 1430 Z" fill="#f1ece4" />}
       <path d="M445 1170 L435 1470 Q540 1520 645 1470 L635 1170 Z" fill={sh} />
       <ellipse cx={282} cy={860} rx={38} ry={62} fill={sh} /><ellipse cx={798} cy={860} rx={38} ry={62} fill={sh} />
       <circle cx={282} cy={930} r={12} fill="#e0b84a" /><circle cx={798} cy={930} r={12} fill="#e0b84a" />
@@ -525,7 +526,8 @@ export const Gloria: React.FC<{t: number; cosa?: boolean; cry?: boolean; talk?: 
       <ellipse cx={400} cy={960} rx={46} ry={24} fill="#e07a7a" opacity={cosa ? 0 : 0.25} /><ellipse cx={680} cy={960} rx={46} ry={24} fill="#e07a7a" opacity={cosa ? 0 : 0.25} />
       {/* pelo y rulos */}
       <path d="M285 760 Q260 520 380 450 Q540 380 700 450 Q820 520 795 760 Q780 620 720 560 Q540 500 360 560 Q300 620 285 760 Z" fill={cosa ? '#5e5a52' : '#7d6a5c'} />
-      {[300, 400, 500, 600, 700].map((x, i) => <g key={x}><rect x={x - 6} y={400 + (i % 2) * 30 - (i === 2 ? 30 : 0)} width={92} height={66} rx={30} fill={cosa ? '#8a5a70' : '#f29ac2'} />
+      {scrubs && <circle cx={540} cy={420} r={70} fill="#7d6a5c" />}
+      {!scrubs && [300, 400, 500, 600, 700].map((x, i) => <g key={x}><rect x={x - 6} y={400 + (i % 2) * 30 - (i === 2 ? 30 : 0)} width={92} height={66} rx={30} fill={cosa ? '#8a5a70' : '#f29ac2'} />
         <rect x={x + 30} y={396 + (i % 2) * 30 - (i === 2 ? 30 : 0)} width={20} height={74} rx={8} fill={cosa ? '#5e3a4c' : '#d46a9c'} /></g>)}
       {/* cejas */}
       <path d={`M340 ${cry ? 700 : 735} Q400 ${cry ? 680 : 715} 470 ${cry ? 690 : 728} M610 ${cry ? 690 : 728} Q680 ${cry ? 680 : 715} 740 ${cry ? 700 : 735}`} stroke={cosa ? '#3a3a34' : '#5a4636'} strokeWidth={14} strokeLinecap="round" fill="none" />
@@ -2973,4 +2975,277 @@ export const Huellas: React.FC<{t: number; dawn?: boolean; k?: number}> = ({t, d
   {/* pata de la cama */}
   <rect x={760} y={0} width={110} height={420} fill={dawn ? '#4a2e18' : '#140c06'} /><rect x={740} y={380} width={150} height={60} rx={10} fill={dawn ? '#3a2412' : '#0e0804'} />
   <rect width={FW} height={FH} fill="url(#huL)" />
+</Frame>);
+
+// ================= «Las reglas de la cuenta» (11-dic) =================
+// la cosa que graba: altísima, gris, flaquísima, ojos que son lentes de cámara (con el puntico rojo de REC) y un celular con flash.
+// x,y = pies. phone = levanta el celular a la altura de la cara (flash). grin = sonrisa. walk = camina. dark = silueta casi negra.
+const GK = '#b7bab2', GS = '#8c8f87';
+const Lens: React.FC<{t: number; cx: number; cy: number; r: number; rec?: boolean}> = ({t, cx, cy, r, rec = true}) => (<g>
+  <circle cx={cx} cy={cy} r={r} fill="#050506" />
+  <circle cx={cx} cy={cy} r={r * 0.72} fill="none" stroke="#2c3038" strokeWidth={r * 0.1} />
+  <circle cx={cx} cy={cy} r={r * 0.48} fill="#0b1724" stroke="#3a414c" strokeWidth={r * 0.06} />
+  <circle cx={cx - r * 0.16} cy={cy - r * 0.18} r={r * 0.13} fill="#cfe4ff" opacity={0.75} />
+  {rec && <circle cx={cx + r * 0.3} cy={cy + r * 0.28} r={r * 0.12} fill="#ff1e2a" opacity={Math.sin(t * 6) > -0.3 ? 1 : 0.25} />}
+</g>);
+export const Grabador: React.FC<{t: number; x: number; y: number; s?: number; phone?: number; grin?: number; walk?: number; dark?: number; op?: number; tilt?: number}> =
+  ({t, x, y, s = 1, phone = 1, grin = 0.6, walk = 0, dark = 0, op = 1, tilt = 14}) => {
+  const ph = Math.sin(t * 5) * walk; const sw = Math.sin(t * 1.3) * 4;
+  const sk = dark > 0.5 ? '#0b0c0e' : GK, sh = dark > 0.5 ? '#050506' : GS;
+  const hx = 190 - 60 * (1 - phone), hy = -1290 + 400 * (1 - phone);
+  return (<g transform={`translate(${x},${y}) scale(${s})`} opacity={op}>
+    <ellipse cx={0} cy={6} rx={150} ry={20} fill="#000" opacity={0.3} />
+    {/* piernas larguísimas con rodillas */}
+    <path d={`M-34 -700 L${-60 + ph * 40} -360 L${-40 + ph * 60} -10`} stroke={sh} strokeWidth={40} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d={`M34 -700 L${66 - ph * 40} -360 L${44 - ph * 60} -10`} stroke={sk} strokeWidth={40} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <ellipse cx={-60 + ph * 60} cy={-6} rx={48} ry={14} fill={sh} /><ellipse cx={64 - ph * 60} cy={-6} rx={48} ry={14} fill={sk} />
+    {/* torso flaco con costillas */}
+    <g transform={`rotate(${sw} 0 -700)`}>
+      <path d="M-62 -700 Q-80 -900 -118 -1140 Q0 -1190 118 -1140 Q80 -900 62 -700 Q0 -680 -62 -700 Z" fill={sk} />
+      <path d="M40 -700 Q70 -900 110 -1135 Q118 -1140 118 -1140 Q84 -900 62 -700 Z" fill={sh} />
+      {dark < 0.5 && [0, 1, 2, 3, 4].map(i => <path key={i} d={`M${-70 + i * 3} ${-1080 + i * 50} Q0 ${-1060 + i * 50} ${70 - i * 3} ${-1080 + i * 50}`} stroke={sh} strokeWidth={6} fill="none" />)}
+      {/* brazo izquierdo colgando hasta las rodillas, dedos largos */}
+      <path d={`M-112 -1130 Q-190 -900 -175 -700 Q-170 -560 -150 -${430 - 10 * Math.sin(t * 2)}`} stroke={sk} strokeWidth={28} fill="none" strokeLinecap="round" />
+      {[0, 1, 2, 3].map(i => <path key={i} d={`M-150 -430 q${-30 + i * 18} 60 ${-34 + i * 22} 140`} stroke={sk} strokeWidth={10} fill="none" strokeLinecap="round" />)}
+      {/* brazo derecho con el celular */}
+      <path d={`M112 -1130 Q${250 - 40 * (1 - phone)} -1000 ${hx + 10} ${hy + 40}`} stroke={sk} strokeWidth={28} fill="none" strokeLinecap="round" />
+      <g transform={`translate(${hx},${hy}) rotate(-12)`}>
+        <rect x={-40} y={-75} width={80} height={150} rx={14} fill="#111" stroke="#333" strokeWidth={4} />
+        <circle cx={-18} cy={-52} r={9} fill="#fffbe6" /><circle cx={-18} cy={-52} r={30} fill="#fffbe6" opacity={0.25 + 0.1 * Math.sin(t * 20)} />
+        <circle cx={18} cy={-52} r={6} fill="#ff1e2a" opacity={Math.sin(t * 6) > -0.3 ? 1 : 0.2} />
+        {[0, 1, 2].map(i => <path key={i} d={`M-40 ${-20 + i * 26} q-24 6 -18 20`} stroke={sk} strokeWidth={12} fill="none" strokeLinecap="round" />)}
+      </g>
+      {/* cuello largo y cabeza ladeada */}
+      <path d="M-18 -1160 L-10 -1250 L22 -1250 L18 -1160 Z" fill={sh} />
+      <g transform={`rotate(${tilt + Math.sin(t * 0.9) * 4} 0 -1260)`}>
+        <ellipse cx={0} cy={-1390} rx={92} ry={150} fill={sk} />
+        <path d="M40 -1520 Q92 -1460 92 -1390 Q90 -1290 30 -1242 Q70 -1330 60 -1420 Q55 -1480 40 -1520 Z" fill={sh} />
+        {dark < 0.5 ? <><Lens t={t} cx={-36} cy={-1410} r={32} /><Lens t={t + 0.7} cx={40} cy={-1410} r={32} /></>
+          : <><circle cx={-36} cy={-1410} r={8} fill="#ff2a2a" opacity={0.9} /><circle cx={40} cy={-1410} r={8} fill="#ff2a2a" opacity={0.9} /></>}
+        <path d={`M-60 -1320 Q0 ${-1300 + 40 * grin} 64 -1322`} stroke="#1a1a1a" strokeWidth={9} fill="none" strokeLinecap="round" />
+        {dark < 0.5 && [...Array(8)].map((_, i) => <path key={i} d={`M${-50 + i * 15} ${-1318 + Math.sin(i / 7 * 3.14) * 22 * grin} l0 14`} stroke="#1a1a1a" strokeWidth={4} />)}
+      </g>
+    </g>
+  </g>);
+};
+// primer plano de la cosa para el susto: cara larga gris, ojos de lente con el punto rojo, boca que se abre hasta el pecho, el flash del celular
+export const GrabaFace: React.FC<{t: number; scream?: number; smile?: number; tilt?: number; flash?: number; bg?: string}> = ({t, scream = 0, smile = 1, tilt = 0, flash = 0.6, bg = '#040405'}) => {
+  const mo = clamp(scream); const tw = Math.sin(t * 31) * 3 * mo;
+  return (<Frame bg={bg}>
+    <defs><radialGradient id="rcfl" cx="0.82" cy="0.78" r="0.5"><stop offset="0" stopColor="#fffbe6" stopOpacity={0.55 * flash} /><stop offset="1" stopColor="#fffbe6" stopOpacity="0" /></radialGradient></defs>
+    <g transform={`translate(${tw},0) rotate(${tilt + Math.sin(t * 1.1) * 2} 540 900)`}>
+      <path d="M150 1920 Q220 1580 430 1500 L650 1500 Q860 1580 930 1920 Z" fill={GS} />
+      {[0, 1, 2].map(i => <path key={i} d={`M${330 + i * 10} ${1650 + i * 70} Q540 ${1620 + i * 70} ${750 - i * 10} ${1650 + i * 70}`} stroke="#767970" strokeWidth={10} fill="none" />)}
+      <path d="M470 1320 L450 1560 L630 1560 L610 1320 Z" fill={GS} />
+      <path d="M540 130 Q840 150 850 640 Q860 1080 700 1330 Q620 1440 540 1440 Q460 1440 380 1330 Q220 1080 230 640 Q240 150 540 130 Z" fill={GK} />
+      <path d="M690 180 Q850 300 850 640 Q860 1080 700 1330 Q620 1440 540 1440 Q720 1150 730 720 Q735 380 690 180 Z" fill={GS} opacity={0.8} />
+      <path d="M380 400 l30 70 l-26 40 M700 330 l-34 60 l20 50 M330 1000 q40 80 60 170" stroke="#8a8d85" strokeWidth={5} fill="none" />
+      <Lens t={t} cx={395} cy={700} r={118 + 18 * mo} />
+      <Lens t={t + 0.7} cx={690} cy={700} r={118 + 18 * mo} />
+      <path d="M520 900 l-8 50 M562 900 l8 50" stroke="#6e7169" strokeWidth={9} strokeLinecap="round" />
+      {mo > 0.05 ? <g>
+          <path d={`M${390 - 60 * mo} 1050 Q540 ${1010 - 10 * mo} ${690 + 60 * mo} 1050 Q${720 + 60 * mo} ${1250 + 260 * mo} 540 ${1300 + 330 * mo} Q${360 - 60 * mo} ${1250 + 260 * mo} ${390 - 60 * mo} 1050 Z`} fill="#0a0203" />
+          {[...Array(10)].map((_, i) => { const y = 1066 + i * (22 + 34 * mo); const hw = 110 + 80 * mo * Math.sin((i + 1) / 11 * 3.14);
+            return <g key={i}><path d={`M${540 - hw} ${y} l30 11 l-30 11 Z`} fill="#ece4cc" /><path d={`M${540 + hw} ${y} l-30 11 l30 11 Z`} fill="#ece4cc" /></g>; })}</g>
+        : <g><path d={`M330 1090 Q540 ${1110 + 80 * smile} 750 1090`} stroke="#1c1c1c" strokeWidth={12} fill="none" strokeLinecap="round" />
+            {[...Array(13)].map((_, i) => <path key={i} d={`M${350 + i * 32} ${1092 + Math.sin(i / 12 * 3.14) * 76 * smile} l0 26`} stroke="#1c1c1c" strokeWidth={5} />)}</g>}
+      {/* mano con el celular a un lado de la cara */}
+      <g transform="translate(900,1380) rotate(-14)">
+        <rect x={-70} y={-140} width={140} height={270} rx={22} fill="#0e0e10" stroke="#2a2a2e" strokeWidth={6} />
+        <circle cx={-30} cy={-100} r={16} fill="#fffbe6" /><circle cx={30} cy={-100} r={10} fill="#ff1e2a" opacity={Math.sin(t * 6) > -0.3 ? 1 : 0.2} />
+        {[0, 1, 2, 3].map(i => <path key={i} d={`M-70 ${-60 + i * 50} q-50 10 -40 40`} stroke={GK} strokeWidth={26} fill="none" strokeLinecap="round" />)}
+      </g>
+    </g>
+    <rect width={FW} height={FH} fill="url(#rcfl)" />
+  </Frame>);
+};
+
+// celular grande en pantalla (marco). Adentro va lo que se quiera (children en HTML, 816x1616)
+export const PhoneShell: React.FC<{t: number; tilt?: number; glow?: string; children: any; bg?: string; buzz?: number}> = ({t, tilt = -3, glow = '#7fb0ff', children, bg = '#03040a', buzz = 0}) => {
+  const bz = buzz > 0 ? Math.sin(t * 95) * 6 * buzz : 0;
+  return (<AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, ${glow}33 0%, ${bg} 65%)`}}>
+    <div style={{position: 'absolute', left: 110, top: 210, width: 860, height: 1660, borderRadius: 80, background: '#0b0b0d', border: '6px solid #2a2a30',
+      transform: `translateX(${bz}px) rotate(${tilt}deg)`, boxShadow: '0 30px 80px rgba(0,0,0,.8)'}}>
+      <div style={{position: 'absolute', left: 16, top: 16, width: 816, height: 1616, borderRadius: 62, overflow: 'hidden', background: '#000'}}>{children}
+        <div style={{position: 'absolute', left: 358, top: 16, width: 100, height: 26, borderRadius: 13, background: '#000'}} /></div>
+    </div></AbsoluteFill>);
+};
+const Heart: React.FC<{on?: boolean; s?: number}> = ({on = false, s = 1}) => (<svg width={70 * s} height={64 * s} viewBox="0 0 70 64">
+  <path d="M35 60 C10 42 2 30 2 18 C2 8 10 2 19 2 C27 2 32 7 35 12 C38 7 43 2 51 2 C60 2 68 8 68 18 C68 30 60 42 35 60 Z" fill={on ? '#ff2a4a' : '#fff'} /></svg>);
+// video del «Para ti»: children = escena de 1080x1920 que se ve adentro. mode: night (visión nocturna verde), cam (cámara de seguridad), plain
+export const Feed: React.FC<{t: number; children: any; user?: string; cap?: string; ago?: string; likes?: string; liked?: boolean; likeT?: number; mode?: 'night' | 'cam' | 'plain';
+  live?: boolean; prog?: number; tilt?: number; buzz?: number; rec?: string}> =
+  ({t, children, user = '@ya.te.vi', cap = '', ago = 'hace 1 min', likes = '0', liked = false, likeT = -1, mode = 'night', live = false, prog = 0.3, tilt = -3, buzz = 0, rec}) => {
+  const filt = mode === 'night' ? 'grayscale(1) sepia(1) hue-rotate(55deg) saturate(2.4) brightness(1.15) contrast(1.15)' : mode === 'cam' ? 'saturate(0.55) contrast(1.15) brightness(1.05)' : 'none';
+  const sc = 1616 / 1920, off = (816 - 1080 * sc) / 2;
+  const pop = likeT >= 0 && t > likeT ? 1 + 0.6 * Math.exp(-(t - likeT) * 5) * Math.sin((t - likeT) * 14) : 1;
+  const tx = (o: any) => ({position: 'absolute' as const, fontFamily: F, color: '#fff', textShadow: '0 2px 6px rgba(0,0,0,.9)', ...o});
+  return (<PhoneShell t={t} tilt={tilt} buzz={buzz} glow={mode === 'night' ? '#6aff7a' : '#7fb0ff'}>
+    <div style={{position: 'absolute', left: off, top: 0, width: 1080, height: 1920, transform: `scale(${sc})`, transformOrigin: '0 0', filter: filt, overflow: 'hidden'}}>{children}</div>
+    {mode !== 'plain' && <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0px, rgba(0,0,0,.22) 2px, transparent 2px, transparent 6px)',
+      backgroundPositionY: `${(t * 40) % 6}px`}} />}
+    {mode !== 'plain' && <div style={{position: 'absolute', left: 0, right: 0, top: `${(t * 23 % 1) * 100}%`, height: 30, background: 'rgba(255,255,255,.06)'}} />}
+    <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 160px rgba(0,0,0,.9)'}} />
+    {rec && <div style={tx({left: 40, top: 90, fontSize: 30, fontWeight: 800})}><span style={{color: Math.sin(t * 6) > -0.3 ? '#ff2a2a' : 'transparent'}}>●</span> {rec}</div>}
+    <div style={tx({left: 0, right: 0, top: 46, textAlign: 'center', fontSize: 30, fontWeight: 700})}><span style={{opacity: 0.6}}>Siguiendo</span>
+      <span style={{marginLeft: 40, borderBottom: '4px solid #fff', paddingBottom: 6}}>Para ti</span></div>
+    {live && <div style={tx({left: 40, top: 140, background: '#ff1e3c', borderRadius: 10, padding: '4px 16px', fontSize: 30, fontWeight: 900, textShadow: 'none'})}>EN VIVO</div>}
+    <div style={{position: 'absolute', right: 26, bottom: 330, width: 100, textAlign: 'center'}}>
+      <div style={{width: 92, height: 92, borderRadius: 46, background: '#050505', border: '4px solid #fff', margin: '0 auto 30px', color: '#666', fontFamily: F, fontWeight: 900, fontSize: 50, lineHeight: '88px'}}>?</div>
+      <div style={{transform: `scale(${pop})`}}><Heart on={liked} /></div><div style={tx({position: 'relative', fontSize: 26, fontWeight: 800})}>{likes}</div>
+      <svg width={70} height={64} viewBox="0 0 70 64" style={{marginTop: 26}}><path d="M35 4 C16 4 4 15 4 29 C4 38 9 45 17 50 L14 62 L28 54 C30 54 33 55 35 55 C54 55 66 43 66 29 C66 15 54 4 35 4 Z" fill="#fff" /></svg>
+      <div style={tx({position: 'relative', fontSize: 26, fontWeight: 800})}>0</div>
+    </div>
+    <div style={tx({left: 36, bottom: 170, right: 150})}>
+      <div style={{fontSize: 38, fontWeight: 900}}>{user}</div>
+      {cap && <div style={{fontSize: 30, fontWeight: 600, marginTop: 8}}>{cap}</div>}
+      <div style={{fontSize: 26, fontWeight: 700, marginTop: 8, color: '#d0d0d0'}}>{ago}</div></div>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 110, height: 6, background: 'rgba(255,255,255,.3)'}}><div style={{width: `${prog * 100}%`, height: 6, background: '#fff'}} /></div>
+  </PhoneShell>);
+};
+// perfil de la cuenta: foto vacía, seguidores, la descripción con las reglas (upto = cuántas se ven, hi = la resaltada,
+// five 0..1 = aparece la regla 5 escondida), cuadrícula de videos (vids). gone = «Esta cuenta no existe». pick 0..1 = ventana «¿Nuevo dueño?»
+// con dos nombres; you 0..1 = tu dedo toca tu nombre; kid 0..1 = el dedito de Tomás se acerca al suyo
+const RULES_CUENTA = ['1. No le des like.', '2. Si sales en un video, no voltees.', '3. Nadie que te escriba esta noche', '    es quien dice ser.', '4. Si los videos salen de tu', '    propio celular, apágalo.'];
+export const Perfil: React.FC<{t: number; upto?: number; hi?: number; five?: number; followers?: number; vids?: number; gone?: boolean; pick?: number; you?: number; kid?: number; tilt?: number; glitch?: number; dimTop?: boolean}> =
+  ({t, upto = 2, hi = 0, five = 0, followers = 1, vids = 3, gone = false, pick = 0, you = 0, kid = 0, tilt = -3, glitch = 0, dimTop = false}) => {
+  const tx = (o: any) => ({fontFamily: F, color: '#fff', ...o});
+  const lines: [string, number][] = []; RULES_CUENTA.forEach((l, i) => { const n = Number(l[0]) || Number(RULES_CUENTA[i - 1][0]); if (n <= upto) lines.push([l, n]); });
+  const jit = glitch > 0 ? Math.sin(t * 91) * 10 * glitch : 0;
+  return (<PhoneShell t={t} tilt={tilt} glow="#ff4a4a">
+    <div style={{position: 'absolute', inset: 0, background: '#0f0f11', transform: `translateX(${jit}px)`}}>
+      {gone ? <div style={{position: 'absolute', top: 600, width: '100%', textAlign: 'center'}}>
+          <svg width={180} height={180} viewBox="0 0 180 180"><circle cx={90} cy={90} r={80} fill="none" stroke="#555" strokeWidth={10} /><path d="M40 140 L140 40" stroke="#555" strokeWidth={10} /></svg>
+          <div style={tx({fontSize: 46, fontWeight: 900, marginTop: 30})}>Esta cuenta no existe</div>
+          <div style={tx({fontSize: 28, fontWeight: 600, color: '#999', marginTop: 14})}>@ya.te.vi</div></div>
+      : <>
+      <div style={{opacity: dimTop ? 0.15 : 1}}>
+      <div style={tx({position: 'absolute', top: 70, width: '100%', textAlign: 'center', fontSize: 34, fontWeight: 800})}>ya.te.vi</div>
+      <div style={tx({position: 'absolute', top: 64, left: 40, fontSize: 44, fontWeight: 700})}>‹</div>
+      <div style={{position: 'absolute', top: 160, left: 318, width: 180, height: 180, borderRadius: 90, background: '#050505', border: '4px solid #333', overflow: 'hidden'}}>
+        <svg width={180} height={180} viewBox="0 0 180 180"><circle cx={90} cy={74} r={34} fill="#1d1d20" /><path d="M24 180 Q30 116 90 116 Q150 116 156 180 Z" fill="#1d1d20" />
+          <circle cx={78} cy={72} r={5} fill="#ff1e2a" opacity={Math.sin(t * 5) > 0 ? 1 : 0} /><circle cx={102} cy={72} r={5} fill="#ff1e2a" opacity={Math.sin(t * 5) > 0 ? 1 : 0} /></svg></div>
+      <div style={tx({position: 'absolute', top: 360, width: '100%', textAlign: 'center', fontSize: 36, fontWeight: 900})}>@ya.te.vi</div>
+      <div style={{position: 'absolute', top: 430, width: '100%', display: 'flex', justifyContent: 'center', gap: 70}}>
+        {[['0', 'Siguiendo'], [String(followers), followers === 1 ? 'Seguidor' : 'Seguidores'], ['0', 'Me gusta']].map(([a, b], i) =>
+          <div key={i} style={{textAlign: 'center'}}><div style={tx({fontSize: 40, fontWeight: 900, color: i === 1 ? '#ff4a5a' : '#fff'})}>{a}</div><div style={tx({fontSize: 24, color: '#aaa'})}>{b}</div></div>)}</div>
+      <div style={{position: 'absolute', top: 560, left: 220, width: 376, height: 74, borderRadius: 12, background: '#2a2a2e', color: '#fff', fontFamily: F, fontWeight: 800, fontSize: 30, textAlign: 'center', lineHeight: '74px'}}>Siguiendo</div>
+      </div>
+      <div style={{position: 'absolute', top: 680, left: 50, right: 40}}>
+        <div style={tx({fontSize: 30, fontWeight: 900, color: '#ff4a5a', marginBottom: 10})}>REGLAS:</div>
+        {lines.map(([l, n], i) => <div key={i} style={tx({fontSize: 31, fontWeight: 700, lineHeight: '44px', whiteSpace: 'pre', color: hi === n ? '#ffd23a' : '#eaeaea',
+          background: hi === n ? 'rgba(255,40,60,.25)' : 'none'})}>{l}</div>)}
+        {five > 0 && <div style={tx({fontSize: 31, fontWeight: 900, lineHeight: '44px', color: '#ff3a3a', opacity: five, whiteSpace: 'pre', marginTop: 6,
+          transform: `translateX(${Math.sin(t * 77) * 6 * (1 - five)}px)`})}>{'5. La cuenta se va cuando tenga\n    un dueño nuevo.'}</div>}
+      </div>
+      <div style={{position: 'absolute', top: 1160, left: 0, right: 0, height: 2, background: '#333'}} />
+      <div style={{position: 'absolute', top: 1176, left: 6, right: 6, display: 'flex', gap: 6}}>
+        {[0, 1, 2].map(i => <div key={i} style={{flex: 1, height: 400, background: i < vids ? ['#1b2a1b', '#1b1d2a', '#2a1214'][i] : '#151517', position: 'relative', overflow: 'hidden'}}>
+          {i < vids && <svg width="100%" height="100%" viewBox="0 0 260 400" preserveAspectRatio="none">
+            {i === 0 && <g><rect x={40} y={60} width={180} height={300} fill="#3a2016" />{[0, 1, 2].map(r => [0, 1].map(c => <rect key={`${r}${c}`} x={60 + c * 80} y={90 + r * 90} width={60} height={60} fill={r === 1 && c === 0 ? '#ffd98a' : '#0e1220'} />))}
+              <path d="M82 240 L82 190 Q90 176 98 190 L98 240 Z" fill="#000" /></g>}
+            {i === 1 && <g><path d="M20 260 L240 200 L240 380 L20 380 Z" fill="#2a2030" /><rect x={60} y={230} width={140} height={60} rx={10} fill="#8a2f2a" /><path d="M200 120 L206 300" stroke="#9a9d95" strokeWidth={10} /><circle cx={204} cy={112} r={14} fill="#9a9d95" /></g>}
+            {i === 2 && <g><circle cx={130} cy={190} r={60} fill="#9a9d95" /><circle cx={110} cy={180} r={14} fill="#000" /><circle cx={150} cy={180} r={14} fill="#000" /><rect x={14} y={14} width={86} height={34} rx={6} fill="#ff1e3c" /></g>}
+          </svg>}
+          {i < vids && <div style={tx({position: 'absolute', left: 12, bottom: 10, fontSize: 24, fontWeight: 800})}>▷ 1</div>}</div>)}
+      </div></>}
+      {pick > 0 && <div style={{position: 'absolute', inset: 0, background: `rgba(0,0,0,${0.7 * pick})`}}>
+        <div style={{position: 'absolute', left: 60, right: 60, top: 330, borderRadius: 30, background: '#1c1c20', border: '4px solid #ff2a3a', padding: '40px 30px', opacity: pick, transform: `scale(${0.85 + 0.15 * pick})`}}>
+          <div style={tx({fontSize: 44, fontWeight: 900, textAlign: 'center', color: '#ff4a5a'})}>¿NUEVO DUEÑO?</div>
+          {[['Tú', '#33505f', you], ['Tomás', '#3f7fc4', 0]].map(([n, c, k]: any, i) => <div key={i} style={{marginTop: 34, height: 130, borderRadius: 20, background: k > 0.9 ? '#ff2a3a' : '#2c2c32', display: 'flex', alignItems: 'center', padding: '0 30px'}}>
+            <div style={{width: 90, height: 90, borderRadius: 45, background: c, border: '4px solid #fff'}} /><div style={tx({fontSize: 48, fontWeight: 900, marginLeft: 30})}>{n}</div></div>)}
+        </div>
+        {kid > 0 && <svg style={{position: 'absolute', left: 0, top: 0}} width={816} height={1616}><g transform={`translate(${600 - 40 * kid},${1616 - 1000 * kid}) rotate(-18)`}>
+          <rect x={-34} y={0} width={68} height={500} rx={34} fill="#d79a72" /><ellipse cx={0} cy={22} rx={22} ry={26} fill="#f0c4a4" /></g></svg>}
+        {you > 0 && <svg style={{position: 'absolute', left: 0, top: 0}} width={816} height={1616}><g transform={`translate(${260},${1616 - 1090 * you}) rotate(14)`}>
+          <rect x={-44} y={0} width={88} height={700} rx={44} fill="#c08661" /><ellipse cx={0} cy={28} rx={28} ry={32} fill="#e2b090" /></g></svg>}
+      </div>}
+    </div>
+  </PhoneShell>);
+};
+// el edificio de ladrillo visto desde la calle, de noche y con lluvia (Bogotá). Tu ventana (3er piso, al centro) prendida;
+// who = 'thing' (la cosa parada mirando la cámara) | 'you' (tú, parado, mirando para afuera) | 'none'; near = tamaño de la figura
+export const Fachada: React.FC<{t: number; who?: 'thing' | 'you' | 'none'; lit?: boolean; dawn?: boolean}> = ({t, who = 'thing', lit = true, dawn = false}) => {
+  const rnd = (i: number) => Math.abs(Math.sin(i * 77.7) * 4375.5) % 1;
+  return (<Frame bg={dawn ? '#8090a8' : '#070a14'}>
+    <defs><linearGradient id="rcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={dawn ? '#5c6c88' : '#05070e'} /><stop offset="1" stopColor={dawn ? '#c9a088' : '#151d34'} /></linearGradient>
+      <radialGradient id="rclamp" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stopColor="#ffcf7a" stopOpacity="0.55" /><stop offset="1" stopColor="#ffcf7a" stopOpacity="0" /></radialGradient></defs>
+    <rect width={FW} height={FH} fill="url(#rcsky)" />
+    <path d="M0 360 Q160 250 320 300 Q470 190 640 280 Q820 200 1080 300 L1080 700 L0 700 Z" fill={dawn ? '#4e5a6e' : '#0b1122'} />
+    <rect x={90} y={300} width={900} height={1400} fill={dawn ? '#8f4a30' : '#4a2518'} />
+    {[...Array(46)].map((_, i) => <rect key={i} x={90} y={320 + i * 30} width={900} height={3} fill="#000" opacity={0.2} />)}
+    <rect x={70} y={280} width={940} height={34} fill="#2e160e" />
+    {[0, 1, 2, 3, 4].map(f => [0, 1, 2].map(c => { const x = 160 + c * 290, y = 380 + f * 260; const mine = f === 2 && c === 1;
+      const on = mine ? lit : rnd(f * 3 + c) > 0.82 && !dawn;
+      return (<g key={`${f}${c}`}>
+        <rect x={x} y={y} width={180} height={170} fill={mine && lit ? '#ffd98a' : on ? '#d9a45a' : dawn ? '#9aaabd' : '#0c1020'} />
+        {mine && lit && <rect x={x} y={y} width={180} height={170} fill="url(#rclamp)" />}
+        {mine && lit && <path d={`M${x} ${y} L${x + 50} ${y} Q${x + 40} ${y + 90} ${x + 56} ${y + 170} L${x} ${y + 170} Z M${x + 180} ${y} L${x + 132} ${y} Q${x + 142} ${y + 90} ${x + 126} ${y + 170} L${x + 180} ${y + 170} Z`} fill="#c45a4a" opacity={0.85} />}
+        {mine && who === 'thing' && <g transform={`translate(${x + 92},${y + 172}) scale(0.105)`}><Grabador t={t} x={0} y={0} dark={1} phone={1} grin={1} tilt={18} /></g>}
+        {mine && who === 'you' && <g transform={`translate(${x + 90},${y + 172}) scale(0.22)`}><Body t={0} x={0} y={0} skin="#a3aab0" /></g>}
+        <rect x={x - 8} y={y + 170} width={196} height={14} fill="#2a140c" /><path d={`M${x + 90} ${y} V${y + 170} M${x} ${y + 85} H${x + 180}`} stroke="#2a140c" strokeWidth={7} />
+      </g>); }))}
+    {/* portería, andén y poste */}
+    <rect x={430} y={1560} width={220} height={140} fill="#141820" /><rect x={430} y={1560} width={220} height={20} fill="#2a2e38" />
+    <rect x={0} y={1700} width={FW} height={220} fill={dawn ? '#5a5f66' : '#17191f'} /><rect x={0} y={1700} width={FW} height={14} fill="#2b2e36" />
+    <rect x={930} y={900} width={22} height={820} fill="#1e2028" /><path d="M940 910 Q900 870 840 880" stroke="#1e2028" strokeWidth={16} fill="none" />
+    <ellipse cx={840} cy={890} rx={34} ry={12} fill="#ffcf7a" /><path d="M820 896 L700 1700 L1000 1700 L860 896 Z" fill="#ffcf7a" opacity={0.08} />
+    {!dawn && [...Array(80)].map((_, i) => { const x = (i * 157) % 1080, y = ((i * 263) + t * 1500) % 1920;
+      return <path key={i} d={`M${x} ${y} l-8 46`} stroke="#9fb4e0" strokeWidth={2.5} opacity={0.33} />; })}
+  </Frame>);
+};
+// tu cuarto visto desde la esquina del techo (como cámara de seguridad): tú acostado con el celular en la cara;
+// thing 0..1 = la cosa se asoma detrás del espaldar con su celular. kids = vista desde el techo de la cama de Tomás (los dos abrazados);
+// look = Tomás mira para arriba (a la cámara); live = linterna
+export const CuartoCam: React.FC<{t: number; thing?: number; kids?: boolean; look?: number; dark?: number; empty?: boolean}> = ({t, thing = 0, kids = false, look = 0, dark = 0, empty = false}) => {
+  if (kids) return (<Frame bg="#0a0d14">
+    <rect width={FW} height={FH} fill="#2a2018" />{[...Array(12)].map((_, i) => <rect key={i} x={i * 96} y={0} width={4} height={FH} fill="#1c150e" />)}
+    <rect x={150} y={330} width={780} height={1300} rx={30} fill="#3a5a8a" />
+    <rect x={180} y={360} width={720} height={260} rx={40} fill="#e9e3d6" />
+    <path d="M180 760 Q540 700 900 760 L900 1600 L180 1600 Z" fill="#8fd16a" />
+    {[0, 1, 2, 3].map(i => <path key={i} d={`M${260 + (i % 2) * 300} ${900 + i * 160} q40 -30 70 0 q20 -40 50 0`} stroke="#6aa84a" strokeWidth={10} fill="none" />)}
+    {/* Tomás (izquierda) y tú (derecha), cabezas vistas desde arriba */}
+    <g transform="translate(410,560)"><circle r={120} fill="#d79a72" /><path d="M-120 -10 Q-120 -130 0 -130 Q120 -130 120 -10 Q80 -80 0 -80 Q-80 -80 -120 -10 Z" fill="#3a2414" opacity={1 - look} />
+      {look > 0.2 && <g opacity={look}><circle cx={-40} cy={10} r={24} fill="#fff" /><circle cx={40} cy={10} r={24} fill="#fff" /><circle cx={-40} cy={8} r={12} fill="#111" /><circle cx={40} cy={8} r={12} fill="#111" />
+        <ellipse cx={0} cy={70} rx={26} ry={30} fill="#3a1414" /><path d="M-110 -40 Q-100 -120 0 -124 Q100 -120 110 -40 Q70 -90 0 -90 Q-70 -90 -110 -40 Z" fill="#3a2414" /></g>}</g>
+    <g transform="translate(680,580)"><circle r={130} fill="#c08661" /><path d="M-130 20 Q-140 -130 0 -136 Q140 -130 130 20 Q100 -60 0 -40 Q-100 -60 -130 20 Z" fill="#241712" /></g>
+    <path d="M330 700 Q420 640 520 690 L760 700 Q840 650 880 720 L880 800 L330 800 Z" fill="#33505f" />
+    <rect x={520} y={820} width={110} height={170} rx={16} fill="#111" transform="rotate(-20 575 905)" /><ellipse cx={575} cy={905} rx={150} ry={120} fill="#7fb0ff" opacity={0.15} />
+    <rect width={FW} height={FH} fill="#000" opacity={0.25 + 0.7 * dark} />
+  </Frame>);
+  return (<Frame bg="#0a0d14">
+    {/* paredes en perspectiva desde la esquina de arriba */}
+    <path d="M0 0 L1080 0 L1080 520 L540 760 L0 520 Z" fill="#1e2638" />
+    <path d="M0 520 L540 760 L540 1920 L0 1920 Z" fill="#232c40" /><path d="M1080 520 L540 760 L540 1920 L1080 1920 Z" fill="#1a2234" />
+    <path d="M0 1100 L540 1400 L1080 1100 L1080 1920 L0 1920 Z" fill="#2a2016" />
+    {[...Array(8)].map((_, i) => <path key={i} d={`M${-200 + i * 180} 1920 L${540 + (i - 4) * 40} 1400`} stroke="#1c150e" strokeWidth={4} />)}
+    {/* ventana con lluvia */}
+    <path d="M700 720 L960 610 L960 980 L700 1080 Z" fill="#0b1226" stroke="#3a2a1c" strokeWidth={12} />
+    <path d="M700 720 L960 610 L960 980 L700 1080 Z" fill="#c45a4a" opacity={0.35} />
+    {/* puerta */}
+    <path d="M120 600 L360 720 L360 1260 L120 1160 Z" fill="#4a2e1d" stroke="#2e1c12" strokeWidth={10} /><circle cx={330} cy={980} r={10} fill="#c9c4b8" />
+    {/* cama en diagonal, espaldar contra la pared derecha */}
+    <path d="M300 1360 L640 1170 L1000 1370 L660 1600 Z" fill="#5a3a24" />
+    <path d="M310 1330 L640 1150 L990 1340 L660 1560 Z" fill="#8a2f2a" />
+    <path d="M760 1190 L640 1120 L990 1300 L990 1360 Z" fill="#3a2214" />
+    <rect x={640} y={980} width={360} height={160} fill="#3a2214" transform="skewY(30)" />
+    {/* la cosa detrás del espaldar */}
+    {thing > 0 && <g transform={`translate(900,${1360 + 60 * (1 - thing)}) scale(0.62)`} opacity={Math.min(1, thing * 1.4)}><Grabador t={t} x={0} y={0} phone={thing} grin={0.9} tilt={-20} /></g>}
+    {!empty && <g>
+      <ellipse cx={790} cy={1300} rx={70} ry={60} fill="#c08661" /><path d="M730 1290 Q740 1230 800 1236 Q850 1246 856 1290 Q820 1262 790 1270 Q760 1262 730 1290 Z" fill="#241712" />
+      <path d="M560 1440 Q700 1300 840 1350 L900 1420 Q760 1480 640 1520 Z" fill="#33505f" />
+      <rect x={690} y={1330} width={50} height={84} rx={8} fill="#111" transform="rotate(30 715 1372)" /><ellipse cx={740} cy={1320} rx={90} ry={60} fill="#7fb0ff" opacity={0.25} /></g>}
+    <rect width={FW} height={FH} fill="#000" opacity={0.2 + 0.7 * dark} />
+  </Frame>);
+};
+// pasillo del apartamento: tú corres hacia la cámara (you 0..1), detrás algo camina a tu ritmo (thing 0..1)
+export const Pasillo: React.FC<{t: number; you?: number; thing?: number; dark?: number}> = ({t, you = 0.5, thing = 0, dark = 0}) => (<Frame bg="#06080e">
+  <path d="M0 0 L400 640 L680 640 L1080 0 Z" fill="#161c2a" /><path d="M0 1920 L400 1280 L680 1280 L1080 1920 Z" fill="#2a2018" />
+  <path d="M0 0 L400 640 L400 1280 L0 1920 Z" fill="#202a3e" /><path d="M1080 0 L680 640 L680 1280 L1080 1920 Z" fill="#1a2232" />
+  <rect x={400} y={640} width={280} height={640} fill="#0b0f18" /><rect x={470} y={700} width={140} height={200} fill="#c45a4a" opacity={0.3} />
+  {[0, 1].map(i => <path key={i} d={`M${90 + i * 170} ${330 + i * 180} L${90 + i * 170} ${1590 - i * 180} L${200 + i * 120} ${1420 - i * 140} L${200 + i * 120} ${420 + i * 150} Z`} fill="#4a2e1d" />)}
+  <path d="M900 420 L900 1500 L800 1380 L800 520 Z" fill="#4a2e1d" />
+  {thing > 0 && <Grabador t={t} x={780} y={1300 + 80 * thing} s={0.3 + 0.18 * thing} walk={1} phone={1} grin={1} dark={0.4} op={Math.min(1, thing * 1.5)} />}
+  {you >= 0 && <Body t={t} x={540} y={1380 + 500 * you} s={0.9 + 1.2 * you} walk={1.2} />}
+  {dark > 0 && <rect width={FW} height={FH} fill="#000" opacity={0.9 * dark} />}
 </Frame>);
