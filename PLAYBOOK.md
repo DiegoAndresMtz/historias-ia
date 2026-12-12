@@ -255,3 +255,11 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
 - Banco de historias: 14. Cuenta misteriosa de TikTok «que no maneja un humano» (Crampfire, viral fines de nov-2026) + videos de tu casa cada vez más cerca + reglas en la descripción + mimic
   → HECHA 11-dic: reglas_cuenta (para el 13-dic; la regla 5 «la cuenta se va cuando tenga un dueño nuevo»; tocas tu nombre para salvar a Tomás). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.
 - Buffer (11-dic): upload_asset falla («requires additional permissions»). Para create_post pasa el video directo por URL: `assets: [{"video": {"url": "https://raw.githubusercontent.com/.../x.mp4"}}]` (funciona).
+- Piezas nuevas en flat.tsx (12-dic, «Las reglas del cuarto escondido»): WallPaper (patrón de papel de colgadura verde con flores, id único), Pared (tu cuarto: grieta, clóset que se corre `closet`,
+  puertica del tamaño de un niño con candado por tu lado `open`/`lock`/`eyes`, `cement` la tapan, `bulge`+`bx`/`by` cara que se infla en el papel, `rip`+`grab` papel roto con dedos larguísimos,
+  `bed` espaldar con tu cabeza adelante, `plain` sin clóset ni puertica, `knock`), Grieta (la grieta de cerca con el ojo `eye`), Cuartico (el cuartico escondido: colchón, platos, dibujos de ti durmiendo,
+  `others` dibujos de los inquilinos anteriores con años, `who` la cosa doblada al fondo, `you` + `hug` tú encerrado), InquiFace (el Inquilino: piel de papel de colgadura, ojos de hueco, boca que se rasga
+  como papel `scream`, `smile`, `fold`), Ines (doña Inés, la dueña: moño canoso, gafas, pañolón, vela; `talk`, `smile` fría, `pray`), InesSheet (hoja de reglas: `upto`, `hi`, `back` regla 4, `five` regla 5 + firma).
+  En reglas_pared.tsx: Cam (zoom que además SUBE el punto a la altura `to` para que los subtítulos no lo tapen), Down, Mirilla (ojo de pez con doña Inés), Tapia (desde adentro, el cemento sube), Letrero («SE ARRIENDA · BARATO»).
+- Banco de historias: 15. «Encontré un cuarto escondido detrás de la pared» (puertas secretas detrás del clóset, 6,9 M+ vistas) + alguien vive en tus paredes + mimic de la mamá + reglas → HECHA 12-dic:
+  reglas_pared (para el 14-dic; las reglas las escribió doña Inés, la dueña: regla 5 «él se calma cuando tiene un inquilino nuevo»). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.

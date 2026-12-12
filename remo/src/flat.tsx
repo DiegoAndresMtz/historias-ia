@@ -3249,3 +3249,277 @@ export const Pasillo: React.FC<{t: number; you?: number; thing?: number; dark?: 
   {you >= 0 && <Body t={t} x={540} y={1380 + 500 * you} s={0.9 + 1.2 * you} walk={1.2} />}
   {dark > 0 && <rect width={FW} height={FH} fill="#000" opacity={0.9 * dark} />}
 </Frame>);
+
+// ================= «Las reglas del cuarto escondido» (12-dic) =================
+// papel de colgadura viejo (verde con flores) como <pattern>; id único por escena (puede haber dos en pantalla)
+const WallPaper: React.FC<{id: string; s?: number; dark?: boolean}> = ({id, s = 1, dark = false}) => (
+  <pattern id={id} width={120 * s} height={170 * s} patternUnits="userSpaceOnUse">
+    <rect width={120 * s} height={170 * s} fill={dark ? '#2c3b30' : '#4c6a50'} />
+    <rect x={56 * s} width={8 * s} height={170 * s} fill={dark ? '#26342a' : '#44604a'} />
+    {[[30, 40], [90, 125]].map(([x, y], k) => <g key={k} transform={`translate(${x * s},${y * s}) scale(${s})`}>
+      {[0, 1, 2, 3, 4].map(i => <ellipse key={i} cx={0} cy={-13} rx={7} ry={13} fill={dark ? '#7a7a5e' : '#cfc49a'} opacity={0.75} transform={`rotate(${i * 72})`} />)}
+      <circle r={6} fill={dark ? '#7a4a3a' : '#b46a4a'} /><path d="M0 14 q-10 22 -24 30 M0 14 q8 18 20 22" stroke={dark ? '#3a4a3a' : '#6e8a5e'} strokeWidth={3} fill="none" /></g>)}
+  </pattern>);
+// la pared de tu cuarto: papel de colgadura, grieta, clóset (closet 0..1 lo corre), puertica con candado por tu lado (open, lock),
+// cemento (cement 0..1 de abajo para arriba), cara que se infla en el papel (bulge 0..1 en bx,by), papel roto con dedos (rip 0..1, grab),
+// bed = espaldar de tu cama con tu cabeza adelante (scared), knock = vibración, eyes = ojos en lo negro de la puertica, dark
+export const Pared: React.FC<{t: number; closet?: number; open?: number; lock?: boolean; cement?: number; bulge?: number; bx?: number; by?: number; rip?: number; grab?: number;
+  bed?: boolean; knock?: number; eyes?: number; dark?: number; crack?: boolean; lamp?: boolean; id?: string; plain?: boolean}> =
+  ({t, plain = false, closet = 0, open = 0, lock = true, cement = 0, bulge = 0, bx = 540, by = 700, rip = 0, grab = 0, bed = false, knock = 0, eyes = 0, dark = 0, crack = true, lamp = true, id = 'pa'}) => {
+  const kn = knock > 0 ? Math.max(0, Math.sin(t * 22)) * knock : 0;
+  const cx = closet * 560; const pd = 1 - 0.85 * open;
+  const br = Math.sin(t * 2.2) * 0.5 + 0.5;
+  return (<Frame bg="#0a0c12">
+    <defs><WallPaper id={id + 'w'} />
+      <radialGradient id={id + 'l'} cx="0.15" cy="0.55" r="0.8"><stop offset="0" stopColor="#ffcf8a" stopOpacity={lamp ? 0.35 : 0} /><stop offset="1" stopColor="#ffcf8a" stopOpacity="0" /></radialGradient>
+      <radialGradient id={id + 'b'} cx="0.4" cy="0.35" r="0.6"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.6" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
+    <g transform={`translate(${kn * 5},0)`}>
+      <rect width={FW} height={1500} fill={`url(#${id}w)`} />
+      <rect width={FW} height={1500} fill="#0b1020" opacity={0.35} />
+      {/* manchas de humedad viejas */}
+      <ellipse cx={880} cy={260} rx={180} ry={110} fill="#2a2a1a" opacity={0.25} /><ellipse cx={150} cy={1350} rx={200} ry={90} fill="#2a2a1a" opacity={0.3} />
+      {crack && <path d="M250 520 l20 40 l-14 30 l26 50 l-10 40 l22 46 l-6 30" stroke="#0a0a08" strokeWidth={7} fill="none" strokeLinejoin="round" />}
+      {/* piso y guardaescoba */}
+      <rect y={1500} width={FW} height={420} fill="#3a2616" />{[...Array(6)].map((_, i) => <rect key={i} x={0} y={1540 + i * 66} width={FW} height={5} fill="#24170c" />)}
+      <rect y={1470} width={FW} height={34} fill="#5a3a22" />
+      {!plain && <g>{/* puertica: del tamaño de un niño, con candado por tu lado */}
+      <rect x={380} y={1000} width={320} height={470} fill="#000" />
+      {eyes > 0 && <g opacity={eyes}><circle cx={500} cy={1180} r={7} fill="#f4f0e0" /><circle cx={575} cy={1182} r={7} fill="#f4f0e0" /></g>}
+      <g transform={`translate(380,0) scale(${pd},1) translate(-380,0)`}>
+        <rect x={380} y={1000} width={320} height={470} fill={`url(#${id}w)`} /><rect x={380} y={1000} width={320} height={470} fill="#000" opacity={0.25} />
+        <rect x={380} y={1000} width={320} height={470} fill="none" stroke="#1c1408" strokeWidth={6} strokeDasharray="18 8" />
+        <circle cx={660} cy={1240} r={12} fill="#8a7a4a" />
+      </g>
+      {lock && open < 0.05 && <g><rect x={672} y={1200} width={70} height={20} rx={4} fill="#9a9a9a" />
+        <path d="M712 1218 v-22 a18 18 0 0 1 36 0 v22" stroke="#bdbdbd" strokeWidth={8} fill="none" /><rect x={700} y={1214} width={60} height={56} rx={8} fill="#c9a24a" /><circle cx={730} cy={1240} r={7} fill="#3a2a10" /></g>}
+      {cement > 0 && <g><clipPath id={id + 'c'}><rect x={370} y={1475 - 490 * cement} width={340} height={490 * cement} /></clipPath>
+        <g clipPath={`url(#${id}c)`}><rect x={370} y={990} width={340} height={490} fill="#8e8c86" />
+          {[...Array(9)].map((_, i) => <path key={i} d={`M${380 + (i % 3) * 20} ${1010 + i * 52} q150 ${-18 + (i % 2) * 30} 310 ${4}`} stroke="#6e6c66" strokeWidth={8} fill="none" />)}</g></g>}
+      {/* el clóset (ropero de madera) se corre a la derecha */}
+      <g transform={`translate(${cx},0)`}>
+        <rect x={300} y={420} width={480} height={1060} fill="#4a2e1a" /><rect x={300} y={420} width={480} height={40} fill="#5e3c22" />
+        <rect x={320} y={480} width={210} height={960} fill="#553520" stroke="#3a2212" strokeWidth={8} /><rect x={550} y={480} width={210} height={960} fill="#553520" stroke="#3a2212" strokeWidth={8} />
+        <circle cx={515} cy={960} r={10} fill="#c9a24a" /><circle cx={565} cy={960} r={10} fill="#c9a24a" />
+        <rect x={740} y={420} width={40} height={1060} fill="#2e1c10" opacity={0.6} />
+      </g></g>}
+      {/* la cara que se infla en el papel */}
+      {bulge > 0 && <g transform={`translate(${bx},${by}) scale(${0.6 + 0.4 * bulge})`} opacity={clamp(bulge * 1.4)}>
+        <ellipse cx={0} cy={0} rx={210} ry={300} fill={`url(#${id}b)`} />
+        <ellipse cx={24} cy={30} rx={190} ry={285} fill="#000" opacity={0.22} />
+        <ellipse cx={-70} cy={-40} rx={52} ry={66} fill="#000" opacity={0.45} /><ellipse cx={70} cy={-40} rx={52} ry={66} fill="#000" opacity={0.45} />
+        <ellipse cx={0} cy={150} rx={60} ry={70 + 20 * br} fill="#000" opacity={0.5} />
+        {[...Array(10)].map((_, i) => { const a = i / 10 * 6.28; return <path key={i} d={`M${Math.cos(a) * 200} ${Math.sin(a) * 290} L${Math.cos(a) * 300} ${Math.sin(a) * 400}`} stroke="#000" strokeWidth={3} opacity={0.3} />; })}
+        <path d="M-80 -150 Q0 -190 80 -150" stroke="#fff" strokeWidth={8} opacity={0.25} fill="none" /></g>}
+      {/* papel roto y los dedos que salen */}
+      {rip > 0 && <g transform={`translate(${bx},${by})`}>
+        <path transform={`scale(${1.4})`} d={`M-${150 * rip} -${40 * rip} l40 -${60 * rip} l50 ${20 * rip} l40 -${70 * rip} l60 ${50 * rip} l50 -${30 * rip} l${30 * rip} ${80 * rip} l-20 ${60 * rip} l${20 * rip} ${50 * rip} l-${60 * rip} ${40 * rip} l-50 -${20 * rip} l-60 ${30 * rip} l-${40 * rip} -${60 * rip} Z`} fill="#000" />
+        {[-110, -55, 0, 55, 110].map((x, i) => { const L = (200 + 170 * grab) * rip; const a = (i - 2) * 16 + Math.sin(t * 7 + i) * 5;
+          const d = `M0 0 L${-6} ${L * 0.4} L${4} ${L * 0.72} L-6 ${L}`;
+          return <g key={i} transform={`translate(${x * rip},${10}) rotate(${a})`}>
+            <path d={d} stroke="#0a0a08" strokeWidth={24} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={d} stroke="#c9c6b4" strokeWidth={15} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M${-12} ${L * 0.4} h14 M${-2} ${L * 0.72} h14`} stroke="#7a786a" strokeWidth={4} />
+            <path d={`M-6 ${L} l-3 26`} stroke="#2a2418" strokeWidth={11} strokeLinecap="round" /></g>; })}
+        {[...Array(6)].map((_, i) => <path key={i} d={`M${-150 + i * 60} ${-40 + (i % 2) * 30} q${10} ${40} ${-6} ${80}`} stroke="#cfc49a" strokeWidth={10} opacity={0.7} fill="none" />)}
+      </g>}
+      {/* espaldar de la cama y tú sentado adelante */}
+      {bed && <g>
+        <rect x={120} y={1000} width={840} height={520} rx={30} fill="#5a3a24" /><rect x={150} y={1030} width={780} height={60} rx={20} fill="#6e4a2e" />
+        {[0, 1, 2, 3, 4].map(i => <rect key={i} x={200 + i * 150} y={1110} width={40} height={380} fill="#4a2e1a" />)}
+        <path d="M300 1920 Q300 1300 400 1240 Q540 1190 680 1240 Q780 1300 780 1920 Z" fill="#33505f" />
+        <path d="M460 1220 L455 1090 L625 1090 L620 1220 Q540 1250 460 1220 Z" fill="#b47c57" />
+        <ellipse cx={540} cy={900} rx={150} ry={185} fill="#cc9169" />
+        <path d={`M388 880 Q380 690 540 690 Q700 690 692 880 Q660 780 540 770 Q420 780 388 880 Z`} fill="#241712" transform={grab > 0 ? `translate(0,${-30 * grab}) rotate(${-6 * grab} 540 760)` : undefined} />
+        <ellipse cx={485} cy={900} rx={30} ry={36 + 10 * clamp(grab + 0.4)} fill="#f4efe6" /><ellipse cx={595} cy={900} rx={30} ry={36 + 10 * clamp(grab + 0.4)} fill="#f4efe6" />
+        <circle cx={485} cy={904} r={12} fill="#160c06" /><circle cx={595} cy={904} r={12} fill="#160c06" />
+        <ellipse cx={540} cy={1010} rx={30} ry={18 + 26 * clamp(grab)} fill="#3a1414" />
+      </g>}
+      <rect width={FW} height={FH} fill={`url(#${id}l)`} />
+    </g>
+    {dark > 0 && <rect width={FW} height={FH} fill="#000" opacity={dark} />}
+  </Frame>);
+};
+// la grieta del papel de colgadura de cerca; eye 0..1 = el ojo del otro lado (look mueve la pupila)
+export const Grieta: React.FC<{t: number; eye?: number; look?: number; id?: string}> = ({t, eye = 0, look = 0, id = 'gr'}) => (<Frame bg="#0a0c12">
+  <defs><WallPaper id={id + 'w'} s={3.2} /><clipPath id={id + 'k'}><path d="M520 250 L600 420 L540 560 L640 760 L560 920 L660 1100 L600 1260 L640 1500 L560 1500 L520 1260 L470 1100 L540 920 L450 760 L520 560 L440 420 Z" /></clipPath></defs>
+  <rect width={FW} height={FH} fill={`url(#${id}w)`} /><rect width={FW} height={FH} fill="#0b1020" opacity={0.4} />
+  <path d="M520 250 L600 420 L540 560 L640 760 L560 920 L660 1100 L600 1260 L640 1500 L560 1500 L520 1260 L470 1100 L540 920 L450 760 L520 560 L440 420 Z" fill="#000" stroke="#1a1408" strokeWidth={10} />
+  <g clipPath={`url(#${id}k)`} opacity={eye}>
+    <ellipse cx={550} cy={840} rx={150} ry={110} fill="#d8d2bc" />
+    {[0, 1, 2, 3, 4].map(i => <path key={i} d={`M${410 + i * 10} ${790 + i * 25} q40 ${10 - i * 6} 70 ${-4 + i * 3}`} stroke="#b03030" strokeWidth={3} fill="none" />)}
+    <circle cx={550 + look * 30} cy={840} r={50} fill="#1a1410" /><circle cx={550 + look * 30} cy={840} r={8 + 4 * Math.sin(t * 3)} fill="#f4f0e0" />
+  </g>
+  {[...Array(5)].map((_, i) => <path key={i} d={`M${470 + i * 30} ${300 + i * 260} l${-80 + i * 30} ${30}`} stroke="#cfc49a" strokeWidth={6} opacity={0.5} />)}
+</Frame>);
+// el cuartico escondido por dentro: ladrillo, colchón, platos, dibujos tuyos durmiendo (others = de otras personas), la hoja de reglas,
+// who 0..1 = la cosa doblada al fondo con los ojos; light = linterna desde la puertica; dark; you = tú sentado en el colchón (encerrado)
+export const Cuartico: React.FC<{t: number; who?: number; light?: number; dark?: number; others?: boolean; sheet?: boolean; you?: boolean; hug?: number}> =
+  ({t, who = 0, light = 0.6, dark = 0, others = false, sheet = true, you = false, hug = 0}) => {
+  const hair = ['#241712', '#7a4a2a', '#c9c2b0', '#3a2414', '#111'];
+  return (<Frame bg="#050403">
+    <defs><radialGradient id="cql" cx="0.45" cy="0.75" r="0.75"><stop offset="0" stopColor="#ffe9b8" stopOpacity={0.5 * light} /><stop offset="1" stopColor="#ffe9b8" stopOpacity="0" /></radialGradient></defs>
+    {/* ladrillo viejo y techo bajo */}
+    <rect width={FW} height={1500} fill="#3a2a20" />
+    {[...Array(26)].map((_, r) => [...Array(7)].map((_, c) => <rect key={r + '-' + c} x={c * 170 - (r % 2) * 85} y={r * 58} width={160} height={50} fill={(r + c) % 3 ? '#4a3426' : '#433024'} />))}
+    <path d="M0 0 L1080 0 L1080 180 L0 320 Z" fill="#1a120c" />
+    <rect y={1500} width={FW} height={420} fill="#22180f" />
+    {/* dibujos pegados */}
+    {[[120, 420, -6], [330, 370, 4], [560, 430, -3], [800, 380, 7], [140, 820, 5], [820, 800, -5], [380, 880, 3]].map(([x, y, r], i) => (
+      <g key={i} transform={`translate(${x},${y}) rotate(${r})`}>
+        <rect x={0} y={0} width={190} height={240} fill="#e8e2cc" /><rect x={80} y={-10} width={30} height={22} fill="#d8cf98" opacity={0.8} />
+        <ellipse cx={95} cy={170} rx={70} ry={24} fill="none" stroke="#3a3a3a" strokeWidth={4} />
+        <circle cx={78} cy={138} r={30} fill="none" stroke="#3a3a3a" strokeWidth={4} />
+        <path d={`M48 ${130} q30 -36 60 -4`} stroke={others ? hair[i % 5] : '#241712'} strokeWidth={10} fill="none" />
+        <path d="M66 140 q6 4 12 0 M86 140 q6 4 12 0" stroke="#3a3a3a" strokeWidth={3} fill="none" />
+        {others && i % 2 === 0 && <path d="M50 150 q-10 40 6 60 M106 150 q14 40 -2 60" stroke={hair[i % 5]} strokeWidth={8} fill="none" />}
+        <text x={95} y={225} textAnchor="middle" fontFamily={F} fontStyle="italic" fontSize={20} fill="#555">{others ? ['1979', '1986', '1994', '2003', '2011', '2017', '2024'][i] : '3:00'}</text>
+      </g>))}
+    {/* la hoja de reglas */}
+    {sheet && <g transform="translate(560,700) rotate(-4)"><rect x={0} y={0} width={220} height={290} fill="#efe6c8" />
+      {[...Array(8)].map((_, i) => <path key={i} d={`M20 ${40 + i * 30} h${150 + (i % 3) * 20}`} stroke="#1d2a6b" strokeWidth={4} opacity={0.7} />)}
+      <rect x={90} y={-12} width={40} height={24} fill="#d8cf98" /></g>}
+    {/* colchón, platos y la vela */}
+    <path d="M60 1560 L1020 1560 L1060 1760 L20 1760 Z" fill="#8a7a5a" /><path d="M60 1560 L1020 1560 L1020 1600 L60 1600 Z" fill="#a89a74" />
+    {[...Array(5)].map((_, i) => <ellipse key={i} cx={180 + i * 180} cy={1660} rx={60} ry={30} fill="#5a4a30" opacity={0.4} />)}
+    {[[140, 1820], [300, 1850], [820, 1830]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx={80} ry={26} fill="#d8d4c8" /><ellipse cx={x} cy={y} rx={50} ry={15} fill="#6a5a3a" /></g>)}
+    <rect x={930} y={1430} width={26} height={70} fill="#e8e0c8" /><ellipse cx={943} cy={1416} rx={9} ry={18} fill="#ffb04a" opacity={0.9 * light} />
+    {/* la cosa doblada al fondo */}
+    {who > 0 && <g opacity={clamp(who * 1.3)} transform="translate(800,1500)">
+      <path d="M-170 0 Q-200 -260 -60 -420 Q60 -520 160 -380 Q220 -260 180 0 Z" fill="#6e7860" />
+      <path d="M-120 -300 L-260 -120 L-200 40 M120 -320 L260 -140 L220 40" stroke="#5e6850" strokeWidth={26} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx={20} cy={-470} rx={110} ry={140} fill="#6e7860" />
+      <ellipse cx={-20} cy={-490} rx={30} ry={38} fill="#000" /><ellipse cx={60} cy={-490} rx={30} ry={38} fill="#000" />
+      <circle cx={-18} cy={-486} r={6} fill="#f4f0e0" /><circle cx={62} cy={-486} r={6} fill="#f4f0e0" />
+      <path d="M-40 -400 Q20 -370 80 -400" stroke="#000" strokeWidth={8} fill="none" /></g>}
+    {/* tú, sentado en el colchón, y los brazos que te abrazan */}
+    {you && <g transform="translate(400,1560)">
+      <path d="M-170 0 Q-160 -300 0 -330 Q160 -300 170 0 Z" fill="#33505f" /><ellipse cx={0} cy={-430} rx={110} ry={130} fill="#cc9169" />
+      <path d="M-112 -440 Q-110 -580 0 -575 Q110 -580 112 -440 Q80 -520 0 -510 Q-80 -520 -112 -440 Z" fill="#241712" />
+      <ellipse cx={-40} cy={-430} rx={22} ry={30} fill="#f4efe6" /><ellipse cx={40} cy={-430} rx={22} ry={30} fill="#f4efe6" /><circle cx={-40} cy={-428} r={9} fill="#160c06" /><circle cx={40} cy={-428} r={9} fill="#160c06" />
+      <ellipse cx={0} cy={-350} rx={24} ry={30} fill="#3a1414" />
+      {hug > 0 && <g opacity={clamp(hug * 1.5)}>{[0, 1].map(i => <path key={i} d={`M${300} ${-420 + i * 120} Q${120} ${-360 + i * 120} ${-120 * hug} ${-250 + i * 110} Q${-200 * hug} ${-200 + i * 110} ${-160 * hug} ${-150 + i * 100}`} stroke="#6e7860" strokeWidth={30} fill="none" strokeLinecap="round" />)}</g>}
+    </g>}
+    <rect width={FW} height={FH} fill="url(#cql)" />
+    <rect width={FW} height={FH} fill="#000" opacity={0.25 + 0.7 * dark} />
+  </Frame>);
+};
+// el Inquilino de cerca: cara larga con la piel del mismo papel de colgadura, yeso pelado, ojos de hueco con un puntito,
+// boca que se rasga como papel (scream), sonrisa de raja (smile), fold = se dobla como un papel
+export const InquiFace: React.FC<{t: number; scream?: number; smile?: number; fold?: number; look?: number; bg?: string}> = ({t, scream = 0, smile = 0.6, fold = 0, look = 0, bg = '#040504'}) => {
+  const mo = clamp(scream); const tw = Math.sin(t * 31) * 4 * mo; const tic = Math.sin(t * 1.3) * 3 + (Math.sin(t * 7.1) > 0.97 ? 6 : 0);
+  const face = 'M540 110 Q800 130 820 600 Q840 1060 690 1330 Q610 1450 540 1450 Q470 1450 390 1330 Q240 1060 260 600 Q280 130 540 110 Z';
+  return (<Frame bg={bg}>
+    <defs><WallPaper id="iqw" s={1.6} /><clipPath id="iqc"><path d={face} /></clipPath>
+      <radialGradient id="iqg" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></radialGradient></defs>
+    <g transform={`translate(${tw},0) rotate(${tic + 14 * fold} 540 900) skewX(${-10 * fold})`}>
+      {/* hombros y tiras de papel colgando */}
+      <path d="M120 1920 Q200 1560 430 1480 L650 1480 Q880 1560 960 1920 Z" fill="url(#iqw)" /><path d="M120 1920 Q200 1560 430 1480 L650 1480 Q880 1560 960 1920 Z" fill="#000" opacity={0.35} />
+      {[200, 330, 720, 860].map((x, i) => <path key={i} d={`M${x} ${1600 + (i % 2) * 40} l${-20 + i * 10} 300 l40 0 Z`} fill="#cfc49a" opacity={0.55} />)}
+      <path d="M470 1300 L450 1520 L630 1520 L610 1300 Z" fill="#6e7860" />
+      <path d={face} fill="#6e7860" />
+      <g clipPath="url(#iqc)"><rect x={200} y={100} width={680} height={1400} fill="url(#iqw)" opacity={0.85} />
+        {/* yeso pelado */}
+        <path d="M300 420 q60 -40 120 10 q-20 70 -90 60 Z M640 980 q80 -30 140 40 q-60 80 -130 30 Z M420 1180 q40 -20 70 20 q-30 30 -70 -20 Z" fill="#b9b4a4" />
+        <rect x={200} y={100} width={680} height={1400} fill="url(#iqg)" />
+        {fold > 0 && [0, 1, 2].map(i => <path key={i} d={`M200 ${500 + i * 300} L880 ${400 + i * 320}`} stroke="#000" strokeWidth={10} opacity={0.4 * fold} />)}</g>
+      <path d="M380 380 l40 60 l-30 50 M700 300 l-30 70 l30 40 M320 980 q30 70 50 150" stroke="#e8e2cc" strokeWidth={5} fill="none" opacity={0.7} />
+      {/* ojos: huecos negros con un puntito blanco */}
+      {[395, 685].map((x, i) => <g key={i}><path d={`M${x - 100} 700 Q${x - 90} ${590 - 20 * mo} ${x} ${600 - 30 * mo} Q${x + 100} ${600 - 20 * mo} ${x + 96} 710 Q${x + 80} ${830 + 40 * mo} ${x} ${820 + 40 * mo} Q${x - 90} ${820 + 30 * mo} ${x - 100} 700 Z`} fill="#000" />
+        <circle cx={x + look * 30} cy={712} r={10 + 5 * mo} fill="#f4f0e0" /><circle cx={x + look * 30} cy={712} r={26} fill="#f4f0e0" opacity={0.12} /></g>)}
+      <path d="M520 880 l-10 60 M565 880 l10 60" stroke="#3a4232" strokeWidth={9} strokeLinecap="round" />
+      {mo > 0.05 ? <g>
+          {/* la boca se rasga como papel */}
+          <path d={`M${400 - 50 * mo} 1040 L${440 - 40 * mo} 1010 L480 1040 L520 1000 L560 1040 L600 1004 L640 1040 L${680 + 40 * mo} 1010 L${700 + 50 * mo} 1050 Q${740 + 60 * mo} ${1250 + 250 * mo} 540 ${1300 + 330 * mo} Q${340 - 60 * mo} ${1250 + 250 * mo} ${400 - 50 * mo} 1040 Z`} fill="#0a0203" />
+          {[...Array(9)].map((_, i) => { const y = 1070 + i * (24 + 34 * mo); const hw = 120 + 80 * mo * Math.sin((i + 1) / 10 * 3.14);
+            return <g key={i}><path d={`M${540 - hw} ${y} l34 12 l-34 12 Z`} fill="#d8cc9a" /><path d={`M${540 + hw} ${y} l-34 12 l34 12 Z`} fill="#d8cc9a" /></g>; })}
+          {[...Array(6)].map((_, i) => <path key={i} d={`M${380 + i * 64} ${1040 + (i % 2) * 10} l${10} ${-40}`} stroke="#cfc49a" strokeWidth={8} />)}</g>
+        : <g><path d={`M320 1080 Q540 ${1100 + 90 * smile} 760 1080`} stroke="#0a0a06" strokeWidth={16} fill="none" strokeLinecap="round" />
+            {[...Array(12)].map((_, i) => <path key={i} d={`M${345 + i * 36} ${1084 + Math.sin(i / 11 * 3.14) * 84 * smile} l0 24`} stroke="#0a0a06" strokeWidth={5} />)}</g>}
+      {/* mano de dedos larguísimos a un lado */}
+      <g transform="translate(900,1300) rotate(-12)">{[0, 1, 2, 3].map(i => <path key={i} d={`M0 ${i * 40} Q${-60} ${-120 + i * 30} ${-40 - i * 10} ${-360 + i * 40}`} stroke="#6e7860" strokeWidth={24} fill="none" strokeLinecap="round" />)}</g>
+    </g>
+  </Frame>);
+};
+// doña Inés: la dueña del edificio. Moño canoso, gafas redondas, pañolón vinotinto, vela debajo de la cara.
+// talk = boca, smile = sonrisa fría (ojos entrecerrados), candle = luz de vela, pray = reza con los ojos cerrados, old = foto vieja
+export const Ines: React.FC<{t: number; talk?: number; smile?: number; candle?: number; pray?: boolean; bg?: string}> = ({t, talk = 0, smile = 0, candle = 0.8, pray = false, bg = '#0c0806'}) => {
+  const sk = '#d6a888', sh = '#bb8c6c'; const mo = clamp(talk); const sm = clamp(smile);
+  const bl = pray ? 1 : blinkAt(t, 3); const lid = Math.max(bl, 0.45 * sm);
+  const fl = 0.85 + 0.15 * Math.sin(t * 17) * Math.sin(t * 5.3);
+  return (<Frame bg={bg}>
+    <defs><radialGradient id="inc" cx="0.5" cy="1.0" r="0.85"><stop offset="0" stopColor="#ffb04a" stopOpacity={0.6 * candle * fl} /><stop offset="1" stopColor="#ffb04a" stopOpacity="0" /></radialGradient></defs>
+    <g transform={`translate(0,${Math.sin(t * 1.4) * 4})`}>
+      {/* bata y pañolón con flecos */}
+      <path d="M40 1920 Q80 1530 300 1450 Q540 1400 780 1450 Q1000 1530 1040 1920 Z" fill="#e6dcc6" />
+      <path d="M40 1920 Q90 1560 330 1440 L540 1700 L750 1440 Q990 1560 1040 1920 Z" fill="#5a1a22" />
+      {[...Array(14)].map((_, i) => <path key={i} d={`M${120 + i * 62} ${1880 - Math.abs(i - 6.5) * 18} l0 40`} stroke="#3e1016" strokeWidth={6} />)}
+      <path d="M445 1170 L435 1460 Q540 1510 645 1460 L635 1170 Z" fill={sh} />
+      <ellipse cx={282} cy={860} rx={38} ry={62} fill={sh} /><ellipse cx={798} cy={860} rx={38} ry={62} fill={sh} />
+      <path d="M295 720 Q295 470 540 465 Q785 470 785 720 Q785 1010 700 1140 Q620 1230 540 1230 Q460 1230 380 1140 Q295 1010 295 720 Z" fill={sk} />
+      <path d="M650 480 Q785 540 785 730 Q785 1010 700 1140 Q620 1230 540 1230 Q690 1060 700 760 Q700 580 650 480 Z" fill={sh} opacity={0.6} />
+      {/* arrugas */}
+      {[0, 1, 2].map(i => <path key={i} d={`M420 ${600 + i * 22} Q540 ${588 + i * 22} 660 ${600 + i * 22}`} stroke={sh} strokeWidth={5} fill="none" />)}
+      <path d="M430 1000 Q410 1060 440 1110 M650 1000 Q670 1060 640 1110" stroke={sh} strokeWidth={6} fill="none" />
+      <circle cx={690} cy={1010} r={9} fill="#5a3a2a" />
+      {/* moño canoso */}
+      <path d="M285 760 Q260 500 400 450 Q540 400 680 450 Q820 500 795 760 Q780 600 700 560 Q540 520 380 560 Q300 600 285 760 Z" fill="#d8d4cc" />
+      <ellipse cx={540} cy={420} rx={120} ry={90} fill="#c8c4bc" /><path d="M450 420 q90 -50 180 0" stroke="#a8a49c" strokeWidth={6} fill="none" />
+      <path d="M540 470 L540 560" stroke="#a8a49c" strokeWidth={5} />
+      {/* ojos detrás de las gafas */}
+      {[410, 670].map((x, i) => <g key={i}>
+        <ellipse cx={x} cy={790} rx={44} ry={Math.max(3, 30 * (1 - lid))} fill="#f4efe6" />
+        {lid < 0.8 && <circle cx={x} cy={792} r={16} fill="#3a2a1a" />}
+        {lid > 0.05 && <path d={`M${x - 46} ${790 - 30 * (1 - lid)} Q${x} ${780 - 34 * (1 - lid)} ${x + 46} ${790 - 30 * (1 - lid)}`} stroke="#7a5038" strokeWidth={6} fill="none" />}
+        <circle cx={x} cy={790} r={78} fill="#ffffff" opacity={0.08} /><circle cx={x} cy={790} r={78} fill="none" stroke="#7a6a4a" strokeWidth={8} /></g>)}
+      <path d="M488 790 Q540 770 592 790" stroke="#7a6a4a" strokeWidth={8} fill="none" />
+      <path d={`M350 ${700 + 10 * sm} Q410 ${680 + 20 * sm} 470 ${700}`} stroke="#a8a49c" strokeWidth={14} strokeLinecap="round" fill="none" />
+      <path d={`M610 700 Q670 ${680 + 20 * sm} 730 ${700 + 10 * sm}`} stroke="#a8a49c" strokeWidth={14} strokeLinecap="round" fill="none" />
+      <path d="M540 820 Q520 920 505 950 Q540 975 575 950" stroke="#a87a5a" strokeWidth={8} fill="none" strokeLinecap="round" />
+      {/* boca */}
+      {sm > 0.05 ? <g><path d={`M${440 - 30 * sm} 1060 Q540 ${1080 + 70 * sm} ${640 + 30 * sm} 1060 Q540 ${1110 + 40 * sm} ${440 - 30 * sm} 1060 Z`} fill="#3a1414" />
+          {[...Array(7)].map((_, i) => <rect key={i} x={470 + i * 20 - 30 * sm * (i < 3 ? 1 : -0.3)} y={1066 + Math.sin(i / 6 * 3.14) * 22 * sm} width={16} height={16} fill="#e8dcb8" />)}</g>
+        : mo > 0.05 ? <ellipse cx={540} cy={1070} rx={46 + 10 * mo} ry={10 + 40 * mo} fill="#3a1414" />
+        : pray ? <path d={`M500 1070 Q540 ${1062 + 8 * Math.sin(t * 9)} 580 1070`} stroke="#8a4a3a" strokeWidth={9} fill="none" strokeLinecap="round" />
+        : <path d="M480 1070 Q540 1080 600 1070" stroke="#8a4a3a" strokeWidth={9} fill="none" strokeLinecap="round" />}
+      {/* vela en las manos, abajo */}
+      {candle > 0 && <g><path d="M380 1920 Q400 1700 470 1660 L610 1660 Q680 1700 700 1920 Z" fill={sk} opacity={0.95} />
+        <rect x={515} y={1460} width={50} height={220} fill="#efe6cf" /><path d="M540 1460 l0 -20" stroke="#222" strokeWidth={4} />
+        <ellipse cx={540} cy={1418} rx={16 * fl} ry={34 * fl} fill="#ffcf6a" /><ellipse cx={540} cy={1428} rx={7} ry={16} fill="#fff6d0" /></g>}
+    </g>
+    <rect width={FW} height={FH} fill="url(#inc)" />
+  </Frame>);
+};
+// la hoja de reglas escrita a mano (letra de doña Inés): upto = reglas que se ven, hi = la que se resalta,
+// back = el respaldo con la regla 4, five 0..1 = se desdobla la parte de abajo con la regla 5 y la firma
+const IN_NOTE: [number, string][] = [[0, 'Reglas para el que'], [0, 'viva en este cuarto'],
+  [1, '1. Si tocan tres veces desde'], [1, '    la pared, no conteste.'], [2, '2. La puertica se cierra'], [2, '    antes de las 3:05.'],
+  [3, '3. Nadie que le hable desde la'], [3, '    pared es quien dice ser.']];
+export const InesSheet: React.FC<{t: number; upto?: number; hi?: number; back?: number; five?: number; shake?: number}> = ({t, upto = 3, hi = 0, back = 0, five = 0, shake = 0}) => {
+  const sx = shake * Math.sin(t * 41) * 5; const shown = IN_NOTE.filter(([r]) => r <= upto); const fv = clamp(five);
+  const h = 200 + shown.length * 62 + 60 + 300 * fv;
+  return (<Frame bg="#0b0c10">
+    <defs><WallPaper id="isw" s={1.4} dark /></defs>
+    <rect width={FW} height={FH} fill="url(#isw)" />
+    {back <= 0 ? <g transform={`translate(${sx},0) rotate(-2 540 800)`}>
+      <rect x={90} y={300} width={900} height={h} fill="#eee2bf" /><rect x={90} y={300} width={900} height={h} fill="#8a6a2a" opacity={0.08} />
+      <rect x={400} y={276} width={280} height={50} fill="#d8cf98" opacity={0.8} />
+      {shown.map(([r, l], i) => { const on = hi > 0 && r === hi; const y = 400 + i * 62 + (r > 0 ? 40 : 0);
+        return (<g key={i}>{on && <rect x={120} y={y - 46} width={840} height={58} fill="#ffe14a" opacity={0.6} />}
+          <text x={r === 0 ? 540 : 130} y={y} textAnchor={r === 0 ? 'middle' : 'start'} fontFamily={F} fontStyle="italic" fontWeight={r === 0 ? 900 : 700}
+            fontSize={r === 0 ? 48 : 40} fill="#2a2a5a" opacity={hi > 0 && !on && r > 0 ? 0.45 : 1}>{l}</text></g>); })}
+      {fv > 0 && <g opacity={fv}>
+        <path d={`M90 ${300 + h - 300 * fv - 10} H990`} stroke="#b8a878" strokeWidth={4} strokeDasharray="10 8" />
+        <text x={130} y={300 + h - 300 * fv + 80} fontFamily={F} fontStyle="italic" fontWeight={900} fontSize={42} fill="#a01818">5. Él se calma cuando</text>
+        <text x={130} y={300 + h - 300 * fv + 140} fontFamily={F} fontStyle="italic" fontWeight={900} fontSize={42} fill="#a01818">    tiene un inquilino nuevo.</text>
+        <text x={950} y={300 + h - 50} textAnchor="end" fontFamily={F} fontStyle="italic" fontWeight={900} fontSize={54} fill="#2a2a5a">— Inés</text></g>}
+    </g>
+      : <g transform={`translate(${sx},0) rotate(2 540 800)`}>
+      <rect x={90} y={360} width={900} height={640} fill="#e2d6b2" />
+      {[...Array(6)].map((_, i) => <ellipse key={i} cx={200 + (i * 137) % 700} cy={450 + (i * 211) % 480} rx={70 + i * 8} ry={44 + i * 6} fill="#8a6a3a" opacity={0.14} />)}
+      <g opacity={clamp(back)}>
+        <text x={540} y={620} textAnchor="middle" fontFamily={F} fontStyle="italic" fontWeight={900} fontSize={54} fill="#2a2a5a">4. Si ve su cara en la pared,</text>
+        <text x={540} y={720} textAnchor="middle" fontFamily={F} fontStyle="italic" fontWeight={900} fontSize={60} fill="#a01818">no lo mire a los ojos.</text>
+        <path d="M240 770 Q540 800 840 770" stroke="#a01818" strokeWidth={8} fill="none" /></g>
+    </g>}
+  </Frame>);
+};
