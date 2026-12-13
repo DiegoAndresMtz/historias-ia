@@ -8,6 +8,7 @@
 # Final cerrado y trágico: a las seis tu abuela te encuentra con los ojos abiertos; no volviste a despertar; en el pueblo nadie duerme boca arriba.
 # Voces: N narrador, B la cosa imitando a tu abuela (efecto de segunda voz grave).
 STYLE = "3d"          # mezcla de sonido fuerte (efectos reales)
+PERFIL = "pueblo_noche"   # sonido real acorde al contenido (engine/sonidos.py)
 TITLE = ("Las reglas del Sombrerón", "")
 
 PARTS = {

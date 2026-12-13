@@ -9,6 +9,7 @@
 # debajo de la cama; la cuenta desaparece y desde esa noche el que está parado en tu ventana a las tres eres tú (el del primer video).
 # Voces: N narrador, B la cosa imitando a tu mamá (detrás de la puerta), K Tomás (7 años), J la cosa imitando a Tomás.
 STYLE = "3d"          # mezcla de sonido fuerte (efectos reales)
+PERFIL = "casa_noche"   # sonido real acorde al contenido (engine/sonidos.py)
 TITLE = ("Las reglas de la cuenta", "")
 
 PARTS = {
