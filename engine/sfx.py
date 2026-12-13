@@ -317,6 +317,49 @@ def rec():
     put(o, hp(rng.normal(0, 1, m), 1500) * env(m, 0.0005, 0.008) * 0.6, 0.33)
     return o
 FX.update({"notif": notif, "rec": rec})
+# 13-dic: espacio / océano / novena
+def burbujas(d=1.4, n=22):
+    """Saliva hirviendo: burbujitas húmedas que revientan (tonos cortos que suben, al azar)."""
+    o = np.zeros(int(d * SR))
+    for k in range(n):
+        f = rng.uniform(500, 1400); dd = rng.uniform(0.03, 0.07); tt = T(dd)
+        put(o, np.sin(2 * np.pi * (f + 2200 * tt / dd) * tt) * env(len(tt), 0.002, dd / 3) * rng.uniform(0.3, 0.8), rng.uniform(0, d - 0.08))
+    return o
+def sonar(d=2.6):
+    """Ping de sonar submarino: tono limpio con eco largo que se apaga."""
+    tt = T(d); o = np.sin(2 * np.pi * 1180 * tt) * env(len(tt), 0.004, 0.35) * 0.8
+    for k, g in ((0.55, 0.35), (1.1, 0.16), (1.65, 0.07)): put(o, lp(o[:int(0.9 * SR)], 2500) * g, k)
+    return o
+def maracas(n=8, gap=0.24):
+    """Maracas de novena: chasquidos de semillas (ruido agudo corto), doble golpe."""
+    o = np.zeros(int((n * gap + 0.3) * SR)); m = int(0.07 * SR)
+    for k in range(n):
+        g = 1.0 if k % 2 == 0 else 0.6
+        put(o, bp(rng.normal(0, 1, m), 3500, 9000) * env(m, 0.004, 0.025) * g, k * gap)
+        put(o, bp(rng.normal(0, 1, m), 3500, 9000) * env(m, 0.004, 0.02) * g * 0.5, k * gap + 0.06)
+    return o
+def pandereta(n=6, gap=0.36):
+    """Pandereta: golpe de cuero + sonajas metálicas inarmónicas."""
+    o = np.zeros(int((n * gap + 0.5) * SR)); tt = T(0.35)
+    for k in range(n):
+        jing = sum(np.sin(2 * np.pi * f * tt) for f in (5200, 6830, 7710, 9150)) * env(len(tt), 0.002, 0.09) * 0.25
+        skin = np.sin(2 * np.pi * (180 + 80 * np.exp(-tt * 40)) * tt) * env(len(tt), 0.001, 0.05)
+        put(o, jing + skin * 0.6, k * gap)
+    return o
+def mecedora(n=3, gap=1.1):
+    """Mecedora de madera: crujido que va y viene."""
+    o = np.zeros(int((n * gap + 0.8) * SR))
+    for k in range(n):
+        tt = T(0.55); f = 260 + 120 * np.sin(np.pi * tt / 0.55) * (1 if k % 2 else -0.6)
+        c = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR * 0.5)) * 0.3 * np.sin(np.pi * tt / 0.55) ** 2
+        put(o, bp(c + rng.normal(0, 0.15, len(tt)), 300, 2500) * 0.9, k * gap)
+    return o
+def soplo(d=0.9):
+    """Las velas se apagan de un soplo: aire que pasa + flama que chasquea."""
+    tt = T(d); o = bp(rng.normal(0, 1, len(tt)), 200, 2200) * np.sin(np.pi * tt / d) ** 3 * 0.9
+    m = int(0.04 * SR); put(o, hp(rng.normal(0, 1, m), 2500) * env(m, 0.001, 0.01) * 0.5, d * 0.55)
+    return o
+FX.update({"burbujas": burbujas, "sonar": sonar, "maracas": maracas, "pandereta": pandereta, "mecedora": mecedora, "soplo": soplo})
 
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():
@@ -375,6 +418,18 @@ for (a, kind), (b, _) in zip(bounds, bounds[1:]):
             put(seg, bp(rng.normal(0, 1, int(0.05 * SR)), 6000, 11000) * np.exp(-T(0.05) * 60) * (0.22 if i % 2 else 0.12), bt)
             bt += sp; i += 1
         seg[ia:ib] *= fade; seg[:ia] = 0; seg[ib:] = 0; mus += seg * 0.16
+        continue
+    if kind == "cajita":   # caja de música navideña que se va desafinando (melodía original en menor, notas de celesta)
+        MEL = [659.3, 587.3, 523.3, 493.9, 523.3, 440.0, 0, 440.0, 523.3, 659.3, 587.3, 523.3, 493.9, 0, 0, 0]
+        bt = a; i = 0; seg = np.zeros(N); sp = 0.36
+        while bt < b - 0.4:
+            f = MEL[i % len(MEL)]
+            if f:
+                det = 1 - 0.012 * ((bt - a) / max(1.0, b - a)) * (1 + np.sin(i))        # se desafina poco a poco
+                tt = T(1.2); x = (np.sin(2 * np.pi * f * det * tt) + 0.3 * np.sin(2 * np.pi * f * 4.07 * tt) * np.exp(-tt * 8)) * env(len(tt), 0.001, 0.35)
+                put(seg, x, bt)
+            bt += sp * (1 + 0.04 * np.sin(i * 1.7)); i += 1
+        seg[ia:ib] *= fade; seg[:ia] = 0; seg[ib:] = 0; mus += seg * 0.13
         continue
     if kind in ("dark", "tense"):
         mus[ia:ib] += drone[ia:ib] * (0.09 if kind == "dark" else 0.07) * fade

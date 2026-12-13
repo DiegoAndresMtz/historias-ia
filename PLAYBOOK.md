@@ -290,3 +290,16 @@ Para cualquier pelea, persecución o "X contra Y" usa `remo/src/fighters.tsx`, n
 `flight()` para gente que sale volando con giro, caída y rebote, y los efectos Burst («¡PAM!»), Smear (estela del manotazo),
 Shock (onda al golpear el piso), Speed, Dust y Stars. Coreografía siempre con causa → impacto → reacción, sincronizada con la palabra del guion,
 y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo completo: stories/gorila.tsx.
+
+### Kits nuevos (13-dic, para el 15-dic)
+- `remo/src/space.tsx` (preguntas de supervivencia en el espacio): SpaceBg (estrellas, nebulosa, la Tierra `earth`), Station (escotilla `open`), Floater (el que flota sin traje:
+  `swell` hinchazón, `face` shock/puff/exhale/boil/faint/calm/worried, `frost`), Clock (cronómetro grande), Stamp (sello ✓/✗), Thermos, Lungs (`inflate`, `crack`),
+  Chamber (cámara de vacío de 1965: `leak`, `air`, `faint`, manómetro), Heart (`rate` se frena), Dog, Timeline (zonas 15 s / 90 s / 2 min), Label. Ejemplo: stories/espacio.tsx.
+- `remo/src/deep.tsx` (datos del mar): Water (`depth` 0→1 se oscurece, rayos, nieve marina), Rank (#5…#1), Tag, Boat, SeaMap (`reveal`), Trench (fosa con regla en km,
+  `everest`, `press`), GShark (tiburón de Groenlandia), GiantEye (`open`), Ball, Tentacles, Viewfinder (REC), BabySquid, Swarm (enjambre bioluminiscente `k`), NightSurface (`dawn`). Ejemplo: stories/oceano.tsx.
+- `remo/src/pueblo.tsx` (historia de pueblo en diciembre): FAMILY (12 parientes), Pariente (sentado, canta con maracas/pandereta/plato; `sil` = su sombra; `scared`, `look`),
+  Chair, Mecedora (`carmen`, `rock`), Sala (`light` bombillo/velitas, `out` velas apagadas), Shadows (sombras en la pared desde las velitas), Pesebre de musgo, Calle (pueblo de noche,
+  `who` 1–2 siluetas que entran), LuciaFace (`proud/count/shock/happy/worried`, `wave`), CarmenFace (`look`), Retrato (foto con moño de luto), BigNum, HeadCount. `Focus` (en novena.tsx)
+  centra el punto del zoom sin dejar bordes vacíos.
+- Sonidos sintetizados nuevos en sfx.py: "burbujas" (saliva que hierve), "sonar", "maracas", "pandereta", "mecedora", "soplo" (velas que se apagan). Música nueva: "cajita" (caja de música navideña que se desafina).
+- Formato narrativo nuevo usado: «En este pueblo…» (#inthistown, trend de TikTok desde mediados de nov-2026): una costumbre extraña en la primera frase, tercera persona, sin lista de reglas.
