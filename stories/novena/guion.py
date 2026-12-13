@@ -9,6 +9,7 @@
 # Historia original (la costumbre, la familia y el giro son inventados). Final cerrado: Lucía saluda a la abuela muerta y se va con ella.
 # Voces: N narrador, K Lucía.
 STYLE = "3d"
+PERFIL = "pueblo_noche"   # sonido real acorde al contenido (engine/sonidos.py)
 TITLE = ("En este pueblo, en la novena siempre llega uno de más", "")
 
 PARTS = {

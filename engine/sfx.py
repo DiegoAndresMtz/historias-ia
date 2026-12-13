@@ -27,6 +27,7 @@ def env(n, a, d): t = np.arange(n) / SR; return np.minimum(1, t / max(a, 1e-4)) 
 def clean(x): return re.sub(r"[^\wáéíóúñü]", "", x.lower())
 def S(sc): return TL[IDX[sc]]["start"]
 def W(sc, tok):
+    if tok.startswith("@"): return float(tok[1:])      # tiempo absoluto en segundos (para sincronizar con la animación)
     for x, a, b in TL[IDX[sc]]["words"]:
         if clean(x).startswith(clean(tok)): return a
     return S(sc)
@@ -361,18 +362,32 @@ def soplo(d=0.9):
     return o
 FX.update({"burbujas": burbujas, "sonar": sonar, "maracas": maracas, "pandereta": pandereta, "mecedora": mecedora, "soplo": soplo})
 
+# ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
+# Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
+# Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
+# y los efectos sintetizados que tienen equivalente grabado se cambian por el grabado.
+_os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(__file__)))
+import sonidos
+PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
+PF = sonidos.PERFILES[PERFIL]
+SUAVE = PERFIL in ("selva_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva")   # no es de terror
+REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
+          "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
+          "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",
+          "growl": "terrifying-creature-breath-2234", "campana": "reloj_campanada", "alerta": "alarma", "buzz": "tono_telefono"}
+SYNTH_MUSIC = {"beat", "beat2", "cajita", "tense", "dark", "piano", "warm"}
 hits = []
 for sc, lst in getattr(G, "CUES", {}).items():
     if sc not in IDX: continue
     for tok, kind, g in lst:
         tw = W(sc, tok)
+        if kind in REALFX: kind = "r:" + REALFX[kind]
         if kind.startswith("r:"):
-            add(real(kind[2:]), tw - 0.05, g * 0.8, 0.25)
+            add(real(kind[2:]), tw - 0.05, g * 0.8, 0.12)
             if g >= 0.95: hits.append(tw)
             continue
         if kind == "riser_end": add(FX[kind](), tw - 1.2, g, 0.4)
-        else: add(FX[kind](), tw - (0.05 if kind.startswith("boom") else 0.1), g, 0.4 if kind.startswith("boom") else 0.2)
-        if kind == "boom" and g >= 0.9: hits.append(tw)
+        else: add(FX[kind](), tw - 0.1, g, 0.2)
 # ruleta de leyendas: un clic cada vez que el puntero cruza una porción
 if getattr(G, "RULETA", None) and G.RULETA["scene"] in IDX:
     import os as _os; sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
@@ -381,92 +396,59 @@ if getattr(G, "RULETA", None) and G.RULETA["scene"] in IDX:
     m = int(0.03 * SR); clk = hp(rng.normal(0, 1, m), 2000) * env(m, 0.0005, 0.006) * 1.2 + np.sin(2 * np.pi * 1800 * T(0.03)) * env(m, 0.0005, 0.01) * 0.6
     for tk in leyendas.ticks(R_["dur"], R_["target"]): add(clk, t0 + tk, 0.55, 0.05)
     add(riser(R_["dur"], 120, 700) * 0.5, t0, 0.5, 0.3)
-# golpe inicial (gancho) + transiciones suaves entre escenas
-if getattr(G, "STYLE", "") == "3d": add(real("terror-sweep-of-darkness-2630"), 0.0, 0.5, 0.3)
-else: add(boom(2.2, 55) * 0.8, 0.0, 0.9, 0.5); add(whoosh(0.4), 0.0, 0.4)
-for l in TL[1:]: add(whoosh(0.35), l["start"] - 0.3, 0.18, 0.1)
+# entrada (gancho) y transiciones del perfil — reales, nada de ruido sintetizado entre escenas
+add(real(PF["entrada"]), 0.0, 0.55, 0.1)
+if PF["trans"]:
+    last = 0.0
+    for l in TL[1:]:
+        if l["start"] - last > 2.0: add(real(PF["trans"]), l["start"] - 0.25, 0.22, 0.05); last = l["start"]
 for x, a, b in TL[-1]["words"]:
-    if clean(x) in ("a", "b"): add(pop_(), a - 0.15, 0.6); add(ping(1320 if clean(x) == "a" else 1568, 0.4), a - 0.1, 0.4)
+    if clean(x) in ("a", "b"): add(real("pop"), a - 0.1, 0.5, 0.05)
 
-# ---------- música por tramos ----------
-t = np.arange(N) / SR
-def piano(f, d=1.6):
-    tt = T(d); return (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(4 * np.pi * f * tt) * np.exp(-tt * 3) + 0.2 * np.sin(6 * np.pi * f * tt) * np.exp(-tt * 5)) * env(len(tt), 0.005, 0.6)
-SAD = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7)]
-WARM = [(261.6, 329.6, 392.0), (196.0, 246.9, 293.7), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6)]
-secs = getattr(G, "MUSIC", {}).get(PART, [(TL[0]["scene"], "tense")])
+# ---------- cama de ambiente: el lugar del video, continuo (sin cortes por escena ni bombeo) ----------
+def loop(name, n):
+    x = real(name); x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9)
+    if len(x) > SR * 2:     # empalme suave del bucle para que no se note el corte
+        f = int(0.5 * SR); x = x.copy(); x[:f] = x[:f] * np.linspace(0, 1, f) + x[-f:] * np.linspace(1, 0, f); x = x[:-f]
+    return np.tile(x, int(np.ceil(n / len(x))) + 1)[:n]
+mus = np.zeros(N)
+for nm, gg in PF["camas"]: mus += loop(nm, N) * gg
+fi = min(int(1.0 * SR), N // 4); mus[:fi] *= np.linspace(0.3, 1, fi); mus[-fi:] *= np.linspace(1, 0, fi)
+secs = getattr(G, "MUSIC", {}).get(PART, [])
 bounds = [(S(sc) - 0.3 if i else 0.0, kind) for i, (sc, kind) in enumerate(secs)] + [(END, None)]
-drone = (np.sin(2 * np.pi * 55 * t) + 0.7 * np.sin(2 * np.pi * 58.3 * t) + 0.3 * np.sin(2 * np.pi * 110.6 * t)) + lp(rng.normal(0, 1, N), 250) * 0.5
-trem = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 443 * t)) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t)) * 0.25
-for (a, kind), (b, _) in zip(bounds, bounds[1:]):
-    ia, ib = int(a * SR), int(b * SR); fade = np.ones(ib - ia); fl = min(int(0.6 * SR), len(fade) // 3)
+for (a, kind), (b, _) in zip(bounds, bounds[1:]):          # capas extra por tramo (solo grabadas: "amb:clave+clave")
+    if not kind or kind in SYNTH_MUSIC or not kind.startswith("amb:"): continue
+    ia, ib = int(max(0, a) * SR), int(b * SR); fade = np.ones(ib - ia); fl = min(int(0.8 * SR), len(fade) // 3)
     fade[:fl] = np.linspace(0, 1, fl); fade[-fl:] = np.linspace(1, 0, fl)
-    if kind and kind.startswith("amb:"):   # capas de ambiente grabado, en bucle
-        for j, nm in enumerate(kind[4:].split("+")):
-            x = real(nm); x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * (0.11 if getattr(G, 'STYLE', '') == '3d' else 0.09) * (1 if j == 0 else 0.6)
-            reps = int(np.ceil((ib - ia) / len(x))) + 1; seg = np.tile(x, reps)[:ib - ia]
-            mus[ia:ib] += seg * fade
-        continue
-    if kind in ("beat", "beat2"):   # pulso de curiosidad (formatos de preguntas y datos): bombo, caja, hi-hat y bajo en menor
-        bpm = 112 if kind == "beat" else 96; bt = a; i = 0; sp = 60 / bpm / 2; seg = np.zeros(N)
-        BASS = [55.0, 55.0, 65.4, 49.0] if kind == "beat" else [46.25, 46.25, 55.0, 41.2]
-        while bt < b - 0.2:
-            if i % 2 == 0:
-                tt = T(0.28); put(seg, np.sin(2 * np.pi * (48 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9) * 0.9, bt)
-                f0 = BASS[(i // 8) % 4]; tt = T(sp * 1.9); put(seg, np.tanh(2 * np.sin(2 * np.pi * f0 * tt)) * np.exp(-tt * 2.5) * 0.35, bt)
-            if i % 4 == 2: put(seg, bp(rng.normal(0, 1, int(0.16 * SR)), 900, 5000) * np.exp(-T(0.16) * 22) * 0.45, bt)
-            put(seg, bp(rng.normal(0, 1, int(0.05 * SR)), 6000, 11000) * np.exp(-T(0.05) * 60) * (0.22 if i % 2 else 0.12), bt)
-            bt += sp; i += 1
-        seg[ia:ib] *= fade; seg[:ia] = 0; seg[ib:] = 0; mus += seg * 0.16
-        continue
-    if kind == "cajita":   # caja de música navideña que se va desafinando (melodía original en menor, notas de celesta)
-        MEL = [659.3, 587.3, 523.3, 493.9, 523.3, 440.0, 0, 440.0, 523.3, 659.3, 587.3, 523.3, 493.9, 0, 0, 0]
-        bt = a; i = 0; seg = np.zeros(N); sp = 0.36
-        while bt < b - 0.4:
-            f = MEL[i % len(MEL)]
-            if f:
-                det = 1 - 0.012 * ((bt - a) / max(1.0, b - a)) * (1 + np.sin(i))        # se desafina poco a poco
-                tt = T(1.2); x = (np.sin(2 * np.pi * f * det * tt) + 0.3 * np.sin(2 * np.pi * f * 4.07 * tt) * np.exp(-tt * 8)) * env(len(tt), 0.001, 0.35)
-                put(seg, x, bt)
-            bt += sp * (1 + 0.04 * np.sin(i * 1.7)); i += 1
-        seg[ia:ib] *= fade; seg[:ia] = 0; seg[ib:] = 0; mus += seg * 0.13
-        continue
-    if kind in ("dark", "tense"):
-        mus[ia:ib] += drone[ia:ib] * (0.09 if kind == "dark" else 0.07) * fade
-    if kind == "tense":
-        mus[ia:ib] += trem[ia:ib] * 0.05 * fade
-        k = a + 0.5
-        while k < b - 0.8:
-            put(mus, heart() * 0.35, k); k += 0.85
-    if kind in ("piano", "warm"):
-        prog = SAD if kind == "piano" else WARM; beat = 60 / (70 if kind == "piano" else 80); bt = a; i = 0
-        seg = np.zeros(N)
-        while bt < b - 0.3:
-            ch = prog[(i // 4) % 4]; put(seg, piano(ch[[0, 1, 2, 1][i % 4]] * 2, 1.4), bt, 0.16)
-            if i % 4 == 0: put(seg, piano(ch[0] / 2, 3.0), bt, 0.14)
-            bt += beat; i += 1
-        seg[ia:ib] *= fade; seg[:ia] = 0; seg[ib:] = 0; mus += seg
-        if kind == "piano": mus[ia:ib] += drone[ia:ib] * 0.025 * fade
-mix_rev = rev + mus * 0.5
+    for j, nm in enumerate(kind[4:].split("+")): mus[ia:ib] += loop(nm, ib - ia) * fade * (0.8 if j == 0 else 0.5)
+
+# ---------- mezcla ----------
 dip = np.ones(N)
 for h in hits:
     a, b = int((h - 0.5) * SR), int(h * SR)
-    if a > 0: dip[a:b] = np.minimum(dip[a:b], np.linspace(1, 0.1, b - a))
-for sc, tok, sec in getattr(G, "SILENCE", {}).get(PART, []):   # silencio total del ambiente antes del susto
+    if a > 0: dip[a:b] = np.minimum(dip[a:b], np.linspace(1, 0.15, b - a))
+for sc, tok, sec in getattr(G, "SILENCE", {}).get(PART, []):   # silencio del ambiente antes del susto
     if sc in IDX:
         tw = W(sc, tok); a, b = int((tw - sec) * SR), int((tw - 0.04) * SR); f = int(0.25 * SR)
-        dip[a:b] = np.minimum(dip[a:b], 0.04); dip[a - f:a] = np.minimum(dip[a - f:a], np.linspace(1, 0.04, f))
-ir_t = np.arange(int(2.4 * SR)) / SR; ir = rng.normal(0, 1, len(ir_t)) * np.exp(-ir_t * 2.8); ir = lp(ir, 5000); ir /= np.abs(ir).sum() / 40
-bed = (out + mus) * dip + fftconvolve(mix_rev * dip, ir)[:N] * 0.3
+        dip[a:b] = np.minimum(dip[a:b], 0.05); dip[a - f:a] = np.minimum(dip[a - f:a], np.linspace(1, 0.05, f))
+dip = np.convolve(dip, np.ones(441) / 441, mode="same")
 sr, v = wavfile.read(f"{B}/voz.wav"); v = v.astype(float) / 32768; v = np.pad(v, (0, max(0, N - len(v))))[:N]
-ve = np.convolve(np.abs(v), np.ones(4410) / 4410, mode="same"); ve /= ve.max()
-if getattr(G, "STYLE", "") == "3d":   # 3D: efectos y ambiente más presentes (Diego: «no da casi miedo»); los golpes se comprimen para que no tapen todo
-    bed *= 1 - 0.6 * np.clip(ve * 3, 0, 1)
-    pk = np.percentile(np.abs(bed), 99.7); bed = np.tanh(bed / (pk + 1e-9) * 0.9) * 0.8
-    final = v * 0.92 + bed * 0.85
-else:
-    bed *= 1 - 0.5 * np.clip(ve * 3, 0, 1)
-    bed /= np.abs(bed).max() / 0.55
-    final = v + bed * 0.8
+vr = np.sqrt(np.mean(v[np.abs(v) > 0.01] ** 2)) + 1e-9                       # nivel de la voz cuando habla
+# envolvente de la voz suavizada (ataque ~80 ms, suelta ~450 ms) para bajar el ambiente sin que "respire"
+e = np.abs(v); hop = 441; m = len(e) // hop; ef = e[:m * hop].reshape(m, hop).max(1)
+sm = np.zeros(m); k = 0.0
+for i in range(m):
+    k = k + (ef[i] - k) * (0.45 if ef[i] > k else 0.035); sm[i] = k
+duck = 1 - 0.45 * np.clip(sm / (np.percentile(ef, 90) + 1e-9), 0, 1)
+duck = np.repeat(duck, hop); duck = np.pad(duck, (0, N - len(duck)), mode="edge")[:N]
+BED_DB = -17 if SUAVE else -14                                                 # ambiente bajo la voz; en terror un poco más presente
+bed = mus * vr * 10 ** (BED_DB / 20) * duck * dip
+ir_t = np.arange(int(1.8 * SR)) / SR; ir = rng.normal(0, 1, len(ir_t)) * np.exp(-ir_t * 3.5); ir = lp(ir, 5000); ir /= np.abs(ir).sum() / 30
+fx = out + fftconvolve(rev, ir)[:N] * 0.25
+pk = np.percentile(np.abs(fx[np.abs(fx) > 1e-4]), 99.9) if np.any(np.abs(fx) > 1e-4) else 1.0
+fx = fx / (pk + 1e-9) * np.abs(v).max() * 0.85
+fx = np.where(np.abs(fx) > 0.6, np.sign(fx) * (0.6 + 0.4 * np.tanh((np.abs(fx) - 0.6) / 0.4)), fx)   # limita solo los picos
+fx *= 1 - 0.3 * np.clip((1 - duck) / 0.45, 0, 1)                    # efectos un poco más bajos mientras habla
+final = v + bed + fx
 final /= np.abs(final).max() / 0.95
-wavfile.write(f"{B}/mix.wav", SR, (final * 32767).astype(np.int16)); print(PART, "mix ok")
+wavfile.write(f"{B}/mix.wav", SR, (final * 32767).astype(np.int16)); print(PART, "mix ok", PERFIL)

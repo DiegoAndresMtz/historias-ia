@@ -3,7 +3,8 @@
 # más comentados de TikTok (después del trend «100 hombres vs. 1 gorila»); cada video cierra pidiendo un número en comentarios.
 # Se copia la FÓRMULA (pregunta → mitos → línea de tiempo segundo a segundo → caso real → «comenta tu número»), no un video de otro creador.
 # Un solo video, sin partes. Sin sustos. Voces: N narrador.
-STYLE = "3d"          # mezcla fuerte con sonidos reales
+STYLE = "3d"
+PERFIL = "espacio"   # sonido real acorde al contenido (engine/sonidos.py)          # mezcla fuerte con sonidos reales
 TITLE = ("¿Cuánto aguantarías en el espacio sin traje?", "")
 
 PARTS = {
@@ -25,18 +26,18 @@ KEY = {"espacio", "segundos", "explotas", "elástica", "hinchas", "revientas", "
        "nasa", "sesenta", "cinco", "desmayó", "doce", "quince", "sobrevivió", "minuto", "sangre", "noventa", "dos", "minutos", "rescate", "comenta", "número"}
 ENDCARD = {1: ("¿CUÁNTOS SEGUNDOS?", "", "", "COMENTA TU NÚMERO · SÍGUEME")}
 CUES = {
- "e01": [("espacio", "r:ghostly-whoosh-passing-2623", 0.8), ("explotas", "r:hard-horror-hit-drum-565", 0.8)],
- "e02": [("hinchas", "r:cinematic-suspense-swell-786", 0.6), ("revientas", "pop", 0.7)],
- "e03": [("congelas", "r:soft-horror-hit-drum-564", 0.6)],
- "e04": [("respiración", "r:human-single-heart-beat-490", 0.8), ("pulmones", "r:hard-horror-hit-drum-565", 0.8), ("soltarlo", "whoosh", 0.6)],
- "e05": [("hervir", "burbujas", 0.8)],
- "e06": [("NASA", "r:horror-radio-signal-transmission-2564", 0.4), ("hirviendo", "burbujas", 0.6)],
- "e07": [("desmayó", "r:deep-heartbeat-impact-498", 0.9), ("sobrevivió", "r:horror-movie-transition-2906", 0.6)],
- "e08": [("sangre", "r:cinematic-heartbeat-ambience-497", 0.6)],
- "e09": [("noventa", "r:soft-horror-hit-drum-564", 0.6), ("murieron", "r:suspense-mystery-bass-685", 0.7)],
- "e10": [("quince", "ping", 0.5), ("dos", "ping", 0.5)],
+ "e01": [("espacio", "r:sci_whoosh", 0.8), ("explotas", "r:impacto_espacio", 0.8)],
+ "e02": [("hinchas", "r:sci_swell", 0.6), ("revientas", "r:pop", 0.6)],
+ "e03": [("congelas", "r:sci_swell", 0.5)],
+ "e04": [("respiración", "r:respirador", 0.8), ("pulmones", "r:tambor_scifi", 0.8), ("soltarlo", "r:sci_paso", 0.6)],
+ "e05": [("hervir", "r:burbujas", 0.7)],
+ "e06": [("NASA", "r:radio_astronauta", 0.7), ("hirviendo", "r:burbujas", 0.5)],
+ "e07": [("desmayó", "r:latido", 0.9), ("sobrevivió", "r:respirador", 0.6)],
+ "e08": [("sangre", "r:latido", 0.6)],
+ "e09": [("noventa", "r:alarma", 0.4), ("murieron", "r:caida_bajo", 0.7)],
+ "e10": [("quince", "r:bloop", 0.5), ("dos", "r:bloop", 0.5)],
 }
-MUSIC = {1: [("e01", "beat2"), ("e04", "amb:dark-cinematic-room-tone-3081"), ("e06", "beat2"), ("e09", "amb:cinematic-suspense-ambience-2510"), ("e11", "beat2")]}
+MUSIC = {1: [("e01", None), ("e04", "amb:respirador"), ("e05", None), ("e06", "amb:radio_astronauta"), ("e07", None)]}
 FUENTES = """
 - No explotas; la piel elástica aguanta aunque el cuerpo se hincha; no te congelas de inmediato (el vacío casi no conduce el calor);
   no aguantar la respiración porque el aire que se expande rompe los pulmones; inconsciencia en 10–15 s (Stefaan de Mey, ESA, en Space.com:

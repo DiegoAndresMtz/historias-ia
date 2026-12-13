@@ -4,6 +4,7 @@
 # Cuenta regresiva 5→1, el más fuerte al final, una animación distinta por dato. Sin screamer: el remate es un «pasa mientras duermes».
 # Voces: N narrador. Paleta azul profundo / cian bioluminiscente (kit nuevo remo/src/deep.tsx).
 STYLE = "3d"
+PERFIL = "oceano"   # sonido real acorde al contenido (engine/sonidos.py)
 TITLE = ("5 datos del océano que no te van a dejar dormir", "")
 
 PARTS = {
@@ -22,16 +23,15 @@ KEY = {"cinco", "cuatro", "tres", "dos", "uno", "noches", "cuarta", "oscuridad",
        "colombia", "calamar", "colosal", "ojos", "balón", "vivo", "miles", "millones", "criaturas", "superficie", "amanecer", "migración", "duermes", "comenta", "número"}
 ENDCARD = {1: ("¿CUÁL TE DIO MÁS MIEDO?", "", "", "COMENTA EL NÚMERO · SÍGUEME")}
 CUES = {
- "o01": [("océano", "r:ghostly-whoosh-passing-2623", 0.7), ("noches", "r:deep-dark-horror-drum-557", 0.8)],
- "o02": [("cinco", "r:horror-movie-transition-2906", 0.7), ("mapeada", "sonar", 0.7), ("oscuridad", "r:suspense-mystery-bass-685", 0.7)],
- "o03": [("cuatro", "r:horror-movie-transition-2906", 0.7), ("presión", "r:knocking-sub-bass-2300", 0.8), ("Everest", "r:hard-horror-hit-drum-565", 0.8)],
- "o04": [("tres", "r:horror-movie-transition-2906", 0.7), ("tiburón", "r:terror-sweep-of-darkness-2630", 0.6), ("país", "r:soft-horror-hit-drum-564", 0.7)],
- "o05": [("dos", "r:horror-movie-transition-2906", 0.7), ("ojos", "r:deep-heartbeat-impact-498", 0.9), ("vivo", "sonar", 0.5)],
- "o06": [("uno", "r:horror-movie-transition-2906", 0.8), ("criaturas", "r:cinematic-suspense-swell-786", 0.7)],
- "o07": [("oscuridad", "r:soft-horror-hit-drum-564", 0.6), ("duermes", "r:deep-dark-horror-drum-557", 0.9)],
+ "o01": [("océano", "r:zambullida", 0.8), ("noches", "r:ballena", 0.7)],
+ "o02": [("cinco", "r:burbujas", 0.6), ("mapeada", "sonar", 0.6), ("oscuridad", "r:caida_bajo", 0.7)],
+ "o03": [("cuatro", "r:burbujas", 0.6), ("presión", "r:transmisor_agua", 0.6), ("Everest", "r:suspenso_golpe", 0.8)],
+ "o04": [("tres", "r:burbujas", 0.6), ("tiburón", "r:ballena2", 0.6), ("país", "r:aterriza", 0.6)],
+ "o05": [("dos", "r:burbujas", 0.6), ("ojos", "r:suspenso_golpe", 0.9), ("vivo", "sonar", 0.5)],
+ "o06": [("uno", "r:zambullida", 0.7), ("criaturas", "r:ballena", 0.7)],
+ "o07": [("oscuridad", "r:caida_bajo", 0.6), ("duermes", "r:ballena2", 0.6)],
 }
-MUSIC = {1: [("o01", "amb:dark-cinematic-room-tone-3081"), ("o02", "amb:creepy-tomb-ambience-2500"), ("o04", "amb:dark-cinematic-room-tone-3081"),
-             ("o06", "amb:horror-ambience-2482"), ("o08", "beat2")]}
+MUSIC = {1: [("o01", None), ("o06", "amb:burbujas")]}
 SILENCE = {1: [("o05", "ojos", 0.7)]}
 FUENTES = """
 - 5: 27,3 % del fondo marino mapeado en alta resolución (Seabed 2030 / Nippon Foundation-GEBCO, jun-2025) → «una cuarta parte».

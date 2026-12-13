@@ -154,6 +154,20 @@ Sigue usando el 2D (1d) en la rutina diaria hasta que Diego apruebe el 3D. Pilot
 - Susto: `Screamer` (cara real facecap, ojos negros, luz roja de abajo) + SILENCE en el guion (1 s de silencio total antes).
 - Escenarios: cajas + modelos Quaternius (CC0) con `Prop h={altura en metros}`. Luz cálida de lámpara + luna azul; si sale oscuro, sube luces (no la exposición).
 - Render: `GL=swangle bash engine/remo_render.sh <slug> <parte> <salida>` (~25-35 min por parte de 60 s). Revisa 10-15 cuadros con `npx remotion still ... --gl=swangle` antes.
+## SONIDO ACORDE AL CONTENIDO (desde 13-dic — OBLIGATORIO, reemplaza lo de música de abajo)
+Diego: «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido». Por eso:
+- **Prohibida la música sintetizada** (`beat`, `beat2`, `cajita`, `tense`, `dark`, `piano`, `warm`): sfx.py ya la ignora. Nada de zumbidos ni bajos inventados de fondo.
+- Cada guion declara `PERFIL = "<perfil>"` según DÓNDE pasa / DE QUÉ trata el video. Ver la lista con `python3 engine/sonidos.py --perfiles`:
+  selva_pelea, selva, espacio, oceano, playa, pueblo_noche, casa_noche, finca, lluvia, tormenta, cueva, ciudad, centro_comercial, metro, estadio, fiesta, datos.
+  El perfil pone la cama de ambiente REAL y continua (selva con aves, bajo el agua, nave espacial, noche de pueblo con perros lejos…), el sonido de entrada y la transición.
+  Si ningún perfil encaja, agrega uno nuevo en engine/sonidos.py con sonidos del repo GFXER/sfx-library (lista completa: `git ls-tree` del repo) y súmalo al catálogo.
+- CUES: cada cosa que SE VE o SE NOMBRA suena con su sonido real del catálogo `r:<clave>`: golpe → `r:punetazo`/`r:golpe_cuerpo`, cae → `r:caida_arena`,
+  ballena/criatura marina → `r:ballena`, astronauta/NASA → `r:radio_astronauta`, respirar → `r:respirador`, puerta → `r:puerta_chirrido`/`r:portazo`, perro → `r:perro`,
+  multitud celebra → `r:ovacion`, trueno → `r:trueno`… (la «paleta» de cada perfil sugiere cuáles). No pongas golpes de tambor de terror en videos que no son de terror.
+- MUSIC solo para capas EXTRA grabadas en un tramo: `("escena", "amb:<clave>+<clave>")` (ej. multitud que entra en la ronda 4). `("escena", None)` cierra la capa.
+- La mezcla nueva deja el ambiente fijo unos 14–17 dB bajo la voz (baja suave cuando hablan, sin "respirar") y los golpes con límite de picos.
+- Revisa con `python3 engine/sonidos.py --perfiles` que el perfil elegido corresponde al lugar del video.
+
 ## Sonidos reales (desde 2-dic)
 `engine/get_sfx.sh` baja ~32 sonidos grabados (Mixkit, licencia libre para videos; y CC0) del repo GFXER/sfx-library. En el guion:
 CUES `("palabra", "r:monsters-scream-1958", 1.0)`; MUSIC `("escena", "amb:horror-ambience-2482+night-crickets-near-the-swamp-1782")`; SILENCE `{parte: [("escena", "palabra", segundos)]}`.
@@ -271,7 +285,7 @@ Cada día van 3 videos DISTINTOS e independientes (cada uno se entiende solo, 40
 1. **PREGUNTA GANCHO** (1.ª franja: 12:30 / fin de semana 11:00): «¿Cuántos…?», «¿Quién gana…?», «¿Qué pasaría si…?», «¿Cuánto sobrevivirías…?», «¿Qué es más peligroso…?».
    Busca qué debates/preguntas están virales esta semana en TikTok. Datos REALES verificados en la web (anota FUENTES en el guion; nunca inventes cifras).
    Visual explicador (kit `remo/src/info.tsx`, ejemplo `stories/gorila` + `remo/src/stories/gorila.tsx`): rondas, medidores, tarjetas de datos con barras,
-   multitudes, comparaciones de tamaño, giro final y cierre que pide un número/opinión en comentarios. Música `beat`/`beat2`. Sin sustos.
+   multitudes, comparaciones de tamaño, giro final y cierre que pide un número/opinión en comentarios. Sonido: PERFIL del tema (ver «SONIDO ACORDE AL CONTENIDO»). Sin sustos.
 2. **DATOS DE MIEDO** (2.ª franja: 7:00 p. m.): «5 datos que no te van a dejar dormir», «cosas que pasan en tu cuerpo mientras duermes», «lugares donde no puedes entrar»,
    «sonidos inexplicables grabados», «animales que…». Solo datos REALES verificados (FUENTES en el guion). Cuenta regresiva 5→1 con el más fuerte al final,
    una ilustración/animación distinta por dato. Ambiente inquietante, sin screamer (o uno muy distinto a los ya usados).
@@ -301,5 +315,5 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
   Chair, Mecedora (`carmen`, `rock`), Sala (`light` bombillo/velitas, `out` velas apagadas), Shadows (sombras en la pared desde las velitas), Pesebre de musgo, Calle (pueblo de noche,
   `who` 1–2 siluetas que entran), LuciaFace (`proud/count/shock/happy/worried`, `wave`), CarmenFace (`look`), Retrato (foto con moño de luto), BigNum, HeadCount. `Focus` (en novena.tsx)
   centra el punto del zoom sin dejar bordes vacíos.
-- Sonidos sintetizados nuevos en sfx.py: "burbujas" (saliva que hierve), "sonar", "maracas", "pandereta", "mecedora", "soplo" (velas que se apagan). Música nueva: "cajita" (caja de música navideña que se desafina).
+- Sonidos sintetizados nuevos en sfx.py: "burbujas" (saliva que hierve), "sonar", "maracas", "pandereta", "mecedora", "soplo" (velas que se apagan). (La música "cajita" quedó retirada el 13-dic: nada de música sintetizada.)
 - Formato narrativo nuevo usado: «En este pueblo…» (#inthistown, trend de TikTok desde mediados de nov-2026): una costumbre extraña en la primera frase, tercera persona, sin lista de reglas.

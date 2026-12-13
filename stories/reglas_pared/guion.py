@@ -10,6 +10,7 @@
 # desde la pared: eres tú. Pero él ya leyó la regla número uno.
 # Voces: N narrador, B la cosa imitando a tu mamá (desde la pared), V doña Inés, L las voces de los encerrados (susurro).
 STYLE = "3d"          # mezcla de sonido fuerte (efectos reales)
+PERFIL = "casa_noche"   # sonido real acorde al contenido (engine/sonidos.py)
 TITLE = ("Las reglas del cuarto escondido", "")
 
 PARTS = {
