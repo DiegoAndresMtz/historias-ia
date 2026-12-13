@@ -283,3 +283,10 @@ Cada día van 3 videos DISTINTOS e independientes (cada uno se entiende solo, 40
 - **CATALOGO.md** manda: léelo antes de escribir y agrega una fila por video al terminar. Si una idea choca con algo de los últimos 14 días, cámbiala.
 - YouTube: un Short al día a las 9:45 p. m.: el video del día con mejor gancho (rota: pregunta / datos / historia).
 - Textos del post: gancho + pregunta para comentar + 5 hashtags acordes (no siempre los mismos: #datoscuriosos #sabiasque #preguntas #terror #historiasdeterror…).
+
+### Peleas y acción (desde 12-dic)
+Para cualquier pelea, persecución o "X contra Y" usa `remo/src/fighters.tsx`, no los muñecos viejos de info.tsx:
+`Human` (poses run/punch/grab/hang/fly/dizzy/limp/cheer/brace…) y `Gorilla` (idle/beat/swipe/slam/charge/roar/struggle/tired…),
+`flight()` para gente que sale volando con giro, caída y rebote, y los efectos Burst («¡PAM!»), Smear (estela del manotazo),
+Shock (onda al golpear el piso), Speed, Dust y Stars. Coreografía siempre con causa → impacto → reacción, sincronizada con la palabra del guion,
+y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo completo: stories/gorila.tsx.
