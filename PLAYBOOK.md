@@ -263,3 +263,23 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   En reglas_pared.tsx: Cam (zoom que además SUBE el punto a la altura `to` para que los subtítulos no lo tapen), Down, Mirilla (ojo de pez con doña Inés), Tapia (desde adentro, el cemento sube), Letrero («SE ARRIENDA · BARATO»).
 - Banco de historias: 15. «Encontré un cuarto escondido detrás de la pared» (puertas secretas detrás del clóset, 6,9 M+ vistas) + alguien vive en tus paredes + mimic de la mamá + reglas → HECHA 12-dic:
   reglas_pared (para el 14-dic; las reglas las escribió doña Inés, la dueña: regla 5 «él se calma cuando tiene un inquilino nuevo»). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.
+
+## 1g. MEZCLA DIARIA DE FORMATOS (desde 12-dic) — REEMPLAZA «una historia en 3 partes» y el formato fijo de reglas (1f queda solo como UNA opción más)
+Diego (12-dic): «Siempre son las mismas historias de reglas… falta originalidad. Siempre tienes que estar innovando… pueden ser datos curiosos de miedo también
+o preguntas que tengan gancho como cuántos humanos tienen que ser para ganarle a un gorila, cosas así que enganchen».
+Cada día van 3 videos DISTINTOS e independientes (cada uno se entiende solo, 40–75 s), uno por franja:
+1. **PREGUNTA GANCHO** (1.ª franja: 12:30 / fin de semana 11:00): «¿Cuántos…?», «¿Quién gana…?», «¿Qué pasaría si…?», «¿Cuánto sobrevivirías…?», «¿Qué es más peligroso…?».
+   Busca qué debates/preguntas están virales esta semana en TikTok. Datos REALES verificados en la web (anota FUENTES en el guion; nunca inventes cifras).
+   Visual explicador (kit `remo/src/info.tsx`, ejemplo `stories/gorila` + `remo/src/stories/gorila.tsx`): rondas, medidores, tarjetas de datos con barras,
+   multitudes, comparaciones de tamaño, giro final y cierre que pide un número/opinión en comentarios. Música `beat`/`beat2`. Sin sustos.
+2. **DATOS DE MIEDO** (2.ª franja: 7:00 p. m.): «5 datos que no te van a dejar dormir», «cosas que pasan en tu cuerpo mientras duermes», «lugares donde no puedes entrar»,
+   «sonidos inexplicables grabados», «animales que…». Solo datos REALES verificados (FUENTES en el guion). Cuenta regresiva 5→1 con el más fuerte al final,
+   una ilustración/animación distinta por dato. Ambiente inquietante, sin screamer (o uno muy distinto a los ya usados).
+3. **HISTORIA DE TERROR** (3.ª franja: 9:30 p. m.): UNA historia corta y completa (60–90 s, final cerrado), cada día con un FORMATO NARRATIVO distinto
+   (chat de WhatsApp, nota de voz, cámara de seguridad, diario/carta encontrada, llamada a las 3 a. m., leyenda colombiana contada por un abuelo, confesión,
+   transmisión en vivo, anuncio de clasificados, POV, reglas — este último máximo 1 vez cada 2 semanas). Personajes, monstruo, escenario y paleta NUEVOS
+   (dibújalos nuevos en flat.tsx o en un kit nuevo; NO reutilices la cara `Young` ni el abuelo-cosa). El susto, si hay, debe ser de un tipo nuevo
+   (algo que aparece en el fondo sin avisar, un silencio y un detalle mal, un objeto que se mueve, una voz que no cuadra, un final con giro sin grito…).
+- **CATALOGO.md** manda: léelo antes de escribir y agrega una fila por video al terminar. Si una idea choca con algo de los últimos 14 días, cámbiala.
+- YouTube: un Short al día a las 9:45 p. m.: el video del día con mejor gancho (rota: pregunta / datos / historia).
+- Textos del post: gancho + pregunta para comentar + 5 hashtags acordes (no siempre los mismos: #datoscuriosos #sabiasque #preguntas #terror #historiasdeterror…).

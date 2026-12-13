@@ -364,6 +364,18 @@ for (a, kind), (b, _) in zip(bounds, bounds[1:]):
             reps = int(np.ceil((ib - ia) / len(x))) + 1; seg = np.tile(x, reps)[:ib - ia]
             mus[ia:ib] += seg * fade
         continue
+    if kind in ("beat", "beat2"):   # pulso de curiosidad (formatos de preguntas y datos): bombo, caja, hi-hat y bajo en menor
+        bpm = 112 if kind == "beat" else 96; bt = a; i = 0; sp = 60 / bpm / 2; seg = np.zeros(N)
+        BASS = [55.0, 55.0, 65.4, 49.0] if kind == "beat" else [46.25, 46.25, 55.0, 41.2]
+        while bt < b - 0.2:
+            if i % 2 == 0:
+                tt = T(0.28); put(seg, np.sin(2 * np.pi * (48 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9) * 0.9, bt)
+                f0 = BASS[(i // 8) % 4]; tt = T(sp * 1.9); put(seg, np.tanh(2 * np.sin(2 * np.pi * f0 * tt)) * np.exp(-tt * 2.5) * 0.35, bt)
+            if i % 4 == 2: put(seg, bp(rng.normal(0, 1, int(0.16 * SR)), 900, 5000) * np.exp(-T(0.16) * 22) * 0.45, bt)
+            put(seg, bp(rng.normal(0, 1, int(0.05 * SR)), 6000, 11000) * np.exp(-T(0.05) * 60) * (0.22 if i % 2 else 0.12), bt)
+            bt += sp; i += 1
+        seg[ia:ib] *= fade; seg[:ia] = 0; seg[ib:] = 0; mus += seg * 0.16
+        continue
     if kind in ("dark", "tense"):
         mus[ia:ib] += drone[ia:ib] * (0.09 if kind == "dark" else 0.07) * fade
     if kind == "tense":
