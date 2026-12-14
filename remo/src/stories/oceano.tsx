@@ -13,10 +13,10 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * clamp(k);
 const V: React.FC<{children: any}> = ({children}) => <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>{children}</svg>;
 
 // gancho: bajamos al agua oscura; algo enorme pasa por debajo
-const o01: S = ({t, w}) => { const d = ramp(t, 0.3, 5.0);
+const o01: S = ({t, w}) => { const d = ramp(t, -1.5, 5.0);
   return (<><Cam t={t} t0={0} d={6} z0={1.0} z1={1.12} cy={900}><V><Water t={t} depth={d} rays={1 - d} />
-    <g opacity={0.85 * ramp(t, 3.2, 1)}><g style={{filter: 'brightness(0.15)'}}><GShark t={t} x={lerp(1500, -500, (t - 3.2) / 3)} y={1250} s={1.6} flip /></g></g></V></Cam>
-    <Banner t={t} t0={0.3} big="5 DATOS" small="DEL OCÉANO QUE NO TE DEJAN DORMIR" y={260} col="#0b6e83" />
+    <g opacity={0.85}><g style={{filter: 'brightness(0.15)'}}><GShark t={t} x={lerp(1300, -500, t / 5)} y={1250} s={1.6} flip /></g></g></V></Cam>
+    <Banner t={t} t0={-1} big="3 DATOS" small="DEL OCÉANO QUE NO TE DEJAN DORMIR" y={260} col="#0b6e83" />
     <Tag t={t} t0={w('noches') - 0.15} x={540} y={760} txt="EL #1 PASA CADA NOCHE" col="#3ff2e1" fs={58} /></>);
 };
 // #5 solo una cuarta parte del fondo está mapeada
@@ -34,7 +34,7 @@ const o02: S = ({t, w}) => { const t0 = L('o02').start; const rev = ramp(t, w('m
 // #4 la fosa más honda: presión x1000 y el Everest adentro
 const o03: S = ({t, w}) => { const t0 = L('o03').start; const k = ramp(t, t0 + 0.6, w('kilómetros') - t0);
   return (<><V><Trench t={t} k={k} everest={ramp(t, w('Everest') - 0.2, 0.9)} press={ramp(t, w('presión') - 0.1, 0.4) * (1 - ramp(t, w('Everest') - 0.3, 0.4))} /></V>
-    <Rank t={t} t0={t0} n={4} />
+    <Rank t={t} t0={t0} n={3} />
     <Tag t={t} t0={w('once') - 0.1} x={250} y={690} txt="10.935 m" bg="#ffd23f" col="#05080f" fs={60} />
     <Tag t={t} t0={w('mil') - 0.1} x={250} y={800} txt="PRESIÓN x1.000" col="#ff6b6b" fs={54} /></>);
 };
@@ -79,11 +79,11 @@ const o07: S = ({t, w}) => { const t0 = L('o07').start; const k = 1 - ramp(t, t0
     </g>}</V>
     <Tag t={t} t0={w('migración') - 0.1} x={540} y={1260} txt="LA MIGRACIÓN MÁS GRANDE DEL PLANETA" col="#ffd23f" fs={44} /></>);
 };
-const o08: S = ({t, w}) => { const t0 = L('o08').start; const icons = ['🗺️', '🏔️', '🦈', '👁️', '✨'];
+const o08: S = ({t, w}) => { const t0 = L('o08').start; const icons = ['🏔️', '👁️', '✨'];
   return (<AbsoluteFill><V><Water t={t} depth={0.9} rays={0} /><Swarm t={t} k={0.5} n={120} /></V>
     <Banner t={t} t0={t0} big="¿CUÁL TE DIO MÁS MIEDO?" y={230} col="#0b6e83" />
     <div style={{position: 'absolute', top: 520, width: 1080, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 26}}>
-      {[5, 4, 3, 2, 1].map((n, i) => { const a = ramp(t, t0 + 0.3 + i * 0.15, 0.3);
+      {[3, 2, 1].map((n, i) => { const a = ramp(t, t0 + 0.3 + i * 0.15, 0.3);
         return <div key={n} style={{width: 280, height: 250, borderRadius: 32, background: 'rgba(5,8,15,.85)', border: `7px solid ${n === 1 ? '#ff6b6b' : '#3ff2e1'}`,
           opacity: a, transform: `scale(${0.7 + 0.3 * a})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
           <div style={{fontSize: 100}}>{icons[i]}</div>

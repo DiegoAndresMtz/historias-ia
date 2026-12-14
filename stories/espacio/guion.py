@@ -9,17 +9,12 @@ TITLE = ("¿Cuánto aguantarías en el espacio sin traje?", "")
 
 PARTS = {
 1: [
- ("e01", "N", "Si te sacan al espacio sin traje, ¿cuántos segundos aguantarías? Primero lo primero: no explotas.", 0.4),
- ("e02", "N", "Tu piel es tan elástica que aguanta. Te hinchas, sí... pero no revientas como en las películas.", 0.4),
- ("e03", "N", "Tampoco te congelas de una: en el vacío casi no hay nada que te robe el calor.", 0.4),
- ("e04", "N", "El error que te mata es otro: aguantar la respiración. El aire se expande y te puede romper los pulmones. Hay que soltarlo.", 0.5),
- ("e05", "N", "Segundos después, la saliva de tu lengua empieza a hervir.", 0.4),
- ("e06", "N", "Esto le pasó de verdad a un técnico de la NASA en mil novecientos sesenta y cinco, dentro de una cámara de vacío. Lo último que recordó fue eso: la saliva hirviendo.", 0.4),
- ("e07", "N", "Se desmayó entre los doce y los quince segundos. Le volvieron a meter aire... y sobrevivió.", 0.5),
- ("e08", "N", "Al minuto, tu sangre casi deja de circular.", 0.4),
- ("e09", "N", "En pruebas de esa época, perros que estuvieron hasta noventa segundos en el vacío sobrevivieron. Con dos minutos o más, muchos murieron.", 0.5),
- ("e10", "N", "O sea: tienes unos quince segundos para salvarte tú solo... y menos de dos minutos para que alguien te rescate.", 0.6),
- ("e11", "N", "¿Y tú cuántos segundos crees que aguantarías? Comenta tu número. Y sígueme para más preguntas como esta.", 1.6),
+ ("e01", "N", "Si te sacan al espacio sin traje, ¿cuántos segundos aguantarías? No explotas.", 0.2),
+ ("e04", "N", "Lo que te mata es aguantar la respiración: el aire se expande y te puede romper los pulmones. Hay que soltarlo.", 0.3),
+ ("e06", "N", "A un técnico de la NASA le pasó en una cámara de vacío. Lo último que sintió: su saliva hirviendo.", 0.3),
+ ("e07", "N", "Se desmayó entre los doce y los quince segundos. Le volvieron a meter aire... y sobrevivió.", 0.3),
+ ("e10", "N", "Tienes unos quince segundos para salvarte solo, y menos de dos minutos para que te rescaten.", 0.3),
+ ("e11", "N", "¿Y tú cuántos aguantarías? Comenta tu número.", 1.0),
 ],
 }
 KEY = {"espacio", "segundos", "explotas", "elástica", "hinchas", "revientas", "congelas", "calor", "respiración", "pulmones", "saliva", "hervir",
@@ -37,7 +32,7 @@ CUES = {
  "e09": [("noventa", "r:alarma", 0.4), ("murieron", "r:caida_bajo", 0.7)],
  "e10": [("quince", "r:bloop", 0.5), ("dos", "r:bloop", 0.5)],
 }
-MUSIC = {1: [("e01", None), ("e04", "amb:respirador"), ("e05", None), ("e06", "amb:radio_astronauta"), ("e07", None)]}
+MUSIC = {1: [("e01", None), ("e04", "amb:respirador"), ("e06", "amb:radio_astronauta"), ("e07", None)]}
 FUENTES = """
 - No explotas; la piel elástica aguanta aunque el cuerpo se hincha; no te congelas de inmediato (el vacío casi no conduce el calor);
   no aguantar la respiración porque el aire que se expande rompe los pulmones; inconsciencia en 10–15 s (Stefaan de Mey, ESA, en Space.com:

@@ -13,12 +13,12 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * clamp(k);
 const V: React.FC<{children: any}> = ({children}) => <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>{children}</svg>;
 
 // gancho: se abre la escotilla y sales girando; «no explotas»
-const e01: S = ({t, w}) => { const out = ramp(t, 1.0, 3.2);
+const e01: S = ({t, w}) => { const out = ramp(t, -0.6, 3.2);
   const x = lerp(780, 480, out), y = lerp(640, 900, out);
   return (<><Cam t={t} t0={0} d={6} z0={1.12} z1={1.0} cy={800}><V><SpaceBg t={t} />
     <Station t={t} x={600} y={640} s={0.8} open={ramp(t, 0.2, 0.6)} />
     <Floater t={t} x={x} y={y} s={lerp(0.35, 0.95, out)} rot={t * 40} face="shock" /></V></Cam>
-    <Banner t={t} t0={0.4} big="¿CUÁNTOS SEGUNDOS?" y={180} col="#5a2a86" />
+    <Banner t={t} t0={-1} big="¿CUÁNTOS SEGUNDOS?" y={180} col="#5a2a86" />
     <Stamp t={t} t0={w('explotas') - 0.05} x={540} y={1300} txt="NO EXPLOTAS" ok /></>);
 };
 // te hinchas, pero la piel aguanta

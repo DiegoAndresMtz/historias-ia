@@ -37,7 +37,8 @@ const Room: React.FC<{t: number; light?: number; out?: number; who?: number[]; c
   </Sala>);
 
 // gancho: alguien entra por la puerta abierta
-const n01: S = ({t}) => (<Cam t={t} t0={0} d={4.5} z0={1.0} z1={1.25} cy={1150}><V><Calle t={t} who={1} k={ramp(t, 0.4, 3.6)} /></V></Cam>);
+const n01: S = ({t}) => (<><Cam t={t} t0={0} d={4.5} z0={1.0} z1={1.25} cy={1150}><V><Calle t={t} who={1} k={ramp(t, -0.6, 3.6)} /></V></Cam>
+  <Banner t={t} t0={-1} big="SIEMPRE LLEGA UNO DE MÁS" small="NO LO SALUDES" y={200} col="#7a3b12" /></>);
 const n02: S = ({t, w}) => { const t0 = L('n02').start;
   return (<Cam t={t} t0={w('saluda') - 0.5} d={3} z0={1.0} z1={1.7} cx={225} cy={820}><V><Room t={t} rock={0} /></V></Cam>);
 };

@@ -4,19 +4,19 @@
 # Cuenta regresiva 5→1, el más fuerte al final, una animación distinta por dato. Sin screamer: el remate es un «pasa mientras duermes».
 # Voces: N narrador. Paleta azul profundo / cian bioluminiscente (kit nuevo remo/src/deep.tsx).
 STYLE = "3d"
-PERFIL = "oceano"   # sonido real acorde al contenido (engine/sonidos.py)
+PERFIL = "oceano"
+SNR_VOZ = 17   # el ambiente bajo el agua tapa más la voz
+SNR_FX = 7     # ballenas y burbujas son largas: más abajo de la voz
 TITLE = ("5 datos del océano que no te van a dejar dormir", "")
 
 PARTS = {
 1: [
- ("o01", "N", "Cinco datos del océano que no te van a dejar dormir. Y el número uno pasa todas las noches.", 0.4),
- ("o02", "N", "Número cinco: solo una cuarta parte del fondo del mar está mapeada en detalle. El resto es oscuridad que nadie ha visto de cerca.", 0.5),
- ("o03", "N", "Número cuatro: en el punto más hondo, casi a once kilómetros, la presión es más de mil veces la de la superficie. Ahí cabe el Everest completo... y le sobran dos kilómetros de agua encima.", 0.5),
- ("o04", "N", "Número tres: en el Ártico nada un tiburón que puede vivir unos cuatrocientos años. Uno de los que estudiaron ya nadaba cuando Colombia ni siquiera existía como país.", 0.5),
- ("o05", "N", "Número dos: el calamar colosal tiene los ojos más grandes del reino animal: más grandes que un balón de fútbol. Y apenas en dos mil veinticinco lo grabaron vivo por primera vez.", 0.6),
- ("o06", "N", "Y el número uno: cada noche, cuando oscurece, miles de millones de criaturas suben desde las profundidades hacia la superficie.", 0.4),
- ("o07", "N", "Y antes del amanecer, vuelven a bajar a la oscuridad. Es la migración más grande del planeta... y pasa mientras tú duermes.", 0.7),
- ("o08", "N", "¿Cuál de los cinco te dio más miedo? Comenta el número. Y sígueme para más datos que no te dejan dormir.", 1.6),
+ ("o01", "N", "Tres datos del océano que no te van a dejar dormir. Y el número uno pasa todas las noches.", 0.2),
+ ("o03", "N", "Número tres: a casi once kilómetros de profundidad, la presión es más de mil veces la de arriba. Ahí cabe el Everest.", 0.3),
+ ("o05", "N", "Número dos: el calamar colosal tiene ojos más grandes que un balón. Y lo grabaron vivo por primera vez apenas en dos mil veinticinco.", 0.3),
+ ("o06", "N", "Y el número uno: cada noche, miles de millones de criaturas suben desde las profundidades...", 0.1),
+ ("o07", "N", "y al amanecer vuelven a la oscuridad: la migración más grande del planeta, mientras tú duermes.", 0.4),
+ ("o08", "N", "¿Cuál te dio más miedo? Comenta el número.", 1.0),
 ],
 }
 KEY = {"cinco", "cuatro", "tres", "dos", "uno", "noches", "cuarta", "oscuridad", "once", "kilómetros", "mil", "everest", "tiburón", "cuatrocientos",
@@ -24,9 +24,7 @@ KEY = {"cinco", "cuatro", "tres", "dos", "uno", "noches", "cuarta", "oscuridad",
 ENDCARD = {1: ("¿CUÁL TE DIO MÁS MIEDO?", "", "", "COMENTA EL NÚMERO · SÍGUEME")}
 CUES = {
  "o01": [("océano", "r:zambullida", 0.8), ("noches", "r:ballena", 0.7)],
- "o02": [("cinco", "r:burbujas", 0.6), ("mapeada", "sonar", 0.6), ("oscuridad", "r:caida_bajo", 0.7)],
- "o03": [("cuatro", "r:burbujas", 0.6), ("presión", "r:transmisor_agua", 0.6), ("Everest", "r:suspenso_golpe", 0.8)],
- "o04": [("tres", "r:burbujas", 0.6), ("tiburón", "r:ballena2", 0.6), ("país", "r:aterriza", 0.6)],
+ "o03": [("tres", "r:burbujas", 0.6), ("presión", "r:transmisor_agua", 0.6), ("Everest", "r:suspenso_golpe", 0.8)],
  "o05": [("dos", "r:burbujas", 0.6), ("ojos", "r:suspenso_golpe", 0.9), ("vivo", "sonar", 0.5)],
  "o06": [("uno", "r:zambullida", 0.7), ("criaturas", "r:ballena", 0.7)],
  "o07": [("oscuridad", "r:caida_bajo", 0.6), ("duermes", "r:ballena2", 0.6)],
