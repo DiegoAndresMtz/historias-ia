@@ -1,3 +1,15 @@
+# ⚠️ LO QUE DICEN LOS DATOS (13-dic) — MANDA SOBRE TODO LO DEMÁS
+Medido en Buffer (TikTok, 24-nov a 13-dic, ~60 videos): TODOS se quedan en 300–450 vistas. La gente se va a los **6–10 segundos**
+(retención 7–17 % en videos de 45–90 s). TikTok no empuja un video que la gente abandona tan rápido; no es el tema, es la duración y el arranque.
+Lo que mejor retuvo: la PREGUNTA GANCHO del gorila (17 s promedio, 29 %). Las partes 2 y 3 de series y los videos de 80–90 s son los peores.
+Reglas nuevas (Diego 13-dic: «No quiero más videos de reglas. Ya llevamos tiempo y nada que nos hacemos virales»):
+1. **CERO videos de «reglas»** (ni listas de reglas, ni «regla número…», ni reglamentos encontrados). Prohibido para siempre.
+2. **Duración 20–35 s.** Nunca más de 40 s. Nada de partes ni series: cada video se entiende solo y cierra.
+3. **El segundo 0 es el momento más fuerte**: la imagen más impactante y la pregunta/dato en texto grande desde el primer cuadro; nada de introducciones.
+4. **Final que hace repetir**: la última frase conecta con la primera o deja una respuesta que obliga a volver a ver (bucle).
+5. **Doblar lo que funciona**: antes de escribir, mira con list_posts (includeMetrics) el `averageTimeWatched` ÷ duración de los videos de los últimos 7 días
+   y haz más del formato con mejor % de retención; deja de hacer el peor.
+
 # Playbook diario — «Historias varias» (solo terror)
 
 Cuentas: TikTok @historias.varias82 · YouTube «Historias varias» · Instagram historias_varias_ia.
@@ -295,7 +307,7 @@ Cada día van 3 videos DISTINTOS e independientes (cada uno se entiende solo, 40
 2. **DATOS DE MIEDO** (2.ª franja: 7:00 p. m.): «5 datos que no te van a dejar dormir», «cosas que pasan en tu cuerpo mientras duermes», «lugares donde no puedes entrar»,
    «sonidos inexplicables grabados», «animales que…». Solo datos REALES verificados (FUENTES en el guion). Cuenta regresiva 5→1 con el más fuerte al final,
    una ilustración/animación distinta por dato. Ambiente inquietante, sin screamer (o uno muy distinto a los ya usados).
-3. **HISTORIA DE TERROR** (3.ª franja: 9:30 p. m.): UNA historia corta y completa (60–90 s, final cerrado), cada día con un FORMATO NARRATIVO distinto
+3. **HISTORIA DE TERROR** (3.ª franja: 9:30 p. m.): UNA historia corta y completa (20–35 s, final cerrado con giro), cada día con un FORMATO NARRATIVO distinto
    (chat de WhatsApp, nota de voz, cámara de seguridad, diario/carta encontrada, llamada a las 3 a. m., leyenda colombiana contada por un abuelo, confesión,
    transmisión en vivo, anuncio de clasificados, POV, reglas — este último máximo 1 vez cada 2 semanas). Personajes, monstruo, escenario y paleta NUEVOS
    (dibújalos nuevos en flat.tsx o en un kit nuevo; NO reutilices la cara `Young` ni el abuelo-cosa). El susto, si hay, debe ser de un tipo nuevo

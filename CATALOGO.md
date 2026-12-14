@@ -12,6 +12,10 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 | 2026-12-13 | extra | PREGUNTA GANCHO | ¿Cuántos humanos para ganarle a un gorila? (trend 100 men vs 1 gorilla) | explicador de día, selva, colores vivos (info.tsx) | gorila espalda plateada, 100 personitas | sin susto: rondas + medidor + «comenta tu número» |
 | 2026-12-05 → 12-14 | historia diaria | HISTORIA 3 partes «reglas» (1f) | finca, alerta, clínica, duende, escalera, antena, cafetal, Sombrerón, cuenta, pared | vector plano oscuro (flat.tsx) | muchacho Young (misma cara), abuelos, criaturas | cara en primer plano + glitch + grito + flash rojo (MUY repetido) |
 
+## PROHIBIDO PARA SIEMPRE (Diego 13-dic)
+- Cualquier video de «reglas» (listas de reglas, «regla número…», reglamentos). No volver a usarlo nunca.
+- Videos de más de 40 s y series por partes (los datos muestran que la gente se va a los 6–10 s).
+
 ## Ya agotado (no usar en 30 días)
 - Formato «reglas para sobrevivir» con cuenta regresiva (se usó 10 días seguidos).
 - Susto «cara en primer plano + glitch rojo/cian + grito + flash rojo».
