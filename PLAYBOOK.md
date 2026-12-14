@@ -165,6 +165,12 @@ Diego: «hay un sonido de fondo todo raro… que cada sonido de video sea acorde
   ballena/criatura marina → `r:ballena`, astronauta/NASA → `r:radio_astronauta`, respirar → `r:respirador`, puerta → `r:puerta_chirrido`/`r:portazo`, perro → `r:perro`,
   multitud celebra → `r:ovacion`, trueno → `r:trueno`… (la «paleta» de cada perfil sugiere cuáles). No pongas golpes de tambor de terror en videos que no son de terror.
 - MUSIC solo para capas EXTRA grabadas en un tramo: `("escena", "amb:<clave>+<clave>")` (ej. multitud que entra en la ronda 4). `("escena", None)` cierra la capa.
+- **Diseño de sonido escena por escena (Diego 13-dic: «se mejor con los sonidos de golpes del gorila… mejora para cada contexto»)**:
+  antes de mezclar, abre el .tsx del video y haz una lista de cada ACCIÓN que se ve (golpe, caída, puerta, criatura que aparece, cosa que explota, multitud que grita…)
+  con su segundo exacto, y ponle su sonido real con tiempo absoluto: `("@18.82", "r:golpe_silbido", 1.0)`. Mínimo un sonido de acción por escena con movimiento,
+  como en stories/gorila/guion.py. La palabra del narrador sirve para lo que se NOMBRA; el @tiempo para lo que se VE.
+- **El narrador manda**: sfx.py baja automáticamente, en la banda de la voz, el ambiente (14 dB debajo) y los efectos (3 dB debajo, conservando sus graves para que peguen).
+  Al final imprime «voz sobre el fondo… mediana X dB, peor 5 % Y dB»: debe dar mediana ≥ 12 y peor 5 % ≥ 4. Si no, baja ganancias en CUES/MUSIC o sube `SNR_VOZ`/`SNR_FX` en el guion.
 - La mezcla nueva deja el ambiente fijo unos 14–17 dB bajo la voz (baja suave cuando hablan, sin "respirar") y los golpes con límite de picos.
 - Revisa con `python3 engine/sonidos.py --perfiles` que el perfil elegido corresponde al lugar del video.
 

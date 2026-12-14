@@ -449,6 +449,31 @@ pk = np.percentile(np.abs(fx[np.abs(fx) > 1e-4]), 99.9) if np.any(np.abs(fx) > 1
 fx = fx / (pk + 1e-9) * np.abs(v).max() * 0.85
 fx = np.where(np.abs(fx) > 0.6, np.sign(fx) * (0.6 + 0.4 * np.tanh((np.abs(fx) - 0.6) / 0.4)), fx)   # limita solo los picos
 fx *= 1 - 0.3 * np.clip((1 - duck) / 0.45, 0, 1)                    # efectos un poco más bajos mientras habla
-final = v + bed + fx
+# ---------- el narrador SIEMPRE se entiende (Diego 13-dic: «a veces no deja escuchar al narrador») ----------
+# Se separa el fondo (ambiente + efectos) en 3 bandas. En cada ventana de 50 ms donde hay voz, la banda de la voz (250–4000 Hz)
+# del fondo se baja lo necesario para quedar al menos SNR dB debajo de la voz; graves y agudos se bajan menos,
+# así los golpes conservan el "pum" sin tapar las palabras. Fuera de la voz el fondo suena completo.
+SNR = getattr(G, "SNR_VOZ", 14)          # ambiente: siempre muy por debajo de la voz
+SNR_FX = getattr(G, "SNR_FX", 3)         # golpes/efectos: cortos y con fuerza, pero sin pasar por encima de la palabra
+vm = bp(v, 250, 4000)
+H = 2205; M = N // H
+def wr(x): return np.sqrt(np.mean(x[:M * H].reshape(M, H) ** 2, 1)) + 1e-9
+rv = wr(vm)
+habla = rv > np.percentile(rv, 95) * 0.12
+habla = np.convolve(habla.astype(float), np.ones(5), mode="same") > 0      # incluye 100 ms antes y después de cada palabra
+piso = np.percentile(rv[habla], 20) if habla.any() else 1e-3
+def proteger(x, snr, side_mult, keep_low):
+    lo_ = lp(x, 250); hi_ = hp(x, 4000); mid_ = x - lo_ - hi_
+    gm = np.where(habla, np.minimum(1.0, rv.clip(piso) / (wr(mid_) * 10 ** (snr / 20))), 1.0)
+    gm = np.minimum.reduce([np.roll(gm, k) for k in (-2, -1, 0, 1, 2)])     # se adelanta 100 ms
+    sm_ = np.empty(M); k = 1.0
+    for i in range(M):                                                       # suelta lenta (~250 ms), sin bombeo
+        k = gm[i] if gm[i] < k else k + (gm[i] - k) * 0.2; sm_[i] = k
+    g = np.interp(np.arange(N), np.arange(M) * H + H / 2, sm_)
+    return mid_ * g + hi_ * np.minimum(1, g * side_mult) + lo_ * (1 if keep_low else np.minimum(1, g * side_mult))
+bg = proteger(bed, SNR, 2.5, False) + proteger(fx, SNR_FX, 2.0, True)   # los graves de los golpes quedan enteros
+final = v + bg
+rb2 = wr(bp(bg, 250, 4000)); m_ = rv > np.percentile(rv, 95) * 0.3        # ventanas con palabra sonando
+if m_.any(): print(f"voz sobre el fondo (banda de voz, mientras habla): mediana {np.median(20 * np.log10(rv[m_] / rb2[m_])):.1f} dB, peor 5 % {np.percentile(20 * np.log10(rv[m_] / rb2[m_]), 5):.1f} dB")
 final /= np.abs(final).max() / 0.95
 wavfile.write(f"{B}/mix.wav", SR, (final * 32767).astype(np.int16)); print(PART, "mix ok", PERFIL)
