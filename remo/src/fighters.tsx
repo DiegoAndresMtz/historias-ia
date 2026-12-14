@@ -174,3 +174,94 @@ export const flight = (t: number, t0: number, x0: number, y0: number, vx: number
   const bounce = b < 0.35 ? Math.sin(b / 0.35 * Math.PI) * 40 : 0;
   return {x: x1 + bx, y: ground - bounce, spin: 0, landed: true, tl: t0 + tl};
 };
+
+// ================= HIPOPÓTAMO (16-dic) =================
+// De lado mirando a la derecha (face=-1 lo voltea). x,y = punto del piso bajo el cuerpo.
+// open = boca (0 cerrada → 1 bostezo con colmillos), head = cabeza arriba en grados (bostezo/amenaza), pose: idle | charge | wade (medio sumergido)
+export type HipPose = 'idle' | 'charge' | 'wade';
+export const Hippo: React.FC<{t: number; x: number; y: number; s?: number; pose?: HipPose; open?: number; head?: number; face?: 1 | -1; wet?: number}> =
+  ({t, x, y, s = 1, pose = 'idle', open = 0, head = 0, face = 1, wet = 0}) => {
+  const ch = pose === 'charge'; const g = Math.sin(t * (ch ? 16 : 2.2));
+  const bob = ch ? -Math.abs(g) * 16 : g * 3; const ear = Math.sin(t * 7) > 0.92 ? 12 : 0;
+  const blink = ((t * 0.6 + 0.3) % 3.4) < 0.1;
+  const leg = (lx: number, ph: number, back: boolean) => { const a = ch ? Math.sin(t * 16 + ph) * 22 : 0;
+    return <g transform={`rotate(${a} ${lx} -150)`}><path d={`M${lx - 42} -170 L${lx - 40} -8 Q${lx} 8 ${lx + 40} -8 L${lx + 42} -170 Z`} fill={back ? '#6b5a6d' : '#7f6d80'} stroke={OUT} strokeWidth={7} strokeLinejoin="round" />
+      <path d={`M${lx - 26} -6 l0 -14 M${lx} -2 l0 -16 M${lx + 26} -6 l0 -14`} stroke={OUT} strokeWidth={4} /></g>; };
+  const jaw = 34 * open;
+  return (<g transform={`translate(${x},${y}) scale(${face * s},${s})`}>
+    {pose !== 'wade' && <ellipse cx={0} cy={6} rx={330} ry={34} fill="#000" opacity={0.25} />}
+    <g transform={`translate(0,${bob})`}>
+      {leg(-150, 1.2, true)}{leg(150, 0, true)}
+      {/* cuerpo */}
+      <path d="M-300 -230 Q-310 -400 -120 -410 Q60 -420 190 -360 Q250 -320 250 -230 Q250 -130 120 -110 Q-60 -90 -220 -120 Q-300 -150 -300 -230 Z" fill="#8a7689" stroke={OUT} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M-260 -150 Q-60 -100 200 -140 Q180 -112 120 -110 Q-60 -92 -220 -120 Z" fill="#d79ea4" opacity={0.85} />
+      <path d="M-200 -360 Q-60 -400 80 -380" stroke="#a593a4" strokeWidth={18} strokeLinecap="round" fill="none" opacity={0.7} />
+      <path d="M-300 -240 q-26 -10 -34 18" stroke={OUT} strokeWidth={8} fill="none" strokeLinecap="round" />
+      {leg(-90, 2.6, false)}{leg(200, 1.6, false)}
+      {/* cabeza: gira hacia arriba alrededor del cuello */}
+      <g transform={`rotate(${-head} 190 -260)`}>
+        {/* mandíbula de abajo (se abre) */}
+        <g transform={`rotate(${jaw} 200 -205)`}>
+          <path d="M190 -215 L420 -212 Q448 -205 440 -170 Q430 -140 380 -138 L200 -150 Z" fill="#8a7689" stroke={OUT} strokeWidth={7} strokeLinejoin="round" />
+          {open > 0.05 && <path d="M210 -206 L420 -206 Q430 -190 420 -178 L210 -186 Z" fill="#c95b6c" />}
+          {open > 0.05 && <><path d="M398 -208 Q404 -270 386 -300 Q380 -262 372 -208 Z" fill="#f4eedb" stroke={OUT} strokeWidth={4} />
+            <path d="M300 -208 l8 -26 l8 26 Z M340 -208 l8 -22 l8 22 Z" fill="#f4eedb" stroke={OUT} strokeWidth={3} /></>}
+          <ellipse cx={420} cy={-150} rx={12} ry={8} fill="#c98a92" opacity={0.6} />
+        </g>
+        {open > 0.05 && <path d={`M205 -212 L430 -214 L${430 - 30 * open} ${-214 + 120 * open} L205 -190 Z`} fill="#7d1f33" />}
+        {/* cráneo y hocico */}
+        <path d="M150 -330 Q170 -400 235 -395 Q300 -390 330 -350 Q400 -345 445 -300 Q470 -260 450 -222 Q440 -208 420 -210 L200 -212 Q150 -240 150 -330 Z" fill="#8f7b8e" stroke={OUT} strokeWidth={8} strokeLinejoin="round" />
+        <path d="M330 -350 Q400 -345 445 -300 Q470 -260 450 -222" stroke="#a593a4" strokeWidth={10} fill="none" opacity={0.7} />
+        {open > 0.05 && <path d="M260 -214 l8 22 l8 -22 Z M420 -214 Q424 -180 412 -168 Q408 -190 402 -214 Z" fill="#f4eedb" stroke={OUT} strokeWidth={3} />}
+        {/* oreja, ojo, fosas */}
+        <ellipse cx={190 - ear * 0.3} cy={-398 - ear} rx={16} ry={26} transform={`rotate(-20 190 -398)`} fill="#7a687a" stroke={OUT} strokeWidth={6} />
+        <ellipse cx={252} cy={-382} rx={34} ry={24} fill="#8f7b8e" stroke={OUT} strokeWidth={6} />
+        {blink ? <path d="M234 -382 h34" stroke={OUT} strokeWidth={5} /> : <><circle cx={255} cy={-382} r={13} fill="#fff" stroke={OUT} strokeWidth={3} /><circle cx={260} cy={-382} r={7} fill="#2b1a12" /><circle cx={262} cy={-385} r={2.5} fill="#fff" /></>}
+        <path d="M232 -404 q20 -10 42 0" stroke={OUT} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <ellipse cx={415} cy={-318} rx={14} ry={7} fill="#3a2a35" transform="rotate(-25 415 -318)" /><ellipse cx={440} cy={-296} rx={10} ry={5} fill="#3a2a35" transform="rotate(-25 440 -296)" />
+        {[0, 1, 2].map(k => <circle key={k} cx={380 + k * 18} cy={-250 + (k % 2) * 10} r={3} fill="#5a4858" />)}
+      </g>
+    </g>
+    {wet > 0 && <rect x={-420} y={-150 + 150 * (1 - wet)} width={900} height={200} fill="#3d7f8f" opacity={0.92} />}
+  </g>);
+};
+
+// ================= COCODRILO (16-dic) =================
+// De lado mirando a la derecha. open = mandíbula (0..1), pose: idle | lunge (se lanza, cuerpo arriba) | swim (nadando, medio sumergido) | flip (volando patas arriba)
+export type CrocPose = 'idle' | 'lunge' | 'swim' | 'flip';
+export const Croc: React.FC<{t: number; x: number; y: number; s?: number; pose?: CrocPose; open?: number; face?: 1 | -1; rot?: number; water?: number}> =
+  ({t, x, y, s = 1, pose = 'idle', open = 0, face = 1, rot = 0, water = 0}) => {
+  const sway = Math.sin(t * (pose === 'swim' ? 7 : 1.6)) * (pose === 'swim' ? 14 : 6);
+  const blink = ((t * 0.5 + 1.1) % 4) < 0.1; const jaw = 28 * open;
+  const legs = (back: boolean) => { const w = pose === 'swim' ? Math.sin(t * 7 + (back ? 0 : 2)) * 30 : pose === 'lunge' ? -40 : 0;
+    return [back ? -120 : 110].map(lx => <g key={lx} transform={`rotate(${w} ${lx} -60)`}>
+      <path d={`M${lx - 26} -70 Q${lx - 44} -20 ${lx - 60} -6 L${lx - 10} -6 Q${lx + 2} -30 ${lx + 22} -66 Z`} fill={back ? '#4b6430' : '#5c7a3a'} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+      <path d={`M${lx - 60} -6 l-14 6 M${lx - 46} -4 l-8 8 M${lx - 30} -4 l-2 9`} stroke={OUT} strokeWidth={4} /></g>); };
+  const scutes = [...Array(14)].map((_, k) => { const xx = -440 + k * 46; const yy = -88 - Math.sin(Math.min(1, (k + 2) / 10) * Math.PI * 0.5) * 30 + (k > 10 ? 6 : 0);
+    return <path key={k} d={`M${xx} ${yy} l12 -18 l12 18 Z`} fill="#3f5726" stroke={OUT} strokeWidth={3} />; });
+  return (<g transform={`translate(${x},${y}) scale(${face * s},${s}) rotate(${rot} 0 -70)`}>
+    {pose !== 'swim' && pose !== 'flip' && <ellipse cx={0} cy={4} rx={440} ry={22} fill="#000" opacity={0.22} />}
+    {legs(true)}
+    {/* cola */}
+    <path d={`M-150 -110 Q-320 -110 -470 ${-70 + sway} Q-540 ${-55 + sway * 1.3} -600 ${-60 + sway * 1.8} Q-520 ${-35 + sway} -440 -30 Q-300 -20 -150 -30 Z`} fill="#5c7a3a" stroke={OUT} strokeWidth={7} strokeLinejoin="round" />
+    {scutes}
+    {/* cuerpo */}
+    <path d="M-170 -110 Q-40 -140 160 -110 Q200 -80 180 -40 Q40 -14 -170 -30 Z" fill="#5f7e3c" stroke={OUT} strokeWidth={7} strokeLinejoin="round" />
+    <path d="M-160 -40 Q20 -24 176 -48 Q160 -24 40 -18 Q-80 -18 -160 -30 Z" fill="#cfc68a" />
+    {[...Array(6)].map((_, k) => <path key={k} d={`M${-130 + k * 50} -122 q10 -10 20 0`} stroke="#3f5726" strokeWidth={5} fill="none" />)}
+    {legs(false)}
+    {/* mandíbula de abajo */}
+    <g transform={`rotate(${jaw} 180 -64)`}>
+      <path d="M170 -70 L470 -58 Q488 -48 470 -40 L180 -36 Z" fill="#cfc68a" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+      <path d={`M200 -66 ${[...Array(11)].map((_, k) => `l12 -14 l12 14`).join(' ')}`} fill="#f4eedb" stroke={OUT} strokeWidth={2.5} />
+    </g>
+    {open > 0.05 && <path d={`M180 -70 L465 -64 L${465 - 40 * open} ${-64 + 150 * open} L185 -40 Z`} fill="#a83a3a" opacity={0.9} />}
+    {/* cabeza y hocico */}
+    <path d="M150 -116 Q200 -150 250 -128 Q340 -108 470 -96 Q500 -88 496 -70 Q488 -60 470 -62 L170 -68 Z" fill="#628240" stroke={OUT} strokeWidth={7} strokeLinejoin="round" />
+    <path d={`M200 -70 ${[...Array(11)].map(() => `l12 14 l12 -14`).join(' ')}`} fill="#f4eedb" stroke={OUT} strokeWidth={2.5} />
+    <ellipse cx={226} cy={-140} rx={30} ry={18} fill="#628240" stroke={OUT} strokeWidth={6} />
+    {blink ? <path d="M210 -142 h32" stroke={OUT} strokeWidth={5} /> : <><circle cx={228} cy={-142} r={11} fill="#ffd23f" stroke={OUT} strokeWidth={3} /><rect x={226} y={-152} width={4} height={20} rx={2} fill="#111" /></>}
+    <circle cx={478} cy={-96} r={6} fill="#2c3a1a" />
+    {water > 0 && <rect x={-640} y={-150 + 170 * (1 - water)} width={1200} height={240} fill="#3d7f8f" opacity={0.9} />}
+  </g>);
+};

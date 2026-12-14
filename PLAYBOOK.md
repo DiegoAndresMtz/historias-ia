@@ -335,3 +335,14 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
   centra el punto del zoom sin dejar bordes vacíos.
 - Sonidos sintetizados nuevos en sfx.py: "burbujas" (saliva que hierve), "sonar", "maracas", "pandereta", "mecedora", "soplo" (velas que se apagan). (La música "cajita" quedó retirada el 13-dic: nada de música sintetizada.)
 - Formato narrativo nuevo usado: «En este pueblo…» (#inthistown, trend de TikTok desde mediados de nov-2026): una costumbre extraña en la primera frase, tercera persona, sin lista de reglas.
+
+### Kits nuevos (14-dic, para el 16-dic)
+- `remo/src/fighters.tsx`: Hippo (`open` boca con colmillos, `head` levanta la cabeza, pose idle/charge) y Croc (`open`, pose idle/lunge/swim/flip, `rot`).
+- `remo/src/rio.tsx`: River (sabana, `bank`), WaterFront (tapa lo que está en el agua), Splash, RioCol (río Magdalena al atardecer), HippoHead, DangerSign, Seesaw (balanza),
+  VsMeter (medidor ¿quién gana? con nombres), NameTag. Ejemplo: stories/hipo_cocodrilo.tsx.
+- `remo/src/micro.tsx` (datos del cuerpo): Bed, Valentina (`eyes`), Lens (lupa con contenido recortado), SkinTex (poros), DustMite, Demodex, Bacteria, BodyOutline, PoreCut. Ejemplo: stories/bichos_cara.tsx.
+- `remo/src/cabina.tsx` (cámara de cabina en visión nocturna): Cabin (`door`, `girl`, `thing`, `lean`, `look`, `girlLook`, `bright`), Thing, Daniela, Hernando (`real` = colores reales),
+  Hud (REC, hora, `rew`), clockAt, PhoneApp (app inventada «RUEDA»), Mirror. Ejemplo: stories/taxi_camara.tsx.
+- Perfiles de sonido nuevos en engine/sonidos.py: `rio_pelea` (río con aves; bramido, salpicones), `taxi_noche` (lluvia en el pavimento + carros que pasan; puerta de carro, notificación, VHS),
+  `cuarto_micro` (casa de noche + tono de cuarto; bip de microscopio y whoosh).
+- Formato narrativo nuevo usado: «cámara de cabina + avistamiento escondido» (la cosa está desde el cuadro 0 y el final manda a volver al segundo 0).

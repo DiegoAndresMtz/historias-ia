@@ -131,6 +131,23 @@ CAT = {
     "error": "sub_drops/mixkit__wrong-answer-bass-buzzer-948",
     "acierto": "sparkle_playful/pop-win__Pop_Win_1",
     "caida_bajo": "impacts/bass-drop__bass-drop-01",
+    # ---------- río / pelea de animales de agua (16-dic: hipopótamo vs. cocodrilo) ----------
+    "rio_flujo": "ambience/haz_River_Run_Flow.mp3",
+    "rio_aves": "ambience/mixkit__sounds-of-the-river-and-birds-2453",
+    "salpicon": "ambience/haz_Water_Splash_Throw_1.mp3",
+    "salpicon2": "ambience/haz_Water_Splash_Throw_2.mp3",
+    "pez_salpica": "ambience/haz_Fish_Water_Splash_1.mp3",
+    "estela": "ambience/haz_Wake_Splash_Boat.mp3",
+    "bramido": "animals/haz_Cow_Moo_Deep_2.mp3",          # bramido grave (lo más cercano a un hipopótamo en el repo)
+    # ---------- taxi de noche / cámara de cabina (16-dic) ----------
+    "lluvia_pavimento": "ambience/mixkit__light-rain-on-pavement-1251",
+    "carros_pasan": "ambience/haz_Atmos_Traffic_Cars_Passing",
+    "puerta_carro": "impacts/mixkit__car-door-close-3129",
+    "notif_app": "clicks/dream-notification__Dream_Notification_1",
+    "vhs_inicio": "glitch/Downloads_loose__vhs-startup-glitch-sound.mp3",
+    "obturador": "clicks/shutter-click__Camera_Focus_And_Shutter_Click",
+    # ---------- cuarto de noche / microscopio (16-dic: bichos en tu cara) ----------
+    "micro_bip": "clicks/mixkit__water-sci-fi-bleep-902",
 }
 
 # Perfil = cama(s) de ambiente + sonido de entrada (gancho) + transición entre escenas + paleta sugerida para CUES.
@@ -157,6 +174,12 @@ PERFILES = {
     "metro": {"camas": [("metro", 1.0)], "entrada": "suspenso_golpe", "trans": None, "paleta": "gente_grita alarma tunel"},
     "estadio": {"camas": [("estadio", 1.0)], "entrada": "ovacion", "trans": "swoosh", "paleta": "ovacion abucheo gente_grita"},
     "fiesta": {"camas": [("fiesta", 1.0)], "entrada": "pirotecnia", "trans": None, "paleta": "pirotecnia gente_grita"},
+    "rio_pelea": {"camas": [("rio_aves", 1.0), ("rio_flujo", 0.4)], "entrada": "chapuzon", "trans": "swoosh",
+                  "paleta": "chapuzon salpicon salpicon2 pez_salpica estela bramido golpe_cuerpo golpe_seco aterriza caida_bajo"},
+    "taxi_noche": {"camas": [("lluvia_pavimento", 1.0), ("carros_pasan", 0.45)], "entrada": "vhs_inicio", "trans": None,
+                   "paleta": "puerta_carro notif_app tic_tac latido susurros obturador estatica"},
+    "cuarto_micro": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "sci_swell", "trans": "sci_paso",
+                     "paleta": "sci_whoosh micro_bip obturador latido tic_tac burbujas"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 
