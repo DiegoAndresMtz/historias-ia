@@ -6,6 +6,9 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 ## Registro (más nuevo arriba)
 | fecha | franja | formato | tema / título | estilo visual y paleta | personajes / monstruo | tipo de susto o remate |
 |---|---|---|---|---|---|---|
+| 2026-12-17 | 1.ª (12:30) | PREGUNTA GANCHO «¿cuántos…?» (27,6 s) | ¿Cuántas hormigas se necesitan para levantarte? (1.000 ✗ → 10.000 ✗ → 70 kg ÷ ½ g = 140.000 ✓ → 2,5 millones por persona → en Santander nos las comemos) | parque de picnic de día + planeta de noche + cañón del Chicamocha (hormigas.tsx) | Beto (bigote, crespos, camiseta amarilla de rayas verdes, medias con chanclas), hormiga levantadora de pesas, alfombra de hormigas, culona tostada | sin susto: contador, pesa, «al aire», mordisco; «¿cuántas dijiste? comenta tu número» (bucle al cuadro 0) · perfil `parque_hormigas` (nuevo) |
+| 2026-12-17 | 2.ª (7:00 p. m.) | DATOS DE MIEDO (32,3 s) | Los zombis existen: caracol zombi, avispa esmeralda y cucaracha, toxoplasma (ratón sin miedo al gato; 47 % en Colombia) | bosque nocturno verde tóxico/morado, madriguera en corte (zombis.tsx), cuenta #3→#1 | caracol con ojos que laten, pájaro, cucaracha, avispa, larva, ratón, gato naranja | sin screamer: medidor de miedo a 0 y el gato ataca; remate «¿a ti te gustan los gatos?» · perfil `bosque_bichos` (nuevo) |
+| 2026-12-17 | 3.ª (9:30 p. m.) | HISTORIA «calendario de adviento» en primera persona (30,2 s) | La puerta 17: un calendario idéntico a mi edificio; cada chocolate que me como es un vecino menos | cartón navideño vinotinto/verde pino/dorado (adviento.tsx), edificio real en espejo | Mariana (pelo corto rojizo, pecas, saco mostaza con copos; narra ella), señora de chocolate, portero, el niño gigante (ojo y dedos) | sin grito: la pared del cuarto se abre como puertica de cartón y entran dos dedos gigantes; «¡Mamá, este se mueve!»; termina en la imagen del cuadro 0 · perfil `adviento_noche` (nuevo) |
 | 2026-12-16 | 1.ª (12:30) | PREGUNTA GANCHO (29,5 s) | ¿Quién gana: un hipopótamo o un cocodrilo? (mordida → peso/colmillos → choque → giro: 260 hipopótamos en Colombia) | río de sabana de día + río Magdalena al atardecer (rio.tsx), medidor con nombres | Hippo y Croc nuevos (fighters.tsx), cabezas de hipopótamo, letrero ¡PELIGRO! | sin susto: balanza, choque con salpicón, contador 260→1.200, «¿acertaste? comenta qué escogiste» (bucle al cuadro 0) · perfil `rio_pelea` (nuevo) |
 | 2026-12-16 | 2.ª (7:00 p. m.) | DATOS DE MIEDO (29,6 s) | 3 cosas que viven en tu cama y en tu cara (ácaros del polvo, bacterias, Demodex que salen de noche) | cuarto azul noche + microscopio verde/ámbar (micro.tsx), cuenta #3→#1 | Valentina dormida (trenza, piyama lila), ácaro del polvo, Demodex, corte del poro | sin screamer: lupa en la mejilla; remate «y ahora mismo siguen ahí» y ella abre los ojos · perfil `cuarto_micro` (nuevo) |
 | 2026-12-16 | 3.ª (9:30 p. m.) | HISTORIA «cámara de cabina» + avistamiento escondido (26,2 s) | La cámara del taxi: «viaje para dos pasajeros» | visión nocturna verde-gris + REC rojo, retrovisor en colores reales (cabina.tsx) | don Hernando (taxista de bigote y gorra), Daniela (moño, chaqueta de jean), «el que se subió primero» (flaco, cuello doblado contra el techo, sin cara) | sin grito: la cosa está en la silla desde el cuadro 0 casi invisible, retrovisor vacío, realce de imagen, rebobina al segundo 0 («¿lo viste?») · perfil `taxi_noche` (nuevo) |
@@ -16,6 +19,10 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 | 2026-12-05 → 12-14 | historia diaria | HISTORIA 3 partes «reglas» (1f) | finca, alerta, clínica, duende, escalera, antena, cafetal, Sombrerón, cuenta, pared | vector plano oscuro (flat.tsx) | muchacho Young (misma cara), abuelos, criaturas | cara en primer plano + glitch + grito + flash rojo (MUY repetido) |
 
 ## Números de TikTok (aprendizaje diario)
+- 15-dic (Buffer, enviados 7–13-dic, 20 videos): mejor = gorila, 29 % (16,9 s de 58 s) y también el de MÁS VISTAS de la semana (460; los demás 218–402);
+  le siguen Sombrerón p1 24 % y cafetal p1 21 %. Peor = «la cuenta» p2, 9,6 % y 218 vistas; casi todas las partes 2 y 3 están en 10–18 %. El 14-dic no salió nada en ninguna red.
+  Conclusión aplicada al 17-dic: otro «¿cuántos…?» con número para comentar, imagen más fuerte en el cuadro 0 y los 3 videos en 27–32 s.
+  Los primeros videos cortos salen hoy (15-dic): mañana ya se puede comparar 33–37 s contra los de 60 s.
 - 14-dic (Buffer, enviados 7–13-dic, retención = averageTimeWatched ÷ duración): mejor = PREGUNTA GANCHO gorila 29 % (17 s de 58 s, aún con pocas horas);
   le siguen las PARTES 1 de reglas (Sombrerón p1 24 %, cafetal p1 21 %); peores = partes 2 y 3 de reglas (11–13 %: antena p2 11 %, Sombrerón p3 11 %, cuenta p1 12 %).
   Vistas planas 236–394 en todos. Conclusión: más preguntas «¿quién gana?» con comparación de animales y cero series; el primer video de algo nuevo retiene más
@@ -68,3 +75,6 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 | hipo_cocodrilo | ¿Quién gana: un hipopótamo o un cocodrilo? |
 | bichos_cara | 3 cosas que viven en tu cama y en tu cara |
 | taxi_camara | La cámara del taxi |
+| hormigas | ¿Cuántas hormigas se necesitan para levantarte? |
+| zombis_reales | Los zombis existen (caracol, avispa, toxoplasma) |
+| calendario | La puerta 17 (calendario de adviento) |

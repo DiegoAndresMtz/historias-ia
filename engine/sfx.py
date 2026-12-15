@@ -362,6 +362,63 @@ def soplo(d=0.9):
     return o
 FX.update({"burbujas": burbujas, "sonar": sonar, "maracas": maracas, "pandereta": pandereta, "mecedora": mecedora, "soplo": soplo})
 
+# 17-dic: hormigas / zombis reales / calendario de adviento
+def patitas(d=1.6, n=60):
+    """Muchas patas chiquitas caminando: tics secos y agudos al azar, en montón."""
+    o = np.zeros(int(d * SR)); m = int(0.012 * SR)
+    for k in range(n): put(o, bp(rng.normal(0, 1, m), 2200, 8000) * env(m, 0.0005, 0.003) * rng.uniform(0.25, 0.8), rng.uniform(0, d - 0.03))
+    return o * np.minimum(1, np.minimum(np.arange(len(o)) / (0.15 * SR), (len(o) - np.arange(len(o))) / (0.2 * SR)))
+def crujido(n=3, gap=0.17):
+    """Morder algo tostado: estallidos cortos de ruido con grano."""
+    o = np.zeros(int((n * gap + 0.25) * SR))
+    for k in range(n):
+        for j in range(9):
+            m = int(0.02 * SR); put(o, bp(rng.normal(0, 1, m), 900, 7000) * env(m, 0.0005, 0.005) * rng.uniform(0.4, 1), k * gap + rng.uniform(0, 0.07))
+    return o
+def viscoso(n=3, gap=0.8):
+    """Latido húmedo (los ojos del caracol): bulto grave blando + burbuja pegajosa."""
+    o = np.zeros(int((n * gap + 0.4) * SR))
+    for k in range(n):
+        tt = T(0.22); put(o, np.sin(2 * np.pi * (90 + 60 * np.exp(-tt * 18)) * tt) * env(len(tt), 0.01, 0.07) * 0.9, k * gap)
+        tt = T(0.16); f = 320 + 900 * (tt / 0.16) ** 2
+        put(o, bp(np.sin(2 * np.pi * np.cumsum(f) / SR) + rng.normal(0, 0.5, len(tt)), 250, 2600) * np.sin(np.pi * tt / 0.16) ** 2 * 0.7, k * gap + 0.05)
+    return o
+def avispa(d=1.5):
+    """Avispa que llega volando: zumbido de alas (~190 Hz con armónicos) que se acerca y frena."""
+    tt = T(d); f = 190 + 25 * np.sin(2 * np.pi * 3.1 * tt) + 30 * (1 - tt / d); ph = 2 * np.pi * np.cumsum(f) / SR
+    v = sum(np.sin(k * ph) / k for k in range(1, 12)); v *= 0.8 + 0.2 * np.sin(2 * np.pi * 27 * tt)
+    return bp(v, 160, 5000) * np.minimum(1, tt / (d * 0.6)) * np.minimum(1, (d - tt) / 0.12) * 0.6
+def raton(n=3, gap=0.16):
+    """Chillidos cortos de ratón."""
+    o = np.zeros(int((n * gap + 0.2) * SR))
+    for k in range(n):
+        tt = T(0.085); f = 3300 + 1300 * np.sin(np.pi * tt / 0.085) + rng.uniform(-200, 200)
+        put(o, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.085) * 0.6, k * gap)
+    return o
+def ronroneo(d=2.4):
+    """Ronroneo de gato: pulsos de ruido grave a ~25 por segundo, con aire que entra y sale."""
+    tt = T(d); p = np.clip(np.sin(2 * np.pi * (25 + 1.5 * np.sin(2 * np.pi * 0.8 * tt)) * tt), 0, 1) ** 2
+    v = bp(rng.normal(0, 1, len(tt)), 70, 900) * p * (0.65 + 0.35 * np.sin(2 * np.pi * 0.85 * tt))
+    return v * np.minimum(1, np.minimum(tt / 0.3, (d - tt) / 0.4)) * 1.6
+def carton(d=0.7, g=1.0):
+    """Puertica de cartón que se despega: rasgado de papel grueso + chasquido al abrir."""
+    tt = T(d); o = bp(rng.normal(0, 1, len(tt)), 600, 6500) * (0.3 + 0.7 * (rng.uniform(0, 1, len(tt) // 400 + 1).repeat(400)[:len(tt)] > 0.45)) * np.sin(np.pi * tt / d) ** 0.7 * 0.5
+    m = int(0.07 * SR); put(o, bp(rng.normal(0, 1, m), 250, 2500) * env(m, 0.001, 0.02) * 1.1, d * 0.72)
+    return o * g
+def carton_grande():
+    """La pared entera que se abre como cartón: rasgado largo, una octava más grave, con golpe."""
+    tt = T(1.5); x = carton(0.75); o = np.interp(np.arange(len(x) * 2) / 2, np.arange(len(x)), x); o = np.concatenate([o, np.zeros(int(0.5 * SR))])
+    tt = T(0.6); put(o, np.sin(2 * np.pi * (48 + 40 * np.exp(-tt * 14)) * tt) * env(len(tt), 0.003, 0.2) * 1.2, 1.05)
+    return o
+def mordida():
+    """Mordisco a un chocolate: chasquido seco que quiebra + dos masticadas blandas."""
+    o = np.zeros(int(0.9 * SR)); m = int(0.05 * SR)
+    put(o, bp(rng.normal(0, 1, m), 700, 5000) * env(m, 0.0005, 0.012) * 1.2, 0.0); tt = T(0.08); put(o, np.sin(2 * np.pi * 230 * tt) * env(len(tt), 0.001, 0.02) * 0.7, 0.0)
+    for k in (0.3, 0.55): tt = T(0.14); put(o, bp(rng.normal(0, 1, len(tt)), 300, 2200) * np.sin(np.pi * tt / 0.14) ** 2 * 0.35, k)
+    return o
+FX.update({"patitas": patitas, "crujido": crujido, "viscoso": viscoso, "avispa": avispa, "raton": raton, "ronroneo": ronroneo, "carton": carton,
+           "carton_grande": carton_grande, "mordida": mordida})
+
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -370,7 +427,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",

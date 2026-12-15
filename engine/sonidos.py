@@ -180,6 +180,12 @@ PERFILES = {
                    "paleta": "puerta_carro notif_app tic_tac latido susurros obturador estatica"},
     "cuarto_micro": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "sci_swell", "trans": "sci_paso",
                      "paleta": "sci_whoosh micro_bip obturador latido tic_tac burbujas"},
+    "parque_hormigas": {"camas": [("aves_bosque", 1.0), ("selva_dia", 0.5)], "entrada": "revela", "trans": "swoosh",
+                        "paleta": "pop bloop aterriza golpe_seco revela ovacion palomas error acierto (+ patitas, crujido sintetizados)"},
+    "bosque_bichos": {"camas": [("insectos", 1.0), ("cuarto", 0.5)], "entrada": "sci_swell", "trans": None,
+                      "paleta": "burbujas golpe_seco palomas latido sci_whoosh caida_maleza (+ viscoso, avispa, patitas, raton, ronroneo sintetizados)"},
+    "adviento_noche": {"camas": [("noche_casa", 1.0), ("viento", 0.35)], "entrada": "reloj_campanada", "trans": None,
+                       "paleta": "puerta_chirrido cerradura portazo latido tic_tac golpe_piso caida_bajo (+ carton, mordida, cascabel sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

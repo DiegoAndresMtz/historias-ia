@@ -346,3 +346,16 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Perfiles de sonido nuevos en engine/sonidos.py: `rio_pelea` (río con aves; bramido, salpicones), `taxi_noche` (lluvia en el pavimento + carros que pasan; puerta de carro, notificación, VHS),
   `cuarto_micro` (casa de noche + tono de cuarto; bip de microscopio y whoosh).
 - Formato narrativo nuevo usado: «cámara de cabina + avistamiento escondido» (la cosa está desde el cuadro 0 y el final manda a volver al segundo 0).
+
+### Kits nuevos (15-dic, para el 17-dic)
+- `remo/src/hormigas.tsx`: Park (picnic, `blanket`), Ant (hormiga grande: `lift`, `eyes` ok/scared/push, `walk`), Mini y Carpet (alfombra de hormigas: `k` llegan, `up` patas arriba, `dy`),
+  BetoLying / BetoHead (`mood` sleep/shock/happy/eat), BigN (número gigante con ✓/✗), Planet, Hill, Canyon (Chicamocha), Culona (`bite`). Ejemplo: stories/hormigas.tsx.
+- `remo/src/zombis.tsx`: Wood (bosque de noche), SnailFace / SnailSide (ojos con saco que late, `eaten`), LeafPerch, BirdHead, Roach (`z` zombi), Wasp (`sting`, `fly`, `walk`), Burrow, Larva,
+  Mouse (`calm`), CatFace (`pupil`, `open`, `spiral`), HeadBrain, Crowd47, FearBar. Ejemplo: stories/zombis_reales.tsx.
+- `remo/src/adviento.tsx`: Calendar (24 puerticas: `open(n)`, `inside(n)`, `hot(n)`), RealBuilding (misma cuadrícula, `lit(n)`), Choco (`who`, `bite`, `eyes`, `wig`), Mariana (`mood`), Portero, Bubble,
+  EmptyApt, Room17 (`seam`, `rip` la pared se abre), GiantFingers, GiantEye. `At` (en calendario.tsx) hace zoom a un punto exacto. Ejemplo: stories/calendario.tsx.
+- Banner (info.tsx) acepta `fs` (tamaño de letra) para que los títulos largos queden en un renglón.
+- Perfiles de sonido: `parque_hormigas`, `bosque_bichos`, `adviento_noche`. Efectos nuevos hechos en sfx.py: patitas, crujido, viscoso, avispa, raton, ronroneo, carton, carton_grande, mordida.
+  Voz nueva en tts.py: "H" (niño gigante). Los subtítulos no muestran la ÚLTIMA línea del guion: si hace falta leerla, ponla con Tag/Banner.
+- Formato narrativo nuevo usado: «calendario de adviento» puerta por puerta en primera persona (la puerta = el día en que se publica).
+- En las corridas automáticas no se puede listar el repo GFXER/sfx-library con `gh api` (403); usa el catálogo que baja setup.sh y, si falta algo, hazlo en sfx.py.

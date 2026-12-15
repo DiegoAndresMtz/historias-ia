@@ -32,6 +32,7 @@ VOICES = {
     "T": (V("em_santa"), 0.92, 0.95),                                 # el ingeniero en un casete viejo
     "Z": (0.8 * V("em_alex") + 0.2 * V("am_michael"), 0.9, 1.0),      # tu voz imitada por la cosa, por la radio
     "W": (0.85 * V("em_alex") + 0.15 * V("am_michael"), 0.9, 1.02),     # Wilmer imitado por la Patasola (detrás de la puerta, efecto A)
+    "H": (V("ef_dora"), 0.98, 1.2),                                   # niño gigante (afuera del calendario): niño + eco enorme y un cuerpo grave debajo
     "U": (V("em_santa"), 0.98, 0.95),                                 # don Aurelio, el mayordomo (voz normal, agitada)
 }
 # efectos extra por voz: L = sollozo tembloroso + eco de río + una segunda voz fantasma una octava abajo
@@ -49,6 +50,8 @@ EXTRA["R"] = RADIO
 EXTRA["T"] = "highpass=f=170,lowpass=f=3600,vibrato=f=0.7:d=0.05,tremolo=f=4:d=0.08,volume=1.3"
 EXTRA["Z"] = EXTRA["A"] + "," + RADIO
 EXTRA["W"] = EXTRA["A"]
+EXTRA["H"] = ("asplit[a][b];[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=900,volume=0.6[g];[a][g]amix=inputs=2:normalize=0,"
+              "aecho=0.8:0.6:90|210|380:0.35|0.25|0.16")
 def chain(pitch):
     return (f"rubberband=pitch={pitch}:formant=preserved,highpass=f=55,equalizer=f=120:t=q:w=1.2:g=3,"
             "equalizer=f=2800:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2,"

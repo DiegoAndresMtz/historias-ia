@@ -108,10 +108,10 @@ export const Stat: React.FC<{t: number; t0: number; y: number; label: string; le
     {bar(left[0], left[1], left[2], '#2e86ab', 90)}{bar(right[0], right[1], right[2], '#2c2c32', 156)}
   </g>);
 };
-export const Banner: React.FC<{t: number; t0: number; big: string; small?: string; y?: number; col?: string}> = ({t, t0, big, small, y = 300, col = '#e4572e'}) => {
+export const Banner: React.FC<{t: number; t0: number; big: string; small?: string; y?: number; col?: string; fs?: number}> = ({t, t0, big, small, y = 300, col = '#e4572e', fs = 96}) => {
   const a = ramp(t, t0, 0.25); if (a <= 0) return null; const pop = 1 + 0.25 * Math.max(0, 1 - (t - t0) / 0.3);
   return (<div style={{position: 'absolute', top: y, width: IW, textAlign: 'center', opacity: a, transform: `scale(${pop * (0.7 + 0.3 * a)}) rotate(-2deg)`}}>
-    <span style={{display: 'inline-block', background: col, color: '#fff', fontFamily: F, fontWeight: 900, fontSize: 96, padding: '8px 40px', borderRadius: 24,
+    <span style={{display: 'inline-block', background: col, color: '#fff', fontFamily: F, fontWeight: 900, fontSize: fs, padding: '8px 40px', borderRadius: 24,
       border: '7px solid #1b1b1f', boxShadow: '0 12px 0 #1b1b1f'}}>{big}</span>
     {small && <div style={{marginTop: 28, fontFamily: F, fontWeight: 900, fontSize: 64, color: '#fff', WebkitTextStroke: '10px #1b1b1f', paintOrder: 'stroke fill'}}>{small}</div>}
   </div>);
