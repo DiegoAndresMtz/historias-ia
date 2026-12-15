@@ -286,6 +286,7 @@ Ejemplo completo: `stories/reglas_finca/guion.py` + `remo/src/stories/reglas_fin
   Gloria acepta `scrubs` (uniforme de enfermera, sin rulos). Selfie y DarkAbove están en reglas_cuenta.tsx. Sonidos sintetizados nuevos en sfx.py: "notif" (video nuevo) y "rec" (la cámara empieza a grabar).
 - Banco de historias: 14. Cuenta misteriosa de TikTok «que no maneja un humano» (Crampfire, viral fines de nov-2026) + videos de tu casa cada vez más cerca + reglas en la descripción + mimic
   → HECHA 11-dic: reglas_cuenta (para el 13-dic; la regla 5 «la cuenta se va cuando tenga un dueño nuevo»; tocas tu nombre para salvar a Tomás). Quedan sin usar: Bola de Fuego, Madremonte, bus fantasma G66.
+- Buffer (15-dic): upload_asset con `url` YA FUNCIONA (devuelve id y `ready`); usa `assets: [{"video": {"id": "<id>"}}]`. El mismo id sirve para TikTok, Instagram y YouTube. Plan B si vuelve a fallar:
 - Buffer (11-dic): upload_asset falla («requires additional permissions»). Para create_post pasa el video directo por URL: `assets: [{"video": {"url": "https://raw.githubusercontent.com/.../x.mp4"}}]` (funciona).
 - Piezas nuevas en flat.tsx (12-dic, «Las reglas del cuarto escondido»): WallPaper (patrón de papel de colgadura verde con flores, id único), Pared (tu cuarto: grieta, clóset que se corre `closet`,
   puertica del tamaño de un niño con candado por tu lado `open`/`lock`/`eyes`, `cement` la tapan, `bulge`+`bx`/`by` cara que se infla en el papel, `rip`+`grab` papel roto con dedos larguísimos,
