@@ -24,6 +24,7 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 ## Números de TikTok (aprendizaje diario)
 - 16-dic (Buffer, enviados 9–15-dic, 18 videos): mejor = gorila, 28 % (16,6 s de 58 s) y 466 vistas (otra vez el más visto); Sombrerón p1 24 %, cafetal p1 21 %. Peor = «la cuenta» p2 10 % (222 vistas) y las
   partes 2 y 3 de reglas (11–12 %). Primer video corto: «espacio sin traje» lleva 335 vistas en 14 horas y 13,2 s de promedio = 39 % si salió la versión recortada de 33,6 s (Buffer todavía le guarda la duración vieja, 71 s → 19 %).
+  El mismo video en YouTube: 814 vistas en las primeras 3 horas (el corto de pregunta también arranca bien allá); en Instagram 159 vistas y 15,8 s de promedio.
   Océano y novena salieron anoche y aún no tienen datos. Las PREGUNTAS son 1.ª y 4.ª en segundos vistos de toda la semana: se mantiene la pregunta en la 1.ª franja y se le puso pregunta para escoger a los otros dos formatos.
 - 15-dic (Buffer, enviados 7–13-dic, 20 videos): mejor = gorila, 29 % (16,9 s de 58 s) y también el de MÁS VISTAS de la semana (460; los demás 218–402);
   le siguen Sombrerón p1 24 % y cafetal p1 21 %. Peor = «la cuenta» p2, 9,6 % y 218 vistas; casi todas las partes 2 y 3 están en 10–18 %. El 14-dic no salió nada en ninguna red.
