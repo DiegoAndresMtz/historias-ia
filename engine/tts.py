@@ -33,6 +33,8 @@ VOICES = {
     "Z": (0.8 * V("em_alex") + 0.2 * V("am_michael"), 0.9, 1.0),      # tu voz imitada por la cosa, por la radio
     "W": (0.85 * V("em_alex") + 0.15 * V("am_michael"), 0.9, 1.02),     # Wilmer imitado por la Patasola (detrás de la puerta, efecto A)
     "H": (V("ef_dora"), 0.98, 1.2),                                   # niño gigante (afuera del calendario): niño + eco enorme y un cuerpo grave debajo
+    "Q": (0.85 * V("em_santa") + 0.15 * V("em_alex"), 0.88, 0.93),    # don Álvaro por el parlante del GPS (cálido, filtro de parlante chiquito)
+    "S": (0.85 * V("em_santa") + 0.15 * V("em_alex"), 0.8, 0.9),      # don Álvaro sentado al lado: sin filtro, cerquita
     "U": (V("em_santa"), 0.98, 0.95),                                 # don Aurelio, el mayordomo (voz normal, agitada)
 }
 # efectos extra por voz: L = sollozo tembloroso + eco de río + una segunda voz fantasma una octava abajo
@@ -52,6 +54,9 @@ EXTRA["Z"] = EXTRA["A"] + "," + RADIO
 EXTRA["W"] = EXTRA["A"]
 EXTRA["H"] = ("asplit[a][b];[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=900,volume=0.6[g];[a][g]amix=inputs=2:normalize=0,"
               "aecho=0.8:0.6:90|210|380:0.35|0.25|0.16")
+# Q = parlante de celular (banda media, un poco saturado); S = al oído, dentro del carro (graves cerca y un rebote cortico de cabina)
+EXTRA["Q"] = "highpass=f=380,lowpass=f=3800,equalizer=f=1500:t=q:w=1.2:g=4,acrusher=bits=9:mix=0.18,volume=1.35,aecho=0.5:0.25:14:0.2"
+EXTRA["S"] = "equalizer=f=160:t=q:w=1:g=5,equalizer=f=3200:t=q:w=1:g=2,aecho=0.6:0.3:22|41:0.22|0.12"
 def chain(pitch):
     return (f"rubberband=pitch={pitch}:formant=preserved,highpass=f=55,equalizer=f=120:t=q:w=1.2:g=3,"
             "equalizer=f=2800:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2,"
@@ -66,6 +71,8 @@ for sc, v, text, pause in LINES:
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_l.wav", "-af", chain(pitch) + ("," + EXTRA[v] if v in EXTRA else ""), "-ar", str(SR), "-ac", "1", "/tmp/_l2.wav"], check=True)
     a, _ = sf.read("/tmp/_l2.wav")
     idx = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, idx[0] - 400):idx[-1] + 5000]
+    if getattr(G, "NIVELAR", False):      # todas las líneas al mismo volumen (voces con filtro de parlante salían muy bajitas)
+        r = np.sqrt(np.mean(a[np.abs(a) > 0.02] ** 2)) + 1e-9; a = a * ((G.NIVELAR.get(v, 0.16) if isinstance(G.NIVELAR, dict) else 0.16) / r); a = np.where(np.abs(a) > 0.7, np.sign(a) * (0.7 + 0.25 * np.tanh((np.abs(a) - 0.7) / 0.25)), a)
     dd = len(a) / SR; spk = dd - 0.12
     words = text.split()
     w = [len(re.sub(r"[^\wáéíóúñü]", "", x, flags=re.I)) + 1.5 + (4 if re.search(r"[.?:]$", x) else (2.5 if re.search(r"[,;]$", x) else 0)) + (3 if x.endswith("...") else 0) for x in words]

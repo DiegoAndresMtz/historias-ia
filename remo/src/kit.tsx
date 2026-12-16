@@ -144,7 +144,7 @@ export const Camera: React.FC<{t: number; keys: [number, number, number, number]
 
 // ---------- episodio genérico: escenas + subtítulos + título + tarjeta A/B + audio ----------
 export type Meta = {title: [string, string]; badge: string; endcard: [string, string, string, string]; keys: string[]; audio: string; tl: TL;
-  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>; preload?: string[]; overlay?: React.FC<{t: number}>; grain?: number; noEnd?: boolean; vignette?: number; capY?: number};
+  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>; preload?: string[]; overlay?: React.FC<{t: number}>; grain?: number; noEnd?: boolean; vignette?: number; capY?: number | ((t: number) => number)};
 const normK = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ0-9]/g, '');
 const Captions: React.FC<{t: number; m: Meta}> = ({t, m}) => {
   const L = m.tl.lines; const last = L[L.length - 1];
@@ -152,7 +152,7 @@ const Captions: React.FC<{t: number; m: Meta}> = ({t, m}) => {
   const ws = l.words; let i = ws.findIndex(x => t < x[2]); if (i < 0) i = ws.length - 1;
   const g0 = Math.floor(i / 3) * 3, grp = ws.slice(g0, g0 + 3);
   const pop = ease((t - grp[0][1]) / 0.12); const K = new Set(m.keys.map(normK));
-  return (<div style={{position: 'absolute', top: m.capY ?? 1180, width: W, textAlign: 'center', padding: '0 60px', boxSizing: 'border-box', transform: `scale(${0.85 + 0.15 * pop})`}}>
+  return (<div style={{position: 'absolute', top: typeof m.capY === 'function' ? m.capY(t) : m.capY ?? 1180, width: W, textAlign: 'center', padding: '0 60px', boxSizing: 'border-box', transform: `scale(${0.85 + 0.15 * pop})`}}>
     {grp.map((x, j) => { const on = t >= x[1]; const key = K.has(normK(x[0]));
       return <React.Fragment key={j}><span style={{display: 'inline-block', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 84, lineHeight: 1.1,
         textTransform: 'uppercase', margin: '0 12px', color: key && on ? '#ffd23a' : '#ffffff', opacity: on ? 1 : 0.55, WebkitTextStroke: '14px #000',

@@ -360,3 +360,17 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
   Voz nueva en tts.py: "H" (niño gigante). Los subtítulos no muestran la ÚLTIMA línea del guion: si hace falta leerla, ponla con Tag/Banner.
 - Formato narrativo nuevo usado: «calendario de adviento» puerta por puerta en primera persona (la puerta = el día en que se publica).
 - En las corridas automáticas no se puede listar el repo GFXER/sfx-library con `gh api` (403); usa el catálogo que baja setup.sh y, si falta algo, hazlo en sfx.py.
+
+### Kits nuevos (16-dic, para el 18-dic)
+- `remo/src/trineo.tsx`: SkyRush (cielo a toda velocidad, `hot`), Reno (`gal` galope, `burn` en llamas, `eye`, `tint` silueta), Trineo (Papá Noel `mood`), Fire (llamas hacia atrás), Velocimetro, Colombia (mapa; `mp(lon,lat)` da el punto),
+  Manada, NinoDios, Gift, SantaBust (`soot`). Ejemplo: stories/santa_renos.tsx.
+- `remo/src/prohibido.tsx`: Vibora, ViboraAtaca (boca de frente), Letrero (`l1`/`l2`), Selva, Maleza, IslaMar, Suelo (`k` víboras), Veneno, Sentinel, Flecha, Playa (`steps` huellas), Sotano (`man`), Radiacion, Reloj, Trebol, PuertaAcero, Corte, Puertas.
+  Ejemplo: stories/prohibidos.tsx. A los pueblos indígenas reales NO se les dibuja como monstruos: se muestra el lugar, no la gente.
+- `remo/src/ruta.tsx`: Camino (carretera que avanza: `d`, `paved`, `fog`, `high`), Tablero (timón y manos), Retrovisor, Gps (`mode` guia/trocha/llego/casa, `talk`, `pax`), Alvaro, Sombrero, Tumba, Cementerio (`k` luz), Copiloto (`belt`, `man`, `turn`).
+  Ejemplo: stories/gps_papa.tsx.
+- Perfiles de sonido: `trineo_navidad`, `lugar_prohibido`, `trocha_noche`. Efectos nuevos en sfx.py: llamas, llamas_corta, galope, zumba, geiger, geiger_largo, flecha, motor_trocha, motor_largo, gps_ding, gps_fin, freno, perilla, cinturon.
+- En CUES `"r:caballo#1.5"` usa solo los primeros 1,5 s de una grabación larga (caballo, latido, cohete, abucheo, burbujas… duran 8–30 s: siempre recórtalas).
+- Voces nuevas en tts.py: "Q" (papá por el parlante del GPS) y "S" (el mismo, sentado al lado, sin filtro). `NIVELAR = {"Q": 0.25}` en el guion empareja el volumen de las voces con filtro.
+- `capY` del Meta ahora también acepta una función de `t` (mover los subtítulos según la escena).
+- Formato narrativo nuevo usado: «viaje contado por el GPS» (la voz cambia de lugar al final).
+- Ideas para los próximos días (verificar antes): datos de miedo de Navidad para el 22–23-dic (gato gigante de Islandia que se come al que no estrena, árbol seco que se prende en menos de un minuto, la noche del 24 como pico de infartos en un estudio sueco).

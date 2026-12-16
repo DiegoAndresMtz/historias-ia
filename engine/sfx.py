@@ -419,6 +419,71 @@ def mordida():
 FX.update({"patitas": patitas, "crujido": crujido, "viscoso": viscoso, "avispa": avispa, "raton": raton, "ronroneo": ronroneo, "carton": carton,
            "carton_grande": carton_grande, "mordida": mordida})
 
+# 18-dic: trineo de renos / lugares prohibidos / la voz en el GPS
+def llamas(d=2.0):
+    """Algo que arde a toda velocidad: rugido de fuego con aleteo + chasquidos."""
+    tt = T(d); fl = lp(rng.normal(0, 1, len(tt)), 14); fl = fl / (np.abs(fl).max() + 1e-9)
+    o = (bp(rng.normal(0, 1, len(tt)), 110, 1400) * (0.75 + 0.5 * fl) + hp(rng.normal(0, 1, len(tt)), 3000) * 0.08) * np.minimum(1, np.minimum(tt / 0.12, (d - tt) / 0.5))
+    for k in range(int(d * 16)):
+        m = int(0.015 * SR); put(o, bp(rng.normal(0, 1, m), 900, 7000) * env(m, 0.0004, 0.004) * rng.uniform(0.6, 1.8), rng.uniform(0, d - 0.05))
+    return o
+def galope(d=1.6, v=9.0):
+    """Cascos sobre nieve dura: golpes secos en grupos de tres."""
+    o = np.zeros(int((d + 0.2) * SR)); k = 0.0; i = 0
+    while k < d:
+        m = int(0.07 * SR); put(o, lp(rng.normal(0, 1, m), 700) * env(m, 0.001, 0.016) * 1.6 + np.sin(2 * np.pi * 150 * T(0.07)) * env(m, 0.001, 0.018) * 0.6, k, 1.0 if i % 3 == 0 else 0.6)
+        k += (1 / v) * (1.8 if i % 3 == 2 else 0.8); i += 1
+    return o
+def zumba(d=1.0):
+    """Algo que pasa rapidísimo de lado a lado (baja de tono al pasar) con estampido al final."""
+    tt = T(d); f = 1500 * np.exp(-tt * 3.2) + 120; n = bp(rng.normal(0, 1, len(tt)), 200, 5000)
+    o = (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 + n * 0.7) * np.exp(-((tt - d * 0.35) / (d * 0.18)) ** 2)
+    m = int(0.5 * SR); put(o, lp(rng.normal(0, 1, m), 500) * env(m, 0.001, 0.1) * 2.2, d * 0.42); return o
+def geiger(d=2.0, r0=8, r1=60):
+    """Contador Geiger: chasquidos secos al azar que se vuelven más seguidos."""
+    o = np.zeros(int((d + 0.05) * SR)); k = 0.0
+    while k < d:
+        m = int(0.006 * SR); put(o, hp(rng.normal(0, 1, m), 1500) * env(m, 0.0002, 0.0015) * 1.6 + np.sin(2 * np.pi * 2600 * T(0.006)[:m]) * env(m, 0.0002, 0.002) * 0.8, k, rng.uniform(0.7, 1))
+        k += rng.exponential(1 / (r0 + (r1 - r0) * k / d)) + 0.003
+    return o
+def flecha(d=0.55):
+    """Flecha: silbido corto que llega y golpe seco en madera con vibración del astil."""
+    tt = T(d); o = np.zeros(int((d + 0.6) * SR)); put(o, bp(rng.normal(0, 1, len(tt)), 1800, 6500) * (tt / d) ** 2 * 0.6, 0)
+    m = int(0.12 * SR); put(o, lp(rng.normal(0, 1, m), 900) * env(m, 0.0005, 0.02) * 2.4, d)
+    t2 = T(0.45); put(o, np.sin(2 * np.pi * 95 * t2) * np.sin(2 * np.pi * 21 * t2) * env(len(t2), 0.002, 0.12) * 0.9, d); return o
+def motor_trocha(d=3.0, v=1.0):
+    """Adentro de un carro en carretera destapada: rodar ronco + motor que ronronea + piedritas contra el piso."""
+    tt = T(d); r = lp(rng.normal(0, 1, len(tt)), 170) * 2.4; b = lp(rng.normal(0, 1, len(tt)), 3); b = b / (np.abs(b).max() + 1e-9)
+    ph = 2 * np.pi * np.cumsum(44 + 5 * b) / SR; e = sum(np.sin(k * ph) / k ** 1.2 for k in (1, 2, 3, 4)) * 0.28
+    o = r * (0.7 + 0.6 * np.abs(b)) + e
+    for k in range(int(d * 7 * v)):
+        m = int(0.03 * SR); put(o, bp(rng.normal(0, 1, m), 500, 3500) * env(m, 0.0006, 0.006) * rng.uniform(0.3, 1.0), rng.uniform(0, d - 0.05))
+    return o * np.minimum(1, np.minimum(tt / 0.3, (d - tt) / 0.5))
+def gps_ding():
+    """Aviso del GPS: dos notas limpias que bajan."""
+    o = np.zeros(int(0.9 * SR)); put(o, ping(988, 0.4), 0.0, 0.8); put(o, ping(784, 0.5), 0.16, 0.9); return o
+def gps_fin():
+    """«Ha llegado»: tres notas que suben."""
+    o = np.zeros(int(1.2 * SR))
+    for i, f in enumerate((659, 784, 1047)): put(o, ping(f, 0.5), i * 0.15, 0.8)
+    return o
+def freno(d=1.1):
+    """Llantas que frenan en piedra suelta + carro que se asienta."""
+    tt = T(d); o = bp(rng.normal(0, 1, len(tt)), 350, 4200) * (1 - tt / d) ** 1.3 * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 17 * tt))) * 0.9
+    t2 = T(0.3); put(o, np.sin(2 * np.pi * 58 * t2) * env(len(t2), 0.004, 0.08) * 1.2, d * 0.62); return o
+def perilla():
+    """Palanca de las luces altas: clac seco de plástico."""
+    o = np.zeros(int(0.2 * SR))
+    for k, g in ((0.0, 1.0), (0.045, 0.6)): m = int(0.02 * SR); put(o, bp(rng.normal(0, 1, m), 900, 6000) * env(m, 0.0003, 0.004) * 2 * g, k)
+    return o
+def cinturon():
+    """Cinturón de seguridad del puesto de al lado: la cinta corre y el broche hace clic."""
+    o = np.zeros(int(1.5 * SR)); tt = T(0.75); put(o, bp(rng.normal(0, 1, len(tt)), 1200, 6000) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 46 * tt))) * np.sin(np.pi * tt / 0.75) * 0.45, 0)
+    for k, g in ((0.92, 1.0), (0.965, 1.3)): m = int(0.03 * SR); put(o, bp(rng.normal(0, 1, m), 1400, 7500) * env(m, 0.0003, 0.005) * 2.2 * g + np.sin(2 * np.pi * 2100 * T(0.03)) * env(m, 0.0003, 0.006) * 0.7, k)
+    return o
+FX.update({"llamas": llamas, "llamas_corta": lambda: llamas(1.1), "galope": galope, "zumba": zumba, "geiger": geiger, "geiger_largo": lambda: geiger(4.2, 10, 90), "flecha": flecha,
+           "motor_trocha": motor_trocha, "motor_largo": lambda: motor_trocha(5.0), "gps_ding": gps_ding, "gps_fin": gps_fin, "freno": freno, "perilla": perilla, "cinturon": cinturon})
+
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -427,7 +492,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",
@@ -440,7 +505,11 @@ for sc, lst in getattr(G, "CUES", {}).items():
         tw = W(sc, tok)
         if kind in REALFX: kind = "r:" + REALFX[kind]
         if kind.startswith("r:"):
-            add(real(kind[2:]), tw - 0.05, g * 0.8, 0.12)
+            nm, _, dur = kind[2:].partition("#")        # "r:clave#1.5" = solo los primeros 1,5 s (con salida suave), para grabaciones largas
+            x = real(nm)
+            if dur:
+                i0 = int(np.argmax(np.abs(x) > 0.08)); x = x[max(0, i0 - 200):i0 + int(float(dur) * SR)].copy(); f = min(int(0.25 * SR), len(x) // 3); x[-f:] *= np.linspace(1, 0, f)
+            add(x, tw - 0.05, g * 0.8, 0.12)
             if g >= 0.95: hits.append(tw)
             continue
         if kind == "riser_end": add(FX[kind](), tw - 1.2, g, 0.4)

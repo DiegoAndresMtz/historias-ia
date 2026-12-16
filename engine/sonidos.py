@@ -186,6 +186,12 @@ PERFILES = {
                       "paleta": "burbujas golpe_seco palomas latido sci_whoosh caida_maleza (+ viscoso, avispa, patitas, raton, ronroneo sintetizados)"},
     "adviento_noche": {"camas": [("noche_casa", 1.0), ("viento", 0.35)], "entrada": "reloj_campanada", "trans": None,
                        "paleta": "puerta_chirrido cerradura portazo latido tic_tac golpe_piso caida_bajo (+ carton, mordida, cascabel sintetizados)"},
+    "trineo_navidad": {"camas": [("viento", 1.0), ("noche", 0.35)], "entrada": "sci_whoosh", "trans": "swoosh",
+                       "paleta": "caballo explosion cohete golpe_piso aterriza bloop error acierto pop (+ cascabel, llamas, cascos_aire sintetizados)"},
+    "lugar_prohibido": {"camas": [("cueva", 1.0), ("cuarto", 0.5)], "entrada": "suspenso_golpe", "trans": None,
+                        "paleta": "serpiente olas manotazo golpe_seco alarma puerta_chirrido gotas latido (+ geiger, flecha sintetizados)"},
+    "trocha_noche": {"camas": [("noche", 1.0), ("viento", 0.6)], "entrada": "notif_app", "trans": None,
+                     "paleta": "perros_lejos latido cerradura puerta_carro (+ motor_trocha, gps_ding, piedras, freno, cinturon, perilla sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 
