@@ -30,7 +30,8 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
   gorila 29 % y 473 vistas. Peor = «la cuenta» p2 10 % y partes 2–3 de reglas 11–12 %. De los cortos, el peor fue OCÉANO ≈24 % (8,6 s de 36 s): lista de datos sin nada que hacer para el que mira.
   Conclusión: los cortos doblan la retención de los de 60 s, pero las vistas siguen en 370–420. Aplicado al 19-dic: historia de familia en diciembre con algo que no cuadra (como la novena), pregunta con número
   para adivinar, y a los datos se les puso algo para PARTICIPAR (oír los sonidos).
-  El Short del taxi (16-dic, YouTube) no salió: «daily posting limit» (los dos Shorts quedaban a 24 h exactas).
+  El Short del taxi (16-dic, YouTube) no salió: «The daily posting limit for this channel has been reached». Por Buffer solo iba 1 Short ese día y el mismo horario diario funcionó 20 noches seguidas: causa sin confirmar
+  (¿subidas a mano ese día o límite de YouTube?). Si se repite, revisar el canal antes de mover horarios.
 - 16-dic (Buffer, enviados 9–15-dic, 18 videos): mejor = gorila, 28 % (16,6 s de 58 s) y 466 vistas (otra vez el más visto); Sombrerón p1 24 %, cafetal p1 21 %. Peor = «la cuenta» p2 10 % (222 vistas) y las
   partes 2 y 3 de reglas (11–12 %). Primer video corto: «espacio sin traje» lleva 335 vistas en 14 horas y 13,2 s de promedio = 39 % si salió la versión recortada de 33,6 s (Buffer todavía le guarda la duración vieja, 71 s → 19 %).
   El mismo video en YouTube: 814 vistas en las primeras 3 horas (el corto de pregunta también arranca bien allá); en Instagram 159 vistas y 15,8 s de promedio.
