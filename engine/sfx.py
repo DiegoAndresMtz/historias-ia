@@ -484,6 +484,77 @@ def cinturon():
 FX.update({"llamas": llamas, "llamas_corta": lambda: llamas(1.1), "galope": galope, "zumba": zumba, "geiger": geiger, "geiger_largo": lambda: geiger(4.2, 10, 90), "flecha": flecha,
            "motor_trocha": motor_trocha, "motor_largo": lambda: motor_trocha(5.0), "gps_ding": gps_ding, "gps_fin": gps_fin, "freno": freno, "perilla": perilla, "cinturon": cinturon})
 
+# 19-dic: hueco por la Tierra / tres sonidos raros / álbum de fotos
+def caida_larga(d=2.2):
+    """Cuerpo que cae por un tubo: aire que ruge y sube de tono, con aleteo de ropa."""
+    tt = T(d); n = rng.normal(0, 1, len(tt)); k = np.clip(tt / d, 0, 1)
+    o = bp(n, 200, 1100) * (1 - k) + bp(n, 600, 3200) * k
+    flap = 0.65 + 0.35 * np.sign(np.sin(2 * np.pi * np.cumsum(13 + 9 * k) / SR)); flap = lp(flap, 60)
+    return o * flap * np.minimum(1, np.minimum(tt / 0.25, (d - tt) / 0.35)) * 0.9
+def magma(d=2.4):
+    """Núcleo: hervor espeso y grave con burbujas gordas."""
+    tt = T(d); o = lp(rng.normal(0, 1, len(tt)), 140) * 3.0
+    for k in range(int(d * 7)):
+        t2 = T(0.18); f = 110 + 190 * (t2 / 0.18) ** 2 * rng.uniform(0.6, 1.4); put(o, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t2 / 0.18) ** 2 * rng.uniform(0.3, 0.9), rng.uniform(0, d - 0.2))
+    return o * np.minimum(1, np.minimum(tt / 0.3, (d - tt) / 0.5))
+def claxon(f=410, d=0.45):
+    """Pito de carro: dos notas con armónicos."""
+    tt = T(d); v = sum(np.sign(np.sin(2 * np.pi * ff * tt)) for ff in (f, f * 1.26)) * 0.3
+    return bp(v, 300, 3500) * np.minimum(1, np.minimum(tt / 0.02, (d - tt) / 0.06))
+def trancon(d=2.2):
+    """Trancón de hora pico: pitos de varios carros que se montan."""
+    o = np.zeros(int((d + 0.6) * SR))
+    for t0, f, dd, g in ((0.0, 410, 0.3, 1), (0.38, 410, 0.5, 1), (0.6, 330, 0.7, 0.7), (1.15, 520, 0.22, 0.8), (1.42, 520, 0.22, 0.8), (1.6, 370, 0.6, 0.9)):
+        if t0 < d: put(o, claxon(f, dd), t0, g)
+    return o
+def bloop_mar():
+    """El Bloop (recreado): gemido submarino enorme que sube de tono, con eco de mar."""
+    d = 1.5; tt = T(d); k = tt / d; f = 70 + 330 * k ** 2.2
+    v = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR) + 0.22 * np.sin(6 * np.pi * np.cumsum(f) / SR)
+    v = v * np.sin(np.pi * np.clip(k, 0, 1)) ** 0.7 + lp(rng.normal(0, 1, len(tt)), 260) * np.sin(np.pi * k) * 0.8
+    o = np.zeros(int(2.6 * SR))
+    for t0, g in ((0, 1.0), (0.28, 0.4), (0.55, 0.22), (0.85, 0.1)): put(o, lp(v, 1600 / (1 + t0)), t0, g)
+    return o
+def hielo():
+    """Plataforma de hielo que se parte: crujidos secos que se juntan y un desplome grave."""
+    o = np.zeros(int(2.4 * SR))
+    for t0, g in ((0, 1.0), (0.10, 0.5), (0.22, 0.8), (0.29, 0.4), (0.42, 1.2)):
+        m = int(0.14 * SR); put(o, bp(rng.normal(0, 1, m), 500, 6500) * env(m, 0.0004, 0.02) * 1.7, t0, g)
+        t2 = T(0.25); put(o, np.sin(2 * np.pi * (900 * np.exp(-t2 * 22) + 130) * t2) * env(len(t2), 0.001, 0.05), t0, g)
+    tt = T(1.7); put(o, lp(rng.normal(0, 1, len(tt)), 210) * np.minimum(1, tt / 0.15) * np.exp(-tt / 0.6) * 5, 0.45); return o
+def zumbido(d=6.0):
+    """El zumbido (recreado): motor lejano que no se apaga. Fundamental de 62 Hz + armónicos que sí salen por el parlante del celular, con batido lento."""
+    tt = T(d); v = sum(a * np.sin(2 * np.pi * f * tt) for f, a in ((62, 1.0), (62.9, 0.9), (124, 0.7), (125.6, 0.6), (186, 0.5), (188, 0.4), (248, 0.35), (310, 0.2)))
+    return v * 0.32 * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * tt)) * np.minimum(1, np.minimum(tt / 0.5, (d - tt) / 0.03))
+def silbato(d=2.2):
+    """Silbato de la muerte (recreación de las réplicas): viento turbulento por una cámara en forma de calavera; parece un grito humano ronco."""
+    tt = T(d); k = tt / d; f = 780 + 620 * np.sin(np.pi * np.clip(k * 1.15, 0, 1)) ** 0.6 + 45 * np.sin(2 * np.pi * 6.3 * tt)
+    j = lp(rng.normal(0, 1, len(tt)), 70); j = j / (np.abs(j).max() + 1e-9); f = f * (1 + 0.09 * j); ph = 2 * np.pi * np.cumsum(f) / SR
+    tono = np.tanh(2.2 * (np.sin(ph) + 0.55 * np.sin(2 * ph + 0.4) + 0.4 * np.sin(3.02 * ph)))
+    aire = bp(rng.normal(0, 1, len(tt)), 700, 5200)
+    rug = 0.62 + 0.38 * np.sin(2 * np.pi * np.cumsum(72 + 22 * j) / SR)
+    e = np.minimum(1, tt / 0.07) * np.minimum(1, (d - tt) / 0.55) ** 1.2
+    v = (tono * 0.6 + aire * 0.85) * rug * e
+    return bp(v, 450, 6500) * 1.1
+def hoja_album():
+    """Hoja gruesa de álbum que pasa, con el plástico que cruje."""
+    tt = T(0.6); o = bp(rng.normal(0, 1, len(tt)), 500, 5200) * np.sin(np.pi * tt / 0.6) ** 2 * 0.45
+    for k in range(14): m = int(0.01 * SR); put(o, hp(rng.normal(0, 1, m), 2500) * env(m, 0.0003, 0.003) * rng.uniform(0.3, 1), rng.uniform(0.08, 0.5))
+    m = int(0.08 * SR); put(o, lp(rng.normal(0, 1, m), 800) * env(m, 0.001, 0.02) * 1.3, 0.5); return o
+def flash_carga(d=1.5):
+    """Flash de cámara vieja cargando: pitido finito que sube hasta que está listo."""
+    tt = T(d); f = 1900 + 4300 * (1 - np.exp(-tt * 1.9)); v = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + 0.2 * np.sin(np.pi * np.cumsum(f) / SR)
+    return v * np.minimum(1, np.minimum(tt / 0.15, (d - tt) / 0.04))
+def flash_pum():
+    """Disparo del flash: estallido seco de luz + obturador que se cierra."""
+    o = np.zeros(int(0.5 * SR)); m = int(0.2 * SR); put(o, bp(rng.normal(0, 1, m), 300, 8000) * env(m, 0.0004, 0.03) * 1.8, 0)
+    tt = T(0.3); put(o, np.sin(2 * np.pi * (70 + 90 * np.exp(-tt * 30)) * tt) * env(len(tt), 0.001, 0.08), 0); m = int(0.03 * SR); put(o, bp(rng.normal(0, 1, m), 1500, 7000) * env(m, 0.0003, 0.006) * 1.4, 0.11); return o
+def marcador(d=0.7):
+    """Marcador rojo que encierra algo en un papel."""
+    tt = T(d); return bp(rng.normal(0, 1, len(tt)), 1300, 5200) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.2 * tt))) * np.minimum(1, np.minimum(tt / 0.04, (d - tt) / 0.06)) * 0.5
+FX.update({"caida_larga": caida_larga, "caida_corta": lambda: caida_larga(1.2), "magma": magma, "claxon": claxon, "trancon": trancon, "bloop_mar": bloop_mar, "hielo": hielo, "zumbido": zumbido,
+           "zumbido_fin": lambda: zumbido(1.95), "silbato": silbato, "silbato_corto": lambda: silbato(0.9), "hoja_album": hoja_album, "flash_carga": lambda: flash_carga(1.35), "flash_pum": flash_pum, "marcador": marcador})
+
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -492,7 +563,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",

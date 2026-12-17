@@ -192,6 +192,12 @@ PERFILES = {
                         "paleta": "serpiente olas manotazo golpe_seco alarma puerta_chirrido gotas latido (+ geiger, flecha sintetizados)"},
     "trocha_noche": {"camas": [("noche", 1.0), ("viento", 0.6)], "entrada": "notif_app", "trans": None,
                      "paleta": "perros_lejos latido cerradura puerta_carro (+ motor_trocha, gps_ding, piedras, freno, cinturon, perilla sintetizados)"},
+    "caida_tierra": {"camas": [("viento", 1.0), ("tunel", 0.5)], "entrada": "sci_whoosh", "trans": "swoosh",
+                     "paleta": "aterriza chapuzon salpicon burbujas error acierto pop (+ caida_larga, magma, claxon, vapor sintetizados)"},
+    "sonidos_raros": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": None,
+                      "paleta": "bajo_agua olas gotas golpe_piso latido (+ bloop_mar, hielo, zumbido, silbato sintetizados)"},
+    "album_noche": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "obturador", "trans": None,
+                    "paleta": "obturador tic_tac latido puerta_chirrido (+ hoja_album, flash_carga, marcador sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

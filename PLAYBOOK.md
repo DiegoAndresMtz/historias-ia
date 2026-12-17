@@ -374,3 +374,16 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - `capY` del Meta ahora también acepta una función de `t` (mover los subtítulos según la escena).
 - Formato narrativo nuevo usado: «viaje contado por el GPS» (la voz cambia de lugar al final).
 - Ideas para los próximos días (verificar antes): datos de miedo de Navidad para el 22–23-dic (gato gigante de Islandia que se come al que no estrena, árbol seco que se prende en menos de un minuto, la noche del 24 como pico de infartos en un estudio sueco).
+
+### Kits nuevos (17-dic, para el 19-dic)
+- `remo/src/hueco.tsx`: Tunel (tubo de roca en perspectiva, `heat` 0→1, `v`), Caedor (Wilson: `pose` fall/stand/hang, `mood` scream/hot/calm/puff), Gotas, Termo, Bogota (Monserrate, articulado, hueco en la calle),
+  Globo (la Tierra cortada, `k` -1…1 por dónde va), MarJava, Chorro (salida del agua), Trancon (carros de espaldas, `pito`). Ejemplo: stories/hueco_tierra.tsx.
+- `remo/src/sonido.tsx` (afiche impreso): Papel (`inv` crema/rojo/tinta), Ondas, Barras (ecualizador), Calavera (silbato, `blow`), Volumen, Mar (`loud`, `sil`), Hielo (`k`), Cabezas (100, 2 despiertas), Desvelado,
+  Entierro (`glow`), Cerebro, Oreja. Cartel y Num están en stories/sonidos_miedo.tsx.
+- `remo/src/album.tsx`: Sala1 (misma sala, `era` 98/106/115/126, `who` win/door/back/none, `n` conteo), Senor (`look`, `down`, `cam`, `grin`), Cara/Pariente (familia con edades), Foto (papel con fecha), Celular, Circulo (marcador),
+  Bola (reflejo), Espalda. `Zoom` (en foto_familiar.tsx) lleva un punto de la foto al centro; el svg necesita `overflow: 'visible'` para que no salgan franjas negras.
+- Perfiles de sonido: `caida_tierra`, `sonidos_raros`, `album_noche`. Efectos nuevos en sfx.py: caida_larga, caida_corta, magma, claxon, trancon, bloop_mar, hielo, zumbido, zumbido_fin, silbato, silbato_corto, hoja_album, flash_carga, flash_pum, marcador.
+- Tonos finos (flash_carga) y graves largos (bloop_mar) salen más duros de lo que parece: mide el RMS del tramo contra la voz y déjalos a ±3 dB.
+- Formato narrativo nuevo usado: «álbum de fotos» (misma escena, distintos años; el espectador busca al intruso).
+- Los datos con participación (oír, contar, buscar, adivinar) antes que la lista pasiva: océano fue el corto que menos retuvo (≈24 %).
+- Ideas para los próximos días: el muñeco de año viejo que respira (28–31-dic), el amigo secreto cuyo último regalo eres tú, datos de miedo de Navidad (22–23-dic, ver arriba).
