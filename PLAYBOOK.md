@@ -170,7 +170,7 @@ Sigue usando el 2D (1d) en la rutina diaria hasta que Diego apruebe el 3D. Pilot
 Diego: «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido». Por eso:
 - **Prohibida la música sintetizada** (`beat`, `beat2`, `cajita`, `tense`, `dark`, `piano`, `warm`): sfx.py ya la ignora. Nada de zumbidos ni bajos inventados de fondo.
 - Cada guion declara `PERFIL = "<perfil>"` según DÓNDE pasa / DE QUÉ trata el video. Ver la lista con `python3 engine/sonidos.py --perfiles`:
-  selva_pelea, selva, espacio, oceano, playa, pueblo_noche, casa_noche, finca, lluvia, tormenta, cueva, ciudad, centro_comercial, metro, estadio, fiesta, datos.
+  multitud_salta, prueba_ojos, carta_nino, selva_pelea, selva, espacio, oceano, playa, pueblo_noche, casa_noche, finca, lluvia, tormenta, cueva, ciudad, centro_comercial, metro, estadio, fiesta, datos.
   El perfil pone la cama de ambiente REAL y continua (selva con aves, bajo el agua, nave espacial, noche de pueblo con perros lejos…), el sonido de entrada y la transición.
   Si ningún perfil encaja, agrega uno nuevo en engine/sonidos.py con sonidos del repo GFXER/sfx-library (lista completa: `git ls-tree` del repo) y súmalo al catálogo.
 - CUES: cada cosa que SE VE o SE NOMBRA suena con su sonido real del catálogo `r:<clave>`: golpe → `r:punetazo`/`r:golpe_cuerpo`, cae → `r:caida_arena`,
@@ -387,3 +387,19 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Formato narrativo nuevo usado: «álbum de fotos» (misma escena, distintos años; el espectador busca al intruso).
 - Los datos con participación (oír, contar, buscar, adivinar) antes que la lista pasiva: océano fue el corto que menos retuvo (≈24 %).
 - Ideas para los próximos días: el muñeco de año viejo que respira (28–31-dic), el amigo secreto cuyo último regalo eres tú, datos de miedo de Navidad (22–23-dic, ver arriba).
+
+### Kits nuevos (18-dic, para el 20-dic)
+- `remo/src/salto.tsx`: `brinco(t)` (altura 0–1) y `golpe(t)` (sacudida al caer): TODOS los saltos caen juntos en 0,36 s + 0,72 s·k, así el sonido de cada caída sale de una lista (`_caidas` en stories/saltos_temblor/guion.py).
+  Piezas: Rayos, Nubia, Chancla, Grietas, Mini y Masa (filas de gente; `back` de espaldas), Tarima, Sismografo (`amp(t)`), PerroDormido, MapaSalta (Colombia con cara y piernas), Tinto, Mundo, Regla (escala 0–8),
+  Edificios (`sh` se mecen, `alarm` gente en las ventanas, `nums` números 1–5), Hincha (`bombo`), Vecino (en piyama), Globito.
+- `remo/src/prueba.tsx`: Negativo + Punto + Claro (POSTIMAGEN: 10 s quietos y después pantalla gris clara; se dibuja con los colores al revés; para ver el resultado: `convert cuadro.png -negate`), Cuenta, Ciego (punto ciego: ojo DERECHO,
+  cruz a la izquierda y objeto a la derecha, separados 840 px ≈ 20 cm de distancia en celular; arriba de y=800 para que los botones de TikTok no lo tapen), Pasos, OjoCorte, Bano (`m` deforma la cara), Cincuenta.
+  En estas pruebas: viñeta 0, grano 0, nada se mueve cerca del punto y sin subtítulos mientras se mira fijo.
+- `remo/src/carta.tsx`: Crayon (filtro que vuelve crayola cualquier dibujo: tiembla a 6 cuadros por segundo y deja grano de cera), Hoja, Letra (Gochi Hand, la instala setup.sh; `k` la va escribiendo), Ray (relleno a rayones), Mateo, Abril, Mama,
+  Cama, Cuarto, Nube, Noche, CaraMateo, Punteado, ManoLarga, Arriba (cuarto real desde el techo; `look`, `cr`), Colgando.
+- kit.tsx: `noCut: true` en el Meta quita el parpadeo negro de 0,12 s entre escenas (necesario si dos escenas seguidas son la misma imagen quieta).
+- Subtítulos: `capY` 1440–1480 (antes 1590) para que no los tape el texto del post en TikTok.
+- Perfiles de sonido: `multitud_salta`, `prueba_ojos`, `carta_nino`. Efectos nuevos en sfx.py: salto_masa, salto_lejos, bombo, temblor, taza, aguja, crayon, crayon_corto, crayon_cae, viga, viga_corta, aliento.
+- Formato narrativo nuevo usado: «carta en crayola» (la posdata cambia quién escribe y desde dónde).
+- Ideas para los próximos días: datos de Navidad (22–23-dic, ver arriba) pero con algo que HACER, no en lista; el amigo secreto cuyo último regalo eres tú (23–24-dic); el muñeco de año viejo que respira (28–31-dic); pregunta con número: ¿cuántas luces
+  de Navidad se necesitan para verse desde el espacio? (la NASA midió ciudades 20–50 % más brillantes en diciembre; verificar).

@@ -555,6 +555,50 @@ def marcador(d=0.7):
 FX.update({"caida_larga": caida_larga, "caida_corta": lambda: caida_larga(1.2), "magma": magma, "claxon": claxon, "trancon": trancon, "bloop_mar": bloop_mar, "hielo": hielo, "zumbido": zumbido,
            "zumbido_fin": lambda: zumbido(1.95), "silbato": silbato, "silbato_corto": lambda: silbato(0.9), "hoja_album": hoja_album, "flash_carga": lambda: flash_carga(1.35), "flash_pum": flash_pum, "marcador": marcador})
 
+# 20-dic: gente que salta / pruebas para los ojos / carta en crayola
+def salto_masa(g=1.0):
+    """Mucha gente que cae al tiempo: golpe grave del piso + montón de pisadas que no caen exactamente juntas."""
+    o = np.zeros(int(0.7 * SR)); tt = T(0.45); put(o, np.sin(2 * np.pi * (46 + 40 * np.exp(-tt * 22)) * tt) * env(len(tt), 0.003, 0.11) * 1.5, 0.03)
+    for k in range(46): m = int(0.05 * SR); put(o, bp(rng.normal(0, 1, m), 110, 1500) * env(m, 0.0008, 0.014) * rng.uniform(0.15, 0.55), abs(rng.normal(0.045, 0.035)))
+    return o * g
+def bombo():
+    """Bombo de barra: parche grande con golpe de maza."""
+    o = np.zeros(int(0.8 * SR)); tt = T(0.7); put(o, np.sin(2 * np.pi * (62 * tt + 1.6 * (1 - np.exp(-tt * 26)))) * env(len(tt), 0.002, 0.16) * 1.6, 0)
+    m = int(0.05 * SR); put(o, bp(rng.normal(0, 1, m), 300, 2600) * env(m, 0.0005, 0.008) * 1.1, 0); return o
+def temblor(d=2.0):
+    """Edificio que vibra: retumbo grave + vidrios y puertas que traquetean."""
+    tt = T(d); e = np.minimum(1, np.minimum(tt / 0.25, (d - tt) / 0.5)); o = lp(rng.normal(0, 1, len(tt)), 70) * 4.0 * e
+    for k in range(int(d * 26)): m = int(0.035 * SR); f = rng.uniform(1700, 4200); put(o, (np.sin(2 * np.pi * f * T(0.035)) + 0.5 * rng.normal(0, 1, m)) * env(m, 0.0004, 0.006) * rng.uniform(0.1, 0.38), rng.uniform(0.1, d - 0.35))
+    return o
+def taza():
+    """Pocillo que tiembla en el plato: repique cortico de loza."""
+    o = np.zeros(int(0.5 * SR))
+    for k in range(7): m = int(0.07 * SR); f = rng.choice([2650, 3120, 3480]); put(o, (np.sin(2 * np.pi * f * T(0.07)) + 0.5 * np.sin(2 * np.pi * f * 2.31 * T(0.07))) * env(m, 0.0003, 0.013) * (0.8 - k * 0.09), k * 0.047)
+    return o
+def aguja(d=2.4):
+    """Aguja de sismógrafo rayando el papel, con el motorcito del rollo."""
+    tt = T(d); r = np.abs(np.sin(2 * np.pi * 5.5 * tt)) ** 0.7 * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 0.7 * tt)))
+    return (bp(rng.normal(0, 1, len(tt)), 1800, 5600) * r * 0.4 + np.sin(2 * np.pi * 118 * tt) * 0.1) * np.minimum(1, np.minimum(tt / 0.08, (d - tt) / 0.2))
+def crayon(d=0.9):
+    """Crayola que raya la hoja: trazos de ida y vuelta, cerosos."""
+    tt = T(d); v = np.abs(np.sin(2 * np.pi * 3.6 * tt + 0.6 * np.sin(2 * np.pi * 1.1 * tt)))
+    return bp(rng.normal(0, 1, len(tt)), 700, 3300) * v ** 0.8 * np.minimum(1, np.minimum(tt / 0.04, (d - tt) / 0.08)) * 0.62
+def crayon_cae():
+    """Crayola que cae sobre el papel, rebota dos veces y rueda."""
+    o = np.zeros(int(0.9 * SR))
+    for k, g in ((0.0, 1.0), (0.13, 0.5), (0.21, 0.28)): m = int(0.05 * SR); put(o, (np.sin(2 * np.pi * 1250 * T(0.05)) + 0.6 * np.sin(2 * np.pi * 2140 * T(0.05)) + 0.5 * rng.normal(0, 1, m)) * env(m, 0.0003, 0.009) * g * 1.4, k)
+    for k in range(9): m = int(0.012 * SR); put(o, bp(rng.normal(0, 1, m), 900, 3200) * env(m, 0.0003, 0.003) * 0.35 * (1 - k / 10), 0.28 + k * 0.045)
+    return o
+def viga(d=1.3):
+    """Madera del techo que cruje con un peso encima."""
+    tt = T(d); f = 92 + 46 * np.sin(np.pi * tt / d) + 9 * np.sin(2 * np.pi * 2.3 * tt); pul = np.maximum(0, np.sin(2 * np.pi * np.cumsum(f * 0.32) / SR)) ** 12
+    return bp(pul * rng.normal(1, 0.35, len(tt)), 180, 2400) * np.sin(np.pi * tt / d) ** 0.7 * 2.6
+def aliento(d=1.1):
+    """Respiración pasito, muy cerca del oído."""
+    tt = T(d); n = rng.normal(0, 1, len(tt)); return (bp(n, 600, 2600) + 0.5 * bp(n, 3000, 7000)) * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 1.6 * 0.7
+FX.update({"salto_masa": salto_masa, "salto_lejos": lambda: lp(salto_masa(), 420), "bombo": bombo, "temblor": temblor, "taza": taza, "aguja": aguja, "crayon": crayon, "crayon_corto": lambda: crayon(0.45),
+           "crayon_cae": crayon_cae, "viga": viga, "viga_corta": lambda: viga(0.7), "aliento": aliento})
+
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -563,7 +607,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",

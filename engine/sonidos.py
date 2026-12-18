@@ -198,6 +198,12 @@ PERFILES = {
                       "paleta": "bajo_agua olas gotas golpe_piso latido (+ bloop_mar, hielo, zumbido, silbato sintetizados)"},
     "album_noche": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "obturador", "trans": None,
                     "paleta": "obturador tic_tac latido puerta_chirrido (+ hoja_album, flash_carga, marcador sintetizados)"},
+    "multitud_salta": {"camas": [("multitud_habla", 1.0), ("estadio", 0.5)], "entrada": "gente_grita", "trans": None,
+                       "paleta": "ovacion gente_grita error pop swoosh ciudad (+ salto_masa, salto_lejos, bombo, temblor, taza, aguja, ronquido sintetizados)"},
+    "prueba_ojos": {"camas": [("cuarto", 1.0), ("noche_casa", 0.4)], "entrada": "sci_swell", "trans": None,
+                    "paleta": "tic_tac latido riser_corte gotas golpe_seco pop bloop reloj_campanada (+ aliento sintetizado)"},
+    "carta_nino": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "puerta_chirrido", "trans": None,
+                   "paleta": "golpe_seco swoosh latido tic_tac terror_largo (+ crayon, crayon_cae, viga, aliento sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

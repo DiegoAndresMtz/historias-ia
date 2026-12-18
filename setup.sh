@@ -17,6 +17,10 @@ if ! fc-list | grep -qi montserrat; then
   curl -sL -o "$F/CrimsonText-Italic.ttf" "$G/crimsontext/CrimsonText-Italic.ttf"
   fc-cache -f >/dev/null
 fi
+# Letra de niña (Gochi Hand, OFL) para cartas y dibujos en crayola (remo/src/carta.tsx)
+if ! fc-list | grep -qi "gochi"; then
+  F=/usr/local/share/fonts/hv; mkdir -p $F; curl -sL -o "$F/GochiHand.ttf" https://raw.githubusercontent.com/google/fonts/main/ofl/gochihand/GochiHand-Regular.ttf; fc-cache -f >/dev/null
+fi
 echo "Listo: librerías, voz y fuentes instaladas."
 # Motor de animación Remotion (personajes Open Peeps, CC0)
 if [ -f remo/package.json ]; then (cd remo && npm ci --silent --no-audit --no-fund) && echo "Remotion listo"; fi
