@@ -204,6 +204,12 @@ PERFILES = {
                     "paleta": "tic_tac latido riser_corte gotas golpe_seco pop bloop reloj_campanada (+ aliento sintetizado)"},
     "carta_nino": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "puerta_chirrido", "trans": None,
                    "paleta": "golpe_seco swoosh latido tic_tac terror_largo (+ crayon, crayon_cae, viga, aliento sintetizados)"},
+    "noche_mosquitos": {"camas": [("pantano", 1.0), ("insectos", 0.5)], "entrada": "swoosh", "trans": None,
+                        "paleta": "cachetada burbujas tic_tac golpe_piso caida_bajo pop viento (+ mosco, mosco_cerca, enjambre, chupa, goteo, contador sintetizados)"},
+    "concurso_mentira": {"camas": [("cuarto", 1.0), ("oficina", 0.5)], "entrada": "pop_luz", "trans": None,
+                         "paleta": "finca bajo_agua viento redoble error acierto micro_bip pop golpe_seco puerta_chirrido (+ correteo, losa, goteo, contador, viscoso, aguja sintetizados)"},
+    "sala_juego": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "swipe", "trans": None,
+                   "paleta": "tic_tac cerradura puerta_chirrido latido caida_bajo terror_largo pop (+ marcador, hoja_album, cortina, correteo, aliento sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

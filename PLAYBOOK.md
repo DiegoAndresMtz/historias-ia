@@ -170,7 +170,7 @@ Sigue usando el 2D (1d) en la rutina diaria hasta que Diego apruebe el 3D. Pilot
 Diego: «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido». Por eso:
 - **Prohibida la música sintetizada** (`beat`, `beat2`, `cajita`, `tense`, `dark`, `piano`, `warm`): sfx.py ya la ignora. Nada de zumbidos ni bajos inventados de fondo.
 - Cada guion declara `PERFIL = "<perfil>"` según DÓNDE pasa / DE QUÉ trata el video. Ver la lista con `python3 engine/sonidos.py --perfiles`:
-  multitud_salta, prueba_ojos, carta_nino, selva_pelea, selva, espacio, oceano, playa, pueblo_noche, casa_noche, finca, lluvia, tormenta, cueva, ciudad, centro_comercial, metro, estadio, fiesta, datos.
+  noche_mosquitos, concurso_mentira, sala_juego, multitud_salta, prueba_ojos, carta_nino, selva_pelea, selva, espacio, oceano, playa, pueblo_noche, casa_noche, finca, lluvia, tormenta, cueva, ciudad, centro_comercial, metro, estadio, fiesta, datos.
   El perfil pone la cama de ambiente REAL y continua (selva con aves, bajo el agua, nave espacial, noche de pueblo con perros lejos…), el sonido de entrada y la transición.
   Si ningún perfil encaja, agrega uno nuevo en engine/sonidos.py con sonidos del repo GFXER/sfx-library (lista completa: `git ls-tree` del repo) y súmalo al catálogo.
 - CUES: cada cosa que SE VE o SE NOMBRA suena con su sonido real del catálogo `r:<clave>`: golpe → `r:punetazo`/`r:golpe_cuerpo`, cae → `r:caida_arena`,
@@ -403,3 +403,15 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Formato narrativo nuevo usado: «carta en crayola» (la posdata cambia quién escribe y desde dónde).
 - Ideas para los próximos días: datos de Navidad (22–23-dic, ver arriba) pero con algo que HACER, no en lista; el amigo secreto cuyo último regalo eres tú (23–24-dic); el muñeco de año viejo que respira (28–31-dic); pregunta con número: ¿cuántas luces
   de Navidad se necesitan para verse desde el espacio? (la NASA midió ciudades 20–50 % más brillantes en diciembre; verificar).
+
+### Kits nuevos (19-dic, para el 21-dic)
+- `remo/src/mosquitos.tsx`: Zancudo (origen = punta del pico; `fill` barriga que se llena de sangre, `fly`, `crown`), Jairo (cara de frente, `pale` se queda sin sangre), Nube (enjambre: `n`, `k`, `hole` deja libre el centro), Cuchara, Bolsa, Gotas,
+  Cuerpo (silueta de vidrio con el nivel `p` 1→0: sirve para cualquier «cuánto de tu cuerpo…»), Tundra, Trono (animal sobre el mundo), Brazo (`slap`), RelojDos, Num (número gigante). Ejemplo: stories/mosquitos.tsx.
+- `remo/src/juego.tsx`: Maquina (el Mentirómetro: televisor de concurso con ojos, `needle` -1 verdad … 1 mentira, `hot` botones encendidos; los hijos se dibujan en la pantalla de 940×900), Pollo (Mike), Granja, Gotero, Calendario, Pez, BocaPez, Bicho, Mar2,
+  Bovedas, Vitrina, Mano, Pueblo. Ejemplo: stories/dato_falso.tsx. La Maquina se puede volver a usar cada 2–3 semanas con otros 3 datos (no antes) y cambiando el giro.
+- `remo/src/pasatiempo.tsx`: Pagina (hoja con dos dibujos de 1000×560), Sala (`time`, `door`, `yo`, `man`, `feet`), Lapiz (círculo rojo con número), Nota (letra a mano), Flecha, YoSale; y la casa real: RelojReal, PuertaReal (`turn`), CortinaReal (`k`).
+  `Z` (en diferencias.tsx) lleva cualquier punto de la hoja al centro con zoom. Ejemplo: stories/diferencias.tsx.
+- Perfiles de sonido: `noche_mosquitos`, `concurso_mentira`, `sala_juego`. Efectos nuevos en sfx.py: mosco, mosco_cerca, mosco_corto, enjambre, enjambre_largo, chupa, goteo, contador, correteo (_corto/_largo), losa, cortina.
+- `r:caida_bajo` en un hueco sin voz sale más duro que el narrador: úsalo a 0,25–0,35.
+- Formato narrativo nuevo usado: «pasatiempo de revista» (encuentra las diferencias, con una quinta escondida que se pregunta en el texto del post).
+- Ideas para los próximos días: datos de Navidad con algo que HACER (22–23-dic), el amigo secreto cuyo último regalo eres tú (23–24-dic), el muñeco de año viejo que respira (28–31-dic), ¿cuántas luces de Navidad se necesitan para verse desde el espacio? (verificar).

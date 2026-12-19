@@ -599,6 +599,53 @@ def aliento(d=1.1):
 FX.update({"salto_masa": salto_masa, "salto_lejos": lambda: lp(salto_masa(), 420), "bombo": bombo, "temblor": temblor, "taza": taza, "aguja": aguja, "crayon": crayon, "crayon_corto": lambda: crayon(0.45),
            "crayon_cae": crayon_cae, "viga": viga, "viga_corta": lambda: viga(0.7), "aliento": aliento})
 
+# 21-dic: mosquitos / concurso «uno es mentira» / pasatiempo de las diferencias
+def mosco(d=1.6, cerca=False):
+    """Zumbido de mosquito que pasa por la oreja: aleteo de ~560 Hz con armónicos, tono que tiembla y volumen que se acerca y se aleja."""
+    tt = T(d); j = lp(rng.normal(0, 1, len(tt)), 5); j = j / (np.abs(j).max() + 1e-9); f = 560 * (1 + 0.07 * j + 0.03 * np.sin(2 * np.pi * 1.3 * tt)) * np.interp(tt, [0, d * 0.5, d], [1.05, 1.0, 0.9])
+    ph = 2 * np.pi * np.cumsum(f) / SR; v = np.sin(ph) + 0.55 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph) + 0.18 * np.sin(4 * ph)
+    e = np.minimum(1, np.minimum(tt / 0.25, (d - tt) / 0.3)) if cerca else np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 1.4
+    return v * e * (0.85 + 0.15 * j) * 0.34
+def enjambre(d=3.0):
+    """Nube de mosquitos: muchos aleteos desafinados que se montan."""
+    tt = T(d); o = np.zeros(len(tt))
+    for k in range(16):
+        j = lp(rng.normal(0, 1, len(tt)), 3); j = j / (np.abs(j).max() + 1e-9); f = rng.uniform(380, 760) * (1 + 0.06 * j); ph = 2 * np.pi * np.cumsum(f) / SR
+        o += (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * (0.5 + 0.5 * np.sin(2 * np.pi * rng.uniform(0.2, 0.9) * tt + rng.uniform(0, 6)))
+    return o * 0.075 * np.minimum(1, np.minimum(tt / 0.4, (d - tt) / 0.5))
+def chupa(d=1.6):
+    """Sorbo por un pitillo: gorgoteo que sube."""
+    tt = T(d); k = tt / d; g = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(16 + 10 * k + 3 * np.sin(2 * np.pi * 3 * tt)) / SR)); g = lp(g, 70)
+    n = rng.normal(0, 1, len(tt)); return (bp(n, 500, 1500) * (1 - k) + bp(n, 1100, 3400) * k) * g * np.minimum(1, np.minimum(tt / 0.1, (d - tt) / 0.12)) * 0.9
+def goteo():
+    """Una gota que cae: «plip» redondo."""
+    tt = T(0.16); f = 620 + 900 * (tt / 0.16) ** 1.6; return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.002, 0.035) * 1.1
+def contador(d=1.0):
+    """Número que sube a toda: tictac de contador mecánico que se acelera."""
+    o = np.zeros(int((d + 0.06) * SR)); k = 0.0
+    while k < d:
+        m = int(0.012 * SR); put(o, bp(rng.normal(0, 1, m), 1500, 5200) * env(m, 0.0003, 0.0025) * 1.5 + np.sin(2 * np.pi * 1300 * T(0.012)[:m]) * env(m, 0.0003, 0.003) * 0.6, k, 0.7); k += 0.07 - 0.035 * k / d
+    return o
+def correteo(d=2.0, v=4.77):
+    """Patas (o medias) que corren: golpecitos parejos en piso duro."""
+    o = np.zeros(int((d + 0.1) * SR)); k = 0.0; i = 0
+    while k < d:
+        m = int(0.05 * SR); put(o, bp(rng.normal(0, 1, m), 180, 1900) * env(m, 0.0008, 0.011) * 1.5 + np.sin(2 * np.pi * 170 * T(0.05)) * env(m, 0.001, 0.014) * 0.6, k, 1.0 if i % 2 else 0.78); k += 1 / v; i += 1
+    return o
+def losa(d=0.8):
+    """Lápida que se corre: piedra contra piedra y golpe al caer."""
+    tt = T(d); o = np.zeros(int((d + 0.5) * SR)); r = 0.5 + 0.5 * (rng.uniform(0, 1, len(tt) // 300 + 1).repeat(300)[:len(tt)] > 0.4)
+    put(o, (bp(rng.normal(0, 1, len(tt)), 120, 900) * 1.5 + bp(rng.normal(0, 1, len(tt)), 1200, 3500) * 0.3) * lp(r, 90) * np.sin(np.pi * tt / d) ** 0.6, 0)
+    t2 = T(0.4); put(o, np.sin(2 * np.pi * (70 + 50 * np.exp(-t2 * 25)) * t2) * env(len(t2), 0.002, 0.09) * 1.5 + lp(rng.normal(0, 1, len(t2)), 900) * env(len(t2), 0.001, 0.03) * 1.6, d * 0.9); return o
+def cortina(d=0.95):
+    """Cortina que alguien corre despacio: argollas en el tubo + tela."""
+    tt = T(d); o = bp(rng.normal(0, 1, len(tt)), 500, 3800) * np.sin(np.pi * tt / d) ** 0.8 * 0.35; o = np.concatenate([o, np.zeros(int(0.2 * SR))])
+    for k in range(9):
+        m = int(0.09 * SR); f = rng.uniform(2300, 3900); put(o, (np.sin(2 * np.pi * f * T(0.09)) + 0.5 * np.sin(2 * np.pi * f * 1.52 * T(0.09))) * env(m, 0.0004, 0.014) * rng.uniform(0.3, 0.8), 0.04 + k * d / 10 + rng.uniform(0, 0.03))
+    return o
+FX.update({"mosco": mosco, "mosco_cerca": lambda: mosco(3.6, True), "mosco_corto": lambda: mosco(0.9), "enjambre": enjambre, "enjambre_largo": lambda: enjambre(6.4), "chupa": chupa, "goteo": goteo, "contador": contador,
+           "correteo": correteo, "correteo_largo": lambda: correteo(3.1), "correteo_corto": lambda: correteo(1.2), "losa": losa, "cortina": cortina})
+
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -607,7 +654,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",
