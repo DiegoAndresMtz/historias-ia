@@ -210,6 +210,12 @@ PERFILES = {
                          "paleta": "finca bajo_agua viento redoble error acierto micro_bip pop golpe_seco puerta_chirrido (+ correteo, losa, goteo, contador, viscoso, aguja sintetizados)"},
     "sala_juego": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "swipe", "trans": None,
                    "paleta": "tic_tac cerradura puerta_chirrido latido caida_bajo terror_largo pop (+ marcador, hoja_album, cortina, correteo, aliento sintetizados)"},
+    "cielo_globos": {"camas": [("viento", 1.0), ("ciudad_alto", 0.4)], "entrada": "swoosh", "trans": None,
+                     "paleta": "pop swoosh aterriza olas radio_astronauta estatica caida_bajo (+ globo_roce, helio, moneda, arroz, contador sintetizados)"},
+    "pulso_papel": {"camas": [("cuarto", 1.0), ("noche_casa", 0.35)], "entrada": "latido", "trans": None,
+                    "paleta": "latido tic_tac reloj_campanada pop swipe metro (+ chispa, papel_capa, contador sintetizados)"},
+    "nota_de_voz": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "notif_app", "trans": None,
+                    "paleta": "viento noche notif_app latido terror_largo estatica (+ pasos_grava, pasos_corre, grabando, aliento sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

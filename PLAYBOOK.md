@@ -170,7 +170,7 @@ Sigue usando el 2D (1d) en la rutina diaria hasta que Diego apruebe el 3D. Pilot
 Diego: «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido». Por eso:
 - **Prohibida la música sintetizada** (`beat`, `beat2`, `cajita`, `tense`, `dark`, `piano`, `warm`): sfx.py ya la ignora. Nada de zumbidos ni bajos inventados de fondo.
 - Cada guion declara `PERFIL = "<perfil>"` según DÓNDE pasa / DE QUÉ trata el video. Ver la lista con `python3 engine/sonidos.py --perfiles`:
-  noche_mosquitos, concurso_mentira, sala_juego, multitud_salta, prueba_ojos, carta_nino, selva_pelea, selva, espacio, oceano, playa, pueblo_noche, casa_noche, finca, lluvia, tormenta, cueva, ciudad, centro_comercial, metro, estadio, fiesta, datos.
+  cielo_globos, pulso_papel, nota_de_voz, noche_mosquitos, concurso_mentira, sala_juego, multitud_salta, prueba_ojos, carta_nino, selva_pelea, selva, espacio, oceano, playa, pueblo_noche, casa_noche, finca, lluvia, tormenta, cueva, ciudad, centro_comercial, metro, estadio, fiesta, datos.
   El perfil pone la cama de ambiente REAL y continua (selva con aves, bajo el agua, nave espacial, noche de pueblo con perros lejos…), el sonido de entrada y la transición.
   Si ningún perfil encaja, agrega uno nuevo en engine/sonidos.py con sonidos del repo GFXER/sfx-library (lista completa: `git ls-tree` del repo) y súmalo al catálogo.
 - CUES: cada cosa que SE VE o SE NOMBRA suena con su sonido real del catálogo `r:<clave>`: golpe → `r:punetazo`/`r:golpe_cuerpo`, cae → `r:caida_arena`,
@@ -415,3 +415,14 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - `r:caida_bajo` en un hueco sin voz sale más duro que el narrador: úsalo a 0,25–0,35.
 - Formato narrativo nuevo usado: «pasatiempo de revista» (encuentra las diferencias, con una quinta escondida que se pregunta en el texto del post).
 - Ideas para los próximos días: datos de Navidad con algo que HACER (22–23-dic), el amigo secreto cuyo último regalo eres tú (23–24-dic), el muñeco de año viejo que respira (28–31-dic), ¿cuántas luces de Navidad se necesitan para verse desde el espacio? (verificar).
+
+### Kits nuevos (20-dic, para el 22-dic)
+- `remo/src/globos.tsx`: Cielo (`a`/`b` colores), Nubes (`v` velocidad: suben o bajan), Globo, Racimo (`n` globos con cuerdas a un punto; `k` cuántos han salido, `pops(i)` cuáles revientan), Penol (Guatapé desde arriba), Kelly (`pose` hang/stand, `mood`), Moneda, Arroz, Bascula,
+  Casita, Silla (silueta), Altimetro, Gps, MarTarde, Gavilan (`peck`), Num. Ejemplo: stories/globos.tsx. Los POPS del guion usan la misma fórmula `rnd` que el .tsx para que cada globo suene cuando revienta.
+- `remo/src/corazon.tsx` (cartulina recortada, sin contornos): P (pieza con sombra corrida), Fondo (capas con hueco; `cols` de 5 colores), Corazon (`b` = latido), `lat(t, bpm)` (latido doble; el sonido va con la misma fórmula en el guion: L72 / L96), Vera (dos dedos en el cuello), Chispa, Caja, Dormida, Extrano, Onda,
+  RelojNoche, Hojita, Cuenta (aro de n segundos). Ejemplo: stories/tu_corazon.tsx. Cuando el que mira tiene que contar algo de su cuerpo, la pantalla y el sonido se quedan quietos.
+- `remo/src/nota.tsx` (la onda del audio es el escenario): Onda (`h(i)` altura de cada barra, `pos` por dónde va), Anda (caminante de perfil nico/pau, `run`, `quieto`, `voltea`), Alto (del ancho de una barra), Encab (nombre, nota, tiempo; va FUERA de Cam para que el zoom no lo corte), Burbuja, PauCara (`mood` juego/risa/llanto), CuartoNico, Pantalla.
+  Ejemplo: stories/aguinaldo.tsx.
+- Voces nuevas en tts.py: "E" (nota de voz grabada en la calle) y "F" (la misma, pegada al micrófono). Perfiles: `cielo_globos`, `pulso_papel`, `nota_de_voz`. Efectos nuevos en sfx.py: globo_roce (1), globo_pum, helio, moneda (1), arroz, chispa, papel_capa, pasos_grava, pasos_corre, pasos_huye, pasos_lentos, grabando.
+- Formato narrativo nuevo usado: «notas de voz» (el juego real de los aguinaldos «hablar y no contestar»; la última línea no lleva subtítulo, va en letra grande).
+- Ideas para los próximos días: el amigo secreto cuyo último regalo eres tú (23–24-dic), Nochebuena (24-dic), el muñeco de año viejo que respira (28–31-dic), ¿cuántas luces de Navidad se necesitan para verse desde el espacio? (verificar), ¿cuántas uvas…? (31-dic).

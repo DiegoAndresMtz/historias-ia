@@ -35,6 +35,8 @@ VOICES = {
     "H": (V("ef_dora"), 0.98, 1.2),                                   # niño gigante (afuera del calendario): niño + eco enorme y un cuerpo grave debajo
     "Q": (0.85 * V("em_santa") + 0.15 * V("em_alex"), 0.88, 0.93),    # don Álvaro por el parlante del GPS (cálido, filtro de parlante chiquito)
     "S": (0.85 * V("em_santa") + 0.15 * V("em_alex"), 0.8, 0.9),      # don Álvaro sentado al lado: sin filtro, cerquita
+    "E": (0.9 * V("em_alex") + 0.1 * V("am_michael"), 1.0, 1.06),    # Nico en una nota de voz (micrófono de celular, afuera, con viento)
+    "F": (0.9 * V("em_alex") + 0.1 * V("am_michael"), 0.8, 1.0),     # Nico en la última nota: pegado al micrófono, despacio
     "U": (V("em_santa"), 0.98, 0.95),                                 # don Aurelio, el mayordomo (voz normal, agitada)
 }
 # efectos extra por voz: L = sollozo tembloroso + eco de río + una segunda voz fantasma una octava abajo
@@ -57,6 +59,10 @@ EXTRA["H"] = ("asplit[a][b];[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=90
 # Q = parlante de celular (banda media, un poco saturado); S = al oído, dentro del carro (graves cerca y un rebote cortico de cabina)
 EXTRA["Q"] = "highpass=f=380,lowpass=f=3800,equalizer=f=1500:t=q:w=1.2:g=4,acrusher=bits=9:mix=0.18,volume=1.35,aecho=0.5:0.25:14:0.2"
 EXTRA["S"] = "equalizer=f=160:t=q:w=1:g=5,equalizer=f=3200:t=q:w=1:g=2,aecho=0.6:0.3:22|41:0.22|0.12"
+# E = nota de voz grabada en la calle (celular, banda angosta); F = la misma voz, sin aire, pegada al micrófono y con un hilo grave debajo
+EXTRA["E"] = "highpass=f=330,lowpass=f=4200,equalizer=f=1800:t=q:w=1.2:g=4,acrusher=bits=9:mix=0.15,volume=1.4"
+EXTRA["F"] = ("asplit[a][b];[b]rubberband=pitch=0.6:formant=shifted,lowpass=f=1200,adelay=30,volume=0.4[g];[a][g]amix=inputs=2:normalize=0,"
+              "highpass=f=140,lowpass=f=5200,aecho=0.6:0.35:24|60:0.25|0.14")
 def chain(pitch):
     return (f"rubberband=pitch={pitch}:formant=preserved,highpass=f=55,equalizer=f=120:t=q:w=1.2:g=3,"
             "equalizer=f=2800:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2,"

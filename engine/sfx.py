@@ -646,6 +646,59 @@ def cortina(d=0.95):
 FX.update({"mosco": mosco, "mosco_cerca": lambda: mosco(3.6, True), "mosco_corto": lambda: mosco(0.9), "enjambre": enjambre, "enjambre_largo": lambda: enjambre(6.4), "chupa": chupa, "goteo": goteo, "contador": contador,
            "correteo": correteo, "correteo_largo": lambda: correteo(3.1), "correteo_corto": lambda: correteo(1.2), "losa": losa, "cortina": cortina})
 
+# 22-dic: globos de helio / tu corazón / nota de voz
+def globo_roce(n=2):
+    """Caucho de globo que se frota: chillido corto que sube y baja."""
+    o = np.zeros(int((0.3 * n + 0.1) * SR))
+    for k in range(n):
+        d = rng.uniform(0.14, 0.24); tt = T(d); f = rng.uniform(620, 900) * (1 + 0.35 * np.sin(np.pi * tt / d) + 0.04 * np.sign(np.sin(2 * np.pi * 47 * tt))); ph = 2 * np.pi * np.cumsum(f) / SR
+        put(o, bp(np.sign(np.sin(ph)) * 0.5 + np.sin(2 * ph) * 0.3, 500, 4200) * np.sin(np.pi * tt / d) ** 0.7 * (0.7 + 0.3 * np.sin(2 * np.pi * 60 * tt)), k * 0.3)
+    return o * 0.6
+def helio(d=0.8):
+    """Globo que se infla con el tanque: siseo que se va tapando."""
+    tt = T(d); k = tt / d; n = rng.normal(0, 1, len(tt)); return (bp(n, 1800, 7000) * (1 - 0.6 * k) + bp(n, 700, 2000) * k * 0.8) * np.minimum(1, np.minimum(tt / 0.04, (d - tt) / 0.08)) * 0.55
+def moneda(n=2):
+    """Monedas que caen y tintinean."""
+    o = np.zeros(int((0.28 * n + 0.5) * SR))
+    for k in range(n):
+        for j, dt in enumerate((0, 0.09, 0.15)):
+            tt = T(0.35); put(o, sum(a * np.sin(2 * np.pi * f * tt) for f, a in ((3150 + 180 * k, 1), (5230 + 120 * k, 0.6), (7410, 0.35))) * env(len(tt), 0.0005, 0.06) * (0.6 ** j), k * 0.28 + dt)
+    return o * 0.5
+def arroz(d=0.7):
+    """Bolsa de granos que cae: golpe blando y granos que se acomodan."""
+    o = np.zeros(int((d + 0.1) * SR)); m = int(0.12 * SR); put(o, lp(rng.normal(0, 1, m), 350) * env(m, 0.002, 0.035) * 3, 0)
+    for k in range(130):
+        q = int(0.006 * SR); put(o, hp(rng.normal(0, 1, q), 2500) * env(q, 0.0002, 0.0015) * rng.uniform(0.2, 0.7), min(d, rng.exponential(0.16)))
+    return o
+def chispa(n=3):
+    """Chispa eléctrica chiquita."""
+    o = np.zeros(int(0.55 * SR)); k = 0.0
+    for i in range(n):
+        d = rng.uniform(0.05, 0.12); tt = T(d); put(o, (hp(rng.normal(0, 1, len(tt)), 2200) * (rng.uniform(0, 1, len(tt) // 60 + 1).repeat(60)[:len(tt)] > 0.45) + 0.5 * np.sign(np.sin(2 * np.pi * 120 * tt))) * env(len(tt), 0.0005, d / 2), k); k += d + rng.uniform(0.02, 0.06)
+    return o * 0.7
+def papel_capa():
+    """Capa de cartulina que se desliza y se asienta."""
+    tt = T(0.32); o = np.zeros(int(0.45 * SR)); put(o, bp(rng.normal(0, 1, len(tt)), 900, 5200) * np.sin(np.pi * tt / 0.32) ** 1.3 * 0.45, 0)
+    m = int(0.06 * SR); put(o, bp(rng.normal(0, 1, m), 250, 1600) * env(m, 0.001, 0.012) * 1.6, 0.29); return o
+def pasos_grava(d=2.0, v=1.9):
+    """Pasos en carretera destapada: cada pisada cruje en dos tiempos."""
+    o = np.zeros(int((d + 0.2) * SR)); k = 0.0; i = 0
+    while k < d:
+        for dt, g in ((0, 1), (0.07, 0.6)):
+            m = int(0.09 * SR); put(o, (bp(rng.normal(0, 1, m), 700, 5200) * (rng.uniform(0, 1, m // 90 + 1).repeat(90)[:m] > 0.3) * 0.8 + lp(rng.normal(0, 1, m), 260) * 1.4) * env(m, 0.002, 0.026), k + dt, g * (1 if i % 2 else 0.8))
+        k += 1 / v; i += 1
+    return o
+def grabando():
+    """El celular empieza a grabar una nota: dos toques suaves que bajan."""
+    o = np.zeros(int(0.4 * SR))
+    for i, f in enumerate((880, 660)): tt = T(0.14); put(o, np.sin(2 * np.pi * f * tt) * env(len(tt), 0.004, 0.05), i * 0.12)
+    return o * 0.8
+def globo_pum():
+    """Globo que revienta: chasquido seco con un cuerpecito de aire."""
+    m = int(0.14 * SR); n = rng.normal(0, 1, m); return hp(n, 900) * env(m, 0.0003, 0.008) * 2.2 + bp(n, 200, 1200) * env(m, 0.0004, 0.022) * 1.6
+FX.update({"globo_pum": globo_pum, "moneda1": lambda: moneda(1), "pasos_huye": lambda: pasos_grava(1.2, 4.6), "globo_roce": globo_roce, "globo_roce1": lambda: globo_roce(1), "helio": helio, "moneda": moneda, "arroz": arroz, "chispa": chispa, "papel_capa": papel_capa, "pasos_grava": pasos_grava, "pasos_corre": lambda: pasos_grava(2.6, 3.4),
+           "pasos_lentos": lambda: pasos_grava(3.4, 1.25), "grabando": grabando})
+
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -654,7 +707,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",
