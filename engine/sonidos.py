@@ -216,6 +216,13 @@ PERFILES = {
                     "paleta": "latido tic_tac reloj_campanada pop swipe metro (+ chispa, papel_capa, contador sintetizados)"},
     "nota_de_voz": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "notif_app", "trans": None,
                     "paleta": "viento noche notif_app latido terror_largo estatica (+ pasos_grava, pasos_corre, grabando, aliento sintetizados)"},
+    # 21-dic (para el 23-dic)
+    "desvelo_noche": {"camas": [("noche", 1.0), ("cuarto", 0.4)], "entrada": "tic_tac", "trans": None,
+                      "paleta": "tic_tac reloj_campanada alarma pop swoosh error acierto light-switch-sound-2579 (+ contador, bostezo, rata, calendario sintetizados)"},
+    "teatro_sombras": {"camas": [("fogata", 1.0), ("viento", 0.45)], "entrada": "suspenso_golpe", "trans": None,
+                       "paleta": "puerta_chirrido portazo caballo tic_tac golpe_seco viento latido (+ mandibula, toc_toc, escoba, paja, piedritas, ronroneo_grande, zarpazo sintetizados)"},
+    "trend_cuarto": {"camas": [("cuarto", 1.0), ("noche_casa", 0.45)], "entrada": "light-switch-sound-2579", "trans": None,
+                     "paleta": "notif_app swipe obturador latido terror_largo caida_bajo (+ sube_video, tic_ojo, vibra, escalofrio sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

@@ -699,6 +699,104 @@ def globo_pum():
 FX.update({"globo_pum": globo_pum, "moneda1": lambda: moneda(1), "pasos_huye": lambda: pasos_grava(1.2, 4.6), "globo_roce": globo_roce, "globo_roce1": lambda: globo_roce(1), "helio": helio, "moneda": moneda, "arroz": arroz, "chispa": chispa, "papel_capa": papel_capa, "pasos_grava": pasos_grava, "pasos_corre": lambda: pasos_grava(2.6, 3.4),
            "pasos_lentos": lambda: pasos_grava(3.4, 1.25), "grabando": grabando})
 
+# ==== 21-dic sin_dormir ====
+def copa(n=2):
+    """Copitas de vidrio que chocan: tin agudo con armónicos que se apagan."""
+    o = np.zeros(int(1.3 * SR))
+    for k in range(n):
+        tt = T(1.2); f0 = rng.uniform(2300, 2700); x = sum(a * np.sin(2 * np.pi * f0 * m * tt + rng.uniform(0, 6)) * np.exp(-tt * (5 + m * 3)) for m, a in ((1, 1.0), (2.76, 0.5), (5.4, 0.25)))
+        m2 = int(0.006 * SR); x[:m2] += hp(rng.normal(0, 1, m2), 3000) * 0.8; put(o, x * 0.6, k * 0.07)
+    return o
+def hojas(d=0.8, n=10):
+    """Hojas de calendario que pasan rápido (papel delgado)."""
+    o = np.zeros(int((d + 0.2) * SR))
+    for k in range(n):
+        m = int(0.07 * SR); x = bp(rng.normal(0, 1, m), 900, 6000) * np.sin(np.pi * np.arange(m) / m) ** 2 * 0.6
+        put(o, x, k * d / n)
+    return o
+def chillido(n=2, gap=0.22):
+    """Rata de laboratorio: chilliditos agudos, suaves."""
+    o = np.zeros(int((n * gap + 0.3) * SR))
+    for k in range(n):
+        tt = T(0.12); f = 4200 + 900 * np.sin(np.pi * tt / 0.12) + rng.uniform(-200, 200)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.12) ** 2; put(o, x * 0.5, k * gap)
+    return o
+FX.update({"copa": copa, "copa1": lambda: copa(1), "hojas": hojas, "hojas_corta": lambda: hojas(0.3, 4), "chillido": chillido})
+# ==== fin sin_dormir ====
+# ==== 21-dic monstruos_navidad ====
+def mandibula():
+    """Mandíbula de calavera de caballo que se cierra de golpe: clac de hueso/madera seco + dientes que chocan."""
+    o = np.zeros(int(0.5 * SR)); k = real("cc0_impact-wood-light"); put(o, hp(k, 700) * 1.1, 0.1)
+    m = int(0.025 * SR); put(o, bp(rng.normal(0, 1, m), 2500, 7000) * env(m, 0.0003, 0.004) * 1.2, 0.105); put(o, bp(rng.normal(0, 1, m), 1800, 5000) * env(m, 0.0003, 0.005) * 0.8, 0.125)
+    return o
+def toc_toc():
+    """Dos golpes en la puerta de madera (el hocico de la calavera)."""
+    o = np.zeros(int(0.9 * SR)); k = real("cc0_impact-wood-light"); sub = real("knocking-sub-bass-2300")[:int(0.35 * SR)] * 0.45
+    for i, s_ in enumerate((0.1, 0.4)): put(o, lp(k, 2500) * (1 - 0.1 * i), s_); put(o, sub, s_)
+    return o
+def escoba(d=0.42):
+    """Escoba de paja que barre: siseo áspero que sube y baja."""
+    tt = T(d); n = bp(rng.normal(0, 1, len(tt)), 1500, 7000) * (0.6 + 0.4 * (rng.random(len(tt)) > 0.5))
+    return np.concatenate([np.zeros(int(0.1 * SR)), n * np.sin(np.pi * tt / d) ** 1.5 * 0.8])
+def paja(d=0.7):
+    """Paja que sale a borbotones: crujiditos secos muy seguidos."""
+    o = np.zeros(int((d + 0.2) * SR)); k = 0.1
+    while k < d:
+        m = int(0.008 * SR); put(o, bp(rng.normal(0, 1, m), 2000, 8000) * env(m, 0.0002, 0.002) * (0.5 + rng.random()), k); k += 0.004 + rng.random() * 0.02
+    return o
+def piedritas(n=9, d=0.5):
+    """Piedritas que caen al piso de madera, una tras otra, con rebote."""
+    o = np.zeros(int((d + 0.5) * SR)); k = real("cc0_impact-wood-light")
+    for i in range(n):
+        s_ = 0.1 + i * d / n + rng.random() * 0.02; g = 0.35 + 0.4 * rng.random(); put(o, hp(k, 1200 + 300 * i) * g, s_); put(o, hp(k, 1500) * g * 0.3, s_ + 0.08 + rng.random() * 0.05)
+    return o
+def ronroneo_grande(d=2.6):
+    """Ronroneo de un gato GIGANTE: pulsos más lentos y mucho más graves."""
+    tt = T(d); p_ = np.clip(np.sin(2 * np.pi * (14 + 1.0 * np.sin(2 * np.pi * 0.5 * tt)) * tt), 0, 1) ** 2
+    v = lp(bp(rng.normal(0, 1, len(tt)), 30, 500) * p_, 320) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.45 * tt))
+    v = v + 0.35 * np.sin(2 * np.pi * 42 * tt) * p_
+    return np.concatenate([np.zeros(int(0.1 * SR)), v * np.minimum(1, np.minimum(tt / 0.4, (d - tt) / 0.6)) * 2.2])
+def zarpazo():
+    """Zarpazo: aire que corta + uñas que rayan madera."""
+    tt = T(0.35); w_ = bp(rng.normal(0, 1, len(tt)), 300, 3000) * np.sin(np.pi * tt / 0.35) ** 2 * 0.9
+    o = np.zeros(int(0.7 * SR)); put(o, w_, 0.0)
+    m = int(0.22 * SR); sc = bp(rng.normal(0, 1, m), 2500, 9000) * env(m, 0.005, 0.08) * (1 + 0.6 * np.sin(2 * np.pi * 60 * T(0.22)[:m]))
+    put(o, sc * 0.7, 0.12); return o
+def costura(d=0.38):
+    """La costura de tela que se abre: rasgón corto."""
+    tt = T(d); n = bp(rng.normal(0, 1, len(tt)), 600, 5000) * (0.5 + 0.5 * (rng.random(len(tt)) > 0.7)) * np.minimum(1, (d - tt) / 0.12)
+    return np.concatenate([np.zeros(int(0.1 * SR)), n * 0.9])
+def tijera():
+    """Dos tijeretazos metálicos."""
+    o = np.zeros(int(0.6 * SR))
+    for s_ in (0.1, 0.3):
+        m = int(0.05 * SR); put(o, (bp(rng.normal(0, 1, m), 3000, 9000) * env(m, 0.0005, 0.012) + np.sin(2 * np.pi * 3400 * T(0.05)[:m]) * env(m, 0.0005, 0.02) * 0.4), s_)
+    return o
+FX.update({"mandibula": mandibula, "toc_toc": toc_toc, "escoba": escoba, "paja": paja, "piedritas": piedritas, "ronroneo_grande": ronroneo_grande, "zarpazo": zarpazo, "costura": costura, "tijera": tijera})
+# ==== fin monstruos_navidad ====
+# ==== 21-dic trend_ojos ====
+def tic_ojo():
+    """Tic suave de pantalla (cambia el mensaje del trend / pausa / play): clic corto y apagado."""
+    m = int(0.05 * SR); return (bp(rng.normal(0, 1, m), 1800, 6000) * env(m, 0.0004, 0.004) + np.sin(2 * np.pi * 1450 * T(0.05)[:m]) * env(m, 0.0005, 0.006) * 0.5) * 0.9
+def sube_video():
+    """Video publicado: un soplito que sube y dos notas limpias."""
+    o = np.zeros(int(0.8 * SR)); t = T(0.35); put(o, bp(rng.normal(0, 1, len(t)), 900, 5000) * np.sin(np.pi * t / 0.35) ** 2 * 0.35, 0.0)
+    for i, f in enumerate((988, 1480)):
+        tt = T(0.25); put(o, (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(4 * np.pi * f * tt)) * env(len(tt), 0.003, 0.08) * 0.7, 0.3 + i * 0.1)
+    return o
+def vibra(d=0.9):
+    """Celular que vibra sobre el mesón: dos zumbidos cortos."""
+    o = np.zeros(int((d + 0.1) * SR))
+    for k in (0.0, d * 0.55):
+        t = T(d * 0.38); v = np.sign(np.sin(2 * np.pi * 165 * t)) * np.sin(np.pi * t / (d * 0.38)) ** 0.5; put(o, lp(v, 700) * 0.45, k)
+    return o
+def tecleo(n=10, gap=0.075):
+    """Letras que aparecen solas en el video: tecleo suave de pantalla."""
+    o = np.zeros(int((n * gap + 0.1) * SR))
+    for k in range(n): m = int(0.03 * SR); put(o, bp(rng.normal(0, 1, m), 2500, 7000) * env(m, 0.0003, 0.003) * (0.6 + 0.4 * rng.random()), k * gap * (0.8 + 0.4 * rng.random()))
+    return o
+FX.update({"tic_ojo": tic_ojo, "sube_video": sube_video, "vibra": vibra, "tecleo": tecleo})
+# ==== fin trend_ojos ====
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -707,7 +805,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos", "desvelo_noche")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",

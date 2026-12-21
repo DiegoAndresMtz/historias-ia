@@ -426,3 +426,14 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Voces nuevas en tts.py: "E" (nota de voz grabada en la calle) y "F" (la misma, pegada al micrófono). Perfiles: `cielo_globos`, `pulso_papel`, `nota_de_voz`. Efectos nuevos en sfx.py: globo_roce (1), globo_pum, helio, moneda (1), arroz, chispa, papel_capa, pasos_grava, pasos_corre, pasos_huye, pasos_lentos, grabando.
 - Formato narrativo nuevo usado: «notas de voz» (el juego real de los aguinaldos «hablar y no contestar»; la última línea no lleva subtítulo, va en letra grande).
 - Ideas para los próximos días: el amigo secreto cuyo último regalo eres tú (23–24-dic), Nochebuena (24-dic), el muñeco de año viejo que respira (28–31-dic), ¿cuántas luces de Navidad se necesitan para verse desde el espacio? (verificar), ¿cuántas uvas…? (31-dic).
+
+### Kits nuevos (21-dic, para el 23-dic)
+- `remo/src/desvelo.tsx`: Cuarto (noche azul petróleo, lámpara), Yeison (`sleepy` 0→1: ojos rojos y párpados que caen), Reloj (HORAS DESPIERTO), Copita, Periodico (foto en medio tono), Taco (calendario), Rata (plataformita sobre agua), Viejo, Resta, Zzz. Ejemplo: stories/sin_dormir.tsx
+  (el microsueño apaga la pantalla 0,6 s con SILENCE en el guion: el que mira lo «siente»).
+- `remo/src/sombras.tsx` (TEATRO DE SOMBRAS): pantalla de papel con luz de vela + marco de madera y cortinas, siluetas negras recortadas, tintes por escena, números de papel; gato gigante, Mari Lwyd, cantores, Frau Perchta, muñeco de trapo, casas con ventanas. Ejemplo: stories/monstruos_navidad.tsx.
+- `remo/src/ojos.tsx` («el video del trend»): marco de video vertical inventado (barra de progreso, usuario, corazón), Luciana con ojos controlables (mirada, párpados, cejas, presets help/cute/annoyed/stare), cuarto oliva con lucecitas, aro de luz, cocina, chat con foto. Ejemplo: stories/trend_ojos.tsx.
+- Perfiles: `desvelo_noche`, `teatro_sombras`, `trend_cuarto`. Efectos nuevos en sfx.py: copa, hojas, chillido, mandibula, toc_toc, escoba, paja, piedritas, ronroneo_grande, zarpazo, costura, tijera, tic_ojo, sube_video, vibra, tecleo.
+- Formato narrativo nuevo usado: «el video del trend» (montar la historia sobre el trend de la semana: el que mira participa leyendo los ojos).
+- Producción en paralelo: se puede hacer cada video en una copia aislada (/home/claude/w/<slug> con node_modules enlazado y public con cp -al) y juntar al final (bloques delimitados en sfx.py).
+- YouTube: confirmado que el canal solo acepta un Short cada dos noches (falla día de por medio con «daily posting limit»).
+- Ideas para los próximos días: el amigo secreto cuyo último regalo eres tú (24-dic), Nochebuena, el muñeco de año viejo que respira (28–31-dic), ¿cuántas uvas…? (31-dic).
