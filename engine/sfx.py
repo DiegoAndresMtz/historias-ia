@@ -797,6 +797,117 @@ def tecleo(n=10, gap=0.075):
     return o
 FX.update({"tic_ojo": tic_ojo, "sube_video": sube_video, "vibra": vibra, "tecleo": tecleo})
 # ==== fin trend_ojos ====
+# ==== 22-dic bengala ====
+def bengala(d=2.0):
+    """Luz de bengala (chispita) encendida: siseo continuo + chisporroteo de chispitas muy seguido."""
+    tt = T(d); o = np.zeros(int((d + 0.1) * SR))
+    fl = lp(rng.normal(0, 1, len(tt)), 9); fl = fl / (np.abs(fl).max() + 1e-9)
+    put(o, bp(rng.normal(0, 1, len(tt)), 2500, 9000) * (0.35 + 0.15 * fl) * np.minimum(1, np.minimum(tt / 0.05, (d - tt) / 0.3)), 0.0)
+    k = 0.0
+    while k < d - 0.05:
+        m = int(0.006 * SR); put(o, hp(rng.normal(0, 1, m), 3000) * env(m, 0.0002, 0.0015) * rng.uniform(0.5, 1.6), k); k += rng.uniform(0.006, 0.03)
+    return o * 0.8
+def prende(d=0.6):
+    """La chispita se prende: fósforo que raspa + fogonazo que sisea."""
+    o = np.zeros(int((d + 0.9) * SR)); m = int(0.12 * SR); put(o, bp(rng.normal(0, 1, m), 1500, 6000) * env(m, 0.005, 0.05) * 0.9, 0.0)
+    tt = T(0.35); put(o, bp(rng.normal(0, 1, len(tt)), 400, 5000) * np.sin(np.pi * tt / 0.35) * 0.8, 0.1); put(o, bengala(0.9), 0.2)
+    return o
+def hervor(d=1.4):
+    """Olla hirviendo: burbujas gruesas que revientan en agua."""
+    o = np.zeros(int((d + 0.2) * SR)); k = 0.0
+    while k < d:
+        f = rng.uniform(180, 520); dd = rng.uniform(0.02, 0.06); tt = T(dd)
+        put(o, np.sin(2 * np.pi * (f + f * 2.5 * tt / dd) * tt) * env(len(tt), 0.002, dd / 3) * rng.uniform(0.3, 0.9), k); k += rng.uniform(0.02, 0.08)
+    tt = T(d); put(o, lp(rng.normal(0, 1, len(tt)), 900) * 0.15 * np.minimum(1, (d - tt) / 0.3), 0.0)
+    return o
+def horno(d=1.0):
+    """Puerta de horno que se abre (bisagra metálica) + bocanada de aire caliente."""
+    o = np.zeros(int((d + 0.4) * SR)); k = real("cc0_impact-wood-light")
+    tt = T(0.25); put(o, (np.sin(2 * np.pi * (900 + 400 * tt / 0.25) * tt) * 0.25 + bp(rng.normal(0, 1, len(tt)), 2000, 6000) * 0.2) * np.sin(np.pi * tt / 0.25), 0.0)
+    put(o, hp(k, 1500) * 0.6, 0.25); tt = T(d * 0.7); put(o, bp(rng.normal(0, 1, len(tt)), 150, 1500) * np.sin(np.pi * tt / (d * 0.7)) ** 2 * 0.7, 0.28)
+    return o
+def lata(d=1.6):
+    """Lata de aluminio que se arruga y se derrite: crujidos metálicos + chirrido que hierve."""
+    o = np.zeros(int((d + 0.2) * SR))
+    for i in range(7):
+        m = int(0.04 * SR); tt = T(0.04)[:m]; put(o, (bp(rng.normal(0, 1, m), 2500, 8000) + np.sin(2 * np.pi * rng.uniform(2500, 4200) * tt) * 0.5) * env(m, 0.0005, 0.01) * rng.uniform(0.4, 1.0), i * d / 9 + rng.uniform(0, 0.05))
+    tt = T(d); put(o, bp(rng.normal(0, 1, len(tt)), 3000, 9000) * 0.25 * (0.5 + 0.5 * (rng.random(len(tt)) > 0.9)) * np.minimum(1, np.minimum(tt / 0.4, (d - tt) / 0.4)), 0.0)
+    return o
+def termo_sube(d=1.0, f0=300, f1=900):
+    """El termómetro sube: tono de vidrio que sube con tictac de grados."""
+    tt = T(d); ph = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * (tt / d) ** 1.4) / SR
+    o = np.sin(ph) * 0.18 * np.minimum(1, np.minimum(tt / 0.05, (d - tt) / 0.1)); return np.concatenate([o, np.zeros(int(0.1 * SR))]) + np.pad(contador(d) * 0.5, (0, len(o) + int(0.1 * SR) - len(contador(d))))[:len(o) + int(0.1 * SR)]
+def vidrio(d=0.9):
+    """Vidrio del termómetro que revienta: crac + pedacitos que tintinean."""
+    o = np.zeros(int((d + 0.3) * SR)); m = int(0.05 * SR); put(o, hp(rng.normal(0, 1, m), 1800) * env(m, 0.0003, 0.012) * 1.2, 0.0)
+    for i in range(14):
+        tt = T(0.08); f = rng.uniform(3000, 7500); put(o, np.sin(2 * np.pi * f * tt) * env(len(tt), 0.0005, 0.02) * rng.uniform(0.15, 0.5), 0.05 + rng.uniform(0, d))
+    return o
+FX.update({"bengala": lambda: bengala(3.2), "prende": prende, "hervor": hervor, "horno": horno, "lata": lata, "termo_sube": termo_sube, "vidrio": vidrio})
+# ==== fin bengala ====
+# ==== 22-dic no_toques ====
+def _pad(x, a=0.1): return np.concatenate([np.zeros(int(a * SR)), x])
+def patitas_arana(d=1.6, v=7.0):
+    """Ocho patas finas sobre madera/pared: tics de punta, de a pares (cada paso apoya dos patas casi juntas), más graves que las hormigas."""
+    o = np.zeros(int((d + 0.1) * SR)); k = real("cc0_impact-wood-light"); m = int(0.01 * SR); tt = 0.0
+    while tt < d - 0.05:
+        for j in range(2):
+            g = rng.uniform(0.35, 0.7); put(o, hp(k, 2500)[:int(0.04 * SR)] * g * 0.5, tt + j * 0.018)
+            put(o, bp(rng.normal(0, 1, m), 3000, 9000) * env(m, 0.0003, 0.002) * g * 0.6, tt + j * 0.018)
+        tt += 1 / v * rng.uniform(0.6, 1.1)
+    e = np.minimum(1, np.minimum(np.arange(len(o)) / (0.06 * SR), (len(o) - np.arange(len(o))) / (0.15 * SR)))
+    return _pad(o * e)
+def croar(n=2, gap=0.16):
+    """Croar corto de rana: pulsos ásperos ~32 por segundo con una nota de garganta que sube un poco."""
+    o = np.zeros(int((n * gap + 0.35) * SR))
+    for i in range(n):
+        d = 0.13; tt = T(d); f = 420 + 120 * tt / d
+        car = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.3
+        pul = (np.sin(2 * np.pi * 34 * tt) > 0).astype(float) * np.sin(np.pi * tt / d)
+        put(o, lp(bp(car * pul, 200, 3000), 2200) * 0.9, i * gap)
+    return _pad(o)
+def gotitas(n=3, gap=0.22):
+    """Gotitas de veneno que caen de los pelos: plips chiquitos y agudos."""
+    o = np.zeros(int((n * gap + 0.3) * SR))
+    for i in range(n):
+        tt = T(0.09); f = 1400 + 1600 * (tt / 0.09) ** 1.5; put(o, np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(tt), 0.001, 0.02) * rng.uniform(0.5, 0.9), i * gap + rng.uniform(0, 0.04))
+    return _pad(o)
+def roce_cuadro(d=0.55):
+    """El marco de madera que roza la pared: raspón seco con tirones (stick-slip) y un toc al volver."""
+    tt = T(d); n = bp(rng.normal(0, 1, len(tt)), 400, 3500) * (0.45 + 0.55 * (np.sin(2 * np.pi * 23 * tt) > 0.2)) * np.sin(np.pi * tt / d) ** 0.8
+    o = np.zeros(int((d + 0.4) * SR)); put(o, n * 0.7, 0.0); put(o, lp(real("cc0_impact-wood-light"), 1800) * 0.6, d + 0.05)
+    return _pad(o)
+def pelitos(d=0.7):
+    """Las cerdas que se erizan: crepitar fino y seco, como cepillo que se abre."""
+    o = np.zeros(int((d + 0.1) * SR)); tt = 0.0
+    while tt < d:
+        m = int(0.004 * SR); put(o, bp(rng.normal(0, 1, m), 5000, 11000) * env(m, 0.0002, 0.001) * rng.uniform(0.2, 0.7), tt); tt += rng.uniform(0.002, 0.012)
+    return _pad(o * np.sin(np.pi * np.arange(len(o)) / len(o)))
+def sello():
+    """Sello de tinta que golpea el cuaderno: toc de madera seco + papel."""
+    o = np.zeros(int(0.45 * SR)); put(o, lp(real("cc0_impact-wood-light"), 1500) * 1.0, 0.0); m = int(0.06 * SR); put(o, bp(rng.normal(0, 1, m), 1500, 6000) * env(m, 0.001, 0.015) * 0.35, 0.0)
+    return _pad(o)
+def pluma(d=0.6):
+    """Pluma que escribe en el cuaderno: rasgueo suave a trazos."""
+    tt = T(d); n = bp(rng.normal(0, 1, len(tt)), 2500, 8000) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 7 * tt))) * np.sin(np.pi * tt / d) ** 0.6
+    return _pad(n * 0.35)
+FX.update({"patitas_arana": patitas_arana, "patitas_corta": lambda: patitas_arana(0.6), "patitas_larga": lambda: patitas_arana(3.4, 6.0), "croar": croar, "gotitas": gotitas, "roce_cuadro": roce_cuadro, "pelitos": pelitos, "sello": sello, "pluma": pluma})
+# ==== fin no_toques ====
+# ==== 22-dic amigo_secreto ====
+def llaves(d=0.9):
+    """Llavero que cae y tintinea: varios golpecitos metálicos agudos que se apagan."""
+    o = np.zeros(int((d + 0.3) * SR))
+    for i in range(9):
+        s_ = 0.05 + (i * 0.07 if i < 4 else 0.28 + (i - 4) * 0.11) + rng.random() * 0.02; m = int(0.18 * SR); tt = T(0.18)[:m]
+        f = 2600 + rng.random() * 2400; tone = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 1.47 * tt)) * env(m, 0.0004, 0.05)
+        put(o, (tone + bp(rng.normal(0, 1, m), 3000, 9000) * env(m, 0.0003, 0.004)) * (0.7 if i < 4 else 0.45) * (1 - i * 0.05), s_)
+    return o
+def envia():
+    """Mensaje enviado: soplito corto hacia arriba y un clic."""
+    o = np.zeros(int(0.4 * SR)); tt = T(0.18); put(o, bp(rng.normal(0, 1, len(tt)), 1200, 6000) * np.sin(np.pi * tt / 0.18) ** 2 * 0.35, 0.0)
+    m = int(0.03 * SR); put(o, bp(rng.normal(0, 1, m), 2000, 7000) * env(m, 0.0003, 0.004), 0.17); return o
+FX.update({"llaves": llaves, "envia": envia})
+# ==== fin amigo_secreto ====
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -805,7 +916,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos", "desvelo_noche")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos", "desvelo_noche", "polvora_noche")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",

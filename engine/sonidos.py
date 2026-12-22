@@ -223,6 +223,12 @@ PERFILES = {
                        "paleta": "puerta_chirrido portazo caballo tic_tac golpe_seco viento latido (+ mandibula, toc_toc, escoba, paja, piedritas, ronroneo_grande, zarpazo sintetizados)"},
     "trend_cuarto": {"camas": [("cuarto", 1.0), ("noche_casa", 0.45)], "entrada": "light-switch-sound-2579", "trans": None,
                      "paleta": "notif_app swipe obturador latido terror_largo caida_bajo (+ sube_video, tic_ojo, vibra, escalofrio sintetizados)"},
+    "polvora_noche": {"camas": [("noche", 1.0), ("gente_casa", 0.4), ("pirotecnia", 0.16)], "entrada": "pop_luz", "trans": None,
+                      "paleta": "pirotecnia explosion burbujas pop swoosh error acierto latido gente_casa (+ bengala, prende, hervor, horno, lata, termo_sube, vidrio, contador sintetizados)"},
+    "bichos_chiquitos": {"camas": [("noche_casa", 1.0), ("cuarto", 0.45)], "entrada": "suspenso_golpe", "trans": None,
+                         "paleta": "selva (capa en la oruga y la rana) gotas latido tic_tac golpe_seco swoosh pop (+ patitas_arana, croar, gotitas, roce_cuadro, pelitos sintetizados)"},
+    "chat_nochebuena": {"camas": [("noche_casa", 1.0), ("gente_casa", 0.3)], "entrada": "notif_app", "trans": None,
+                        "paleta": "notif_app obturador latido terror_largo caida_bajo pirotecnia#1.2 golpe_seco (+ llaves, envia, tecleo, vibra, marcador, papel sintetizados)"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

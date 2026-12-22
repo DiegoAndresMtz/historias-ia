@@ -437,3 +437,14 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Producción en paralelo: se puede hacer cada video en una copia aislada (/home/claude/w/<slug> con node_modules enlazado y public con cp -al) y juntar al final (bloques delimitados en sfx.py).
 - YouTube: confirmado que el canal solo acepta un Short cada dos noches (falla día de por medio con «daily posting limit»).
 - Ideas para los próximos días: el amigo secreto cuyo último regalo eres tú (24-dic), Nochebuena, el muñeco de año viejo que respira (28–31-dic), ¿cuántas uvas…? (31-dic).
+
+### Kits nuevos (22-dic, para el 24-dic)
+- `remo/src/bengala.tsx`: Barrio (noche de diciembre con alumbrados que titilan, pólvora lejana `boom`, `dim`), Chispa (luz de bengala con chispas; `k`), Simon (`glow`, `mouth`, `look`), ManoChispa, Termometro (0–1.200 °C: `v`, `marks`, `burst`; `TY(v)`), Grados, Olla (`boil`), Horno (`glow`), Lata (`melt`, `fire`),
+  Mapa (Colombia con `n` puntos y `kids`; `mq(lon,lat)`), Miron (`lit`, `kid`, `hat`). Ejemplo: stories/bengala.tsx. La escalera de comparaciones con termómetro sirve para cualquier «¿a cuántos grados…?».
+- `remo/src/chiquitos.tsx` (CUADERNO DE NATURALISTA): Papel (`night`), Sello, Nombre, Rama, Oruga (`crawl`, `bristle`), Dedo, Lupa, Tubo (sangre que no cuaja), Cronometro, Hoja, Lluvia, Rana (`throat`, `glow`, `blink`), Regla, Hombres (`off(i)`), Arana (`walk`, `rot`), Brazo (`patch`), Pared, Cuadro (`lift`, `legs`, `twitch`). Ejemplo: stories/no_toques.tsx.
+- `remo/src/chat.tsx` (app de chat INVENTADA, sin marca): Chat (mensajes anclados en y=1400, Header con «escribiendo…»; tipos `in`, `me`, `sys`, `photo` con `cap`/`capK`, `typing`), GiftIcon, MamaAvatar, NoneAvatar, FotoEspalda (`dedos`, `luz`), FotoDormida (`mano`), Dedos (`curl`), Polaroid, Puerta, Bombon, Nota (Gochi que se escribe sola), Llavero.
+  En el render no hay fuente de emoji: los íconos se dibujan en SVG. Ejemplo: stories/amigo_secreto.tsx.
+- Perfiles: `polvora_noche`, `bichos_chiquitos` (capa `amb:selva` solo en oruga y rana), `chat_nochebuena`. Efectos nuevos en sfx.py: bengala, prende, hervor, horno, lata, termo_sube, vidrio, patitas_arana (_corta/_larga), croar, gotitas, roce_cuadro, pelitos, sello, pluma, llaves, envia.
+- Formato narrativo nuevo usado: «chat de grupo familiar» (el susto es una foto tomada desde donde está el que mira; cuadro 0 = final). Formato de datos nuevo: el #1 «puede estar en tu casa» con el cuadro 0 escondido en el cuarto del que mira.
+- Producción en paralelo con 3 copias aisladas (/home/claude/w/<slug>, node_modules enlazado, public con cp -al, `flock /home/claude/w/render.lock` para renderizar de a uno) y merge al final: los bloques de sfx.py y los perfiles se copian del archivo de cada copia, no con git apply (choca).
+- Ideas para los próximos días: el muñeco de año viejo que respira (28–31-dic), ¿cuántas uvas…? (31-dic), ¿cuánta pólvora…? NO repetir (ya está la chispita).
