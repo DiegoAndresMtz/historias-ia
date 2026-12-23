@@ -908,6 +908,111 @@ def envia():
     m = int(0.03 * SR); put(o, bp(rng.normal(0, 1, m), 2000, 7000) * env(m, 0.0003, 0.004), 0.17); return o
 FX.update({"llaves": llaves, "envia": envia})
 # ==== fin amigo_secreto ====
+# ==== 23-dic cabeza_celular ====
+def bascula(d=0.7):
+    """Báscula de baño: el resorte que se hunde (boing corto y grave) y la aguja que gira con tic-tic."""
+    o = np.zeros(int((d + 0.3) * SR)); tt = T(0.35); f = 150 - 60 * tt / 0.35
+    put(o, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9) * 0.6 + lp(rng.normal(0, 1, len(tt)), 600) * np.exp(-tt * 30) * 0.3, 0.0)
+    k = 0.05
+    while k < d:
+        m = int(0.01 * SR); put(o, bp(rng.normal(0, 1, m), 2500, 7000) * env(m, 0.0003, 0.002) * 0.5, k); k += 0.045 + 0.05 * k / d
+    return _pad(o)
+def pesa(g=1.0):
+    """Pesa de hierro que cae sobre la báscula: golpe grave metálico y corto (sin eco de terror)."""
+    o = np.zeros(int(0.6 * SR)); tt = T(0.45)
+    tone = (np.sin(2 * np.pi * 95 * tt) * 0.8 + np.sin(2 * np.pi * 310 * tt) * 0.25 + np.sin(2 * np.pi * 870 * tt) * 0.12) * np.exp(-tt * 11)
+    put(o, (tone + lp(rng.normal(0, 1, len(tt)), 1800) * np.exp(-tt * 40) * 0.5) * g, 0.0)
+    return _pad(o)
+def crujido_cuello(n=2, gap=0.09):
+    """Cuello que truena al doblarse: dos chasquidos secos y cortitos."""
+    o = np.zeros(int((n * gap + 0.2) * SR))
+    for i in range(n):
+        m = int(0.025 * SR); put(o, bp(rng.normal(0, 1, m), 700, 4500) * env(m, 0.0004, 0.006) * (0.9 - i * 0.2), i * gap + rng.uniform(0, 0.02))
+    return _pad(o)
+FX.update({"bascula": bascula, "pesa": pesa, "pesa_fuerte": lambda: pesa(1.4), "crujido_cuello": crujido_cuello})
+# ==== fin cabeza_celular ====
+# ==== 23-dic trabajos_pausa ====
+def barajar(d=2.6, rate=4.0):
+    """Cartas que barajan rápido: un 'flip' de cartulina (clic seco + aire) cada 1/rate s."""
+    o = np.zeros(int((d + 0.3) * SR)); k = 0.0
+    while k < d:
+        m = int(0.05 * SR); put(o, bp(rng.normal(0, 1, m), 1500, 7000) * env(m, 0.0004, 0.012) * rng.uniform(0.5, 0.8), k)
+        m2 = int(0.09 * SR); tt = T(0.09)[:m2]; put(o, bp(rng.normal(0, 1, m2), 600, 3000) * np.sin(np.pi * tt / 0.09) ** 2 * 0.25, k + 0.01); k += 1 / rate
+    return _pad(o)
+def carta_cae():
+    """Carta de cartulina que cae y golpea el escritorio: palmadita seca + roce corto."""
+    o = np.zeros(int(0.4 * SR)); m = int(0.07 * SR); put(o, lp(bp(rng.normal(0, 1, m), 300, 5000), 3500) * env(m, 0.0005, 0.018) * 0.9, 0.0)
+    m2 = int(0.12 * SR); put(o, bp(rng.normal(0, 1, m2), 2000, 8000) * env(m2, 0.002, 0.04) * 0.2, 0.03); return _pad(o)
+def tenedor(n=2, gap=0.32):
+    """Tenedor contra plato de porcelana: tin agudo con armónicos que se apagan."""
+    o = np.zeros(int((n * gap + 0.6) * SR))
+    for i in range(n):
+        tt = T(0.5); f = 2900 + rng.uniform(-150, 150)
+        tone = (np.sin(2 * np.pi * f * tt) + 0.6 * np.sin(2 * np.pi * f * 2.76 * tt) + 0.3 * np.sin(2 * np.pi * f * 5.4 * tt)) * np.exp(-tt * 9)
+        put(o, tone * 0.35 + bp(rng.normal(0, 1, len(tt)), 3000, 9000) * np.exp(-tt * 200) * 0.3, i * gap)
+    return _pad(o)
+def trago():
+    """Tragar saliva / un bocado: 'glup' grave y húmedo."""
+    tt = T(0.22); f = 260 - 120 * tt / 0.22; x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.22) ** 1.5
+    o = np.zeros(int(0.4 * SR)); put(o, lp(x + bp(rng.normal(0, 1, len(tt)), 200, 1200) * 0.2 * np.sin(np.pi * tt / 0.22), 1400) * 0.7, 0.0); return _pad(o)
+def casco():
+    """Casco de buzo: golpe metálico apagado + válvula de aire que silba."""
+    o = np.zeros(int(1.1 * SR)); tt = T(0.6)
+    ring = (np.sin(2 * np.pi * 420 * tt) + 0.5 * np.sin(2 * np.pi * 1130 * tt)) * np.exp(-tt * 12)
+    put(o, lp(ring + rng.normal(0, 1, len(tt)) * np.exp(-tt * 60) * 0.5, 2500) * 0.6, 0.0)
+    tv = T(0.6); put(o, bp(rng.normal(0, 1, len(tv)), 3000, 9000) * np.sin(np.pi * tv / 0.6) ** 0.7 * 0.22, 0.35); return _pad(o)
+def moscas(d=2.4, n=3):
+    """Moscas zumbando alrededor: varias moscas con tono ~180–230 Hz que se acercan y alejan."""
+    tt = T(d); o = np.zeros(len(tt))
+    for i in range(n):
+        f = 190 + 25 * i + 18 * np.sin(2 * np.pi * (0.7 + 0.3 * i) * tt + i); ph = 2 * np.pi * np.cumsum(f) / SR
+        saw = 2 * ((ph / (2 * np.pi)) % 1) - 1; am = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * (0.45 + 0.21 * i) * tt + 2 * i)) ** 2
+        o += bp(saw, 150, 3000) * am * (0.35 if i else 0.45)
+    f_ = min(int(0.3 * SR), len(o) // 4); o[:f_] *= np.linspace(0, 1, f_); o[-f_:] *= np.linspace(1, 0, f_); return _pad(o)
+FX.update({"barajar": barajar, "barajar_largo": lambda: barajar(3.8), "barajar_medio": lambda: barajar(3.3), "barajar_corto": lambda: barajar(2.2), "carta_cae": carta_cae, "tenedor": tenedor, "trago": trago, "casco": casco,
+           "moscas": moscas, "moscas_larga": lambda: moscas(4.5, 4)})
+# ==== fin trabajos_pausa ====
+# ==== 23-dic emisora_abuela ====
+def dial(d=0.9):
+    """Perilla del radio de pilas buscando la emisora: estática que pasa por silbidos y se asienta en una portadora."""
+    tt = T(d); f = 900 + 2600 * np.abs(np.sin(2 * np.pi * 1.3 * tt)); n = rng.normal(0, 1, len(tt))
+    o = np.zeros(len(tt)); seg = int(0.02 * SR)
+    for i in range(0, len(tt) - seg, seg): o[i:i + seg] = bp(n[i:i + seg * 2][:seg], max(200, f[i] * 0.5), min(9000, f[i] * 1.6))
+    wh = np.sin(2 * np.pi * np.cumsum(1800 + 1400 * np.sin(2 * np.pi * 2.1 * tt)) / SR) * 0.25 * (np.sin(np.pi * tt / d) ** 2)
+    clk = np.zeros(len(tt)); m = int(0.012 * SR); clk[:m] = hp(rng.normal(0, 1, m), 2500) * env(m, 0.0003, 0.003)
+    return _pad((o * 0.35 + wh) * np.sin(np.pi * tt / d) ** 0.5 + clk * 0.6)
+def radio_cola(d=2.5):
+    """Siseo de radio AM que queda debajo de las voces que salen por el radio (fino, sin tapar)."""
+    tt = T(d); n = bp(rng.normal(0, 1, len(tt)), 1500, 7000) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * tt)); f = int(0.15 * SR)
+    a = np.ones(len(tt)); a[:f] = np.linspace(0, 1, f); a[-f:] = np.linspace(1, 0, f); return n * a * 0.25
+def taza_cae():
+    """La taza de peltre-loza que se resbala y se revienta contra la baldosa: soplo corto, golpe de loza y astillas que tintinean."""
+    o = np.zeros(int(1.3 * SR)); tt = T(0.22); put(o, bp(rng.normal(0, 1, len(tt)), 400, 3000) * np.sin(np.pi * tt / 0.22) ** 2 * 0.25, 0.0)
+    m = int(0.35 * SR); t2 = T(0.35)[:m]
+    crack = sum(np.sin(2 * np.pi * f * t2) * env(m, 0.0005, dd) * a for f, dd, a in ((1730, 0.05, 0.6), (2890, 0.04, 0.5), (4120, 0.03, 0.4), (980, 0.08, 0.5)))
+    put(o, crack + bp(rng.normal(0, 1, m), 1500, 9000) * env(m, 0.0004, 0.02) * 1.2 + lp(rng.normal(0, 1, m), 300) * env(m, 0.001, 0.03) * 0.8, 0.24)
+    for i in range(10):
+        s_ = 0.3 + rng.random() * 0.7; q = int(0.07 * SR); tq = T(0.07)[:q]; f = 3000 + rng.random() * 4000
+        put(o, np.sin(2 * np.pi * f * tq) * env(q, 0.0003, 0.012) * rng.uniform(0.15, 0.4), s_)
+    return o
+def pantuflas(n=3, gap=0.62):
+    """Pantuflas de toalla arrastrándose en la baldosa: roces suaves y lentos."""
+    o = np.zeros(int((n * gap + 0.6) * SR))
+    for i in range(n):
+        d = 0.38; tt = T(d); x = lp(bp(rng.normal(0, 1, len(tt)), 300, 2600), 1800) * np.sin(np.pi * tt / d) ** 1.5
+        put(o, x * (0.55 + 0.1 * i), i * gap + rng.uniform(0, 0.04))
+    return o
+def timbre_fijo(n=2):
+    """Timbre del teléfono fijo de la cocina (de campanas): dos campanitas golpeadas 20 veces por segundo, 1,2 s sonando y 0,8 s quieto."""
+    o = np.zeros(int((n * 2.0 + 0.4) * SR))
+    for r in range(n):
+        tt = T(1.2); strike = (np.sin(2 * np.pi * 20 * tt) > 0).astype(float)
+        bell = (np.sin(2 * np.pi * 1180 * tt) + 0.7 * np.sin(2 * np.pi * 1420 * tt) + 0.3 * np.sin(2 * np.pi * 2950 * tt))
+        ring = bell * (0.55 + 0.45 * lp(strike, 60)) * np.minimum(1, tt / 0.01) * np.minimum(1, (1.2 - tt) / 0.06)
+        put(o, ring * 0.5, r * 2.0)
+    return o
+FX.update({"dial": dial, "radio_cola": radio_cola, "radio_cola_larga": lambda: radio_cola(3.4), "taza_cae": taza_cae, "pantuflas": pantuflas, "timbre_fijo": timbre_fijo, "timbre_uno": lambda: timbre_fijo(1), "timbre_tres": lambda: timbre_fijo(3)})
+# ==== fin emisora_abuela ====
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video

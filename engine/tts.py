@@ -63,6 +63,15 @@ EXTRA["S"] = "equalizer=f=160:t=q:w=1:g=5,equalizer=f=3200:t=q:w=1:g=2,aecho=0.6
 EXTRA["E"] = "highpass=f=330,lowpass=f=4200,equalizer=f=1800:t=q:w=1.2:g=4,acrusher=bits=9:mix=0.15,volume=1.4"
 EXTRA["F"] = ("asplit[a][b];[b]rubberband=pitch=0.6:formant=shifted,lowpass=f=1200,adelay=30,volume=0.4[g];[a][g]amix=inputs=2:normalize=0,"
               "highpass=f=140,lowpass=f=5200,aecho=0.6:0.35:24|60:0.25|0.14")
+# ==== 23-dic emisora_abuela ====
+# C = la abuela llamando a la emisora (teléfono fijo que sale al aire por un radio de pilas: banda angosta, un poco rota);
+# D = el locutor de la emisora del pueblo (cálido, rápido, radio AM); O = la voz de Esteban saliendo por el radio (mismo filtro, sin efecto de monstruo)
+VOICES.update({"C": (V("ef_dora"), 0.84, 0.88), "D": (0.6 * V("em_santa") + 0.4 * V("em_alex"), 1.06, 0.96), "O": (0.8 * V("em_alex") + 0.2 * V("am_michael"), 0.95, 1.03)})
+AM = "highpass=f=300,lowpass=f=3200,equalizer=f=1200:t=q:w=1.3:g=4,acrusher=bits=8:mix=0.2,volume=1.6,aecho=0.5:0.3:16:0.18"
+EXTRA["C"] = "highpass=f=380,lowpass=f=2600,equalizer=f=1000:t=q:w=1.2:g=5,acrusher=bits=7:mix=0.28,tremolo=f=5:d=0.06,volume=1.8,aecho=0.5:0.3:16:0.18"
+EXTRA["D"] = AM
+EXTRA["O"] = AM
+# ==== fin emisora_abuela ====
 def chain(pitch):
     return (f"rubberband=pitch={pitch}:formant=preserved,highpass=f=55,equalizer=f=120:t=q:w=1.2:g=3,"
             "equalizer=f=2800:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2,"

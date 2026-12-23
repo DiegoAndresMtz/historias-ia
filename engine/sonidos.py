@@ -229,6 +229,18 @@ PERFILES = {
                          "paleta": "selva (capa en la oruga y la rana) gotas latido tic_tac golpe_seco swoosh pop (+ patitas_arana, croar, gotitas, roce_cuadro, pelitos sintetizados)"},
     "chat_nochebuena": {"camas": [("noche_casa", 1.0), ("gente_casa", 0.3)], "entrada": "notif_app", "trans": None,
                         "paleta": "notif_app obturador latido terror_largo caida_bajo pirotecnia#1.2 golpe_seco (+ llaves, envia, tecleo, vibra, marcador, papel sintetizados)"},
+    # ==== 23-dic cabeza_celular ====
+    "sala_navidad": {"camas": [("gente_casa", 1.0), ("cuarto", 0.4)], "entrada": "notif_app", "trans": None,
+                     "paleta": "notif_app pop swoosh golpe_seco acierto error (+ bascula, pesa, crujido_cuello, vibra, contador sintetizados)"},
+    # ==== fin cabeza_celular ====
+    # ==== 23-dic trabajos_pausa ====
+    "oficina_empleo": {"camas": [("oficina", 1.0), ("cuarto", 0.5)], "entrada": "swipe", "trans": None,
+                       "paleta": "swipe pop bajo_agua burbujas insectos aves_bosque golpe_seco tic_tac latido (capas amb: en el drenaje y la granja) (+ barajar, carta_cae, tenedor, trago, casco, moscas, sello, pluma, contador sintetizados)"},
+    # ==== fin trabajos_pausa ====
+    # ==== 23-dic emisora_abuela ====
+    "emisora_madrugada": {"camas": [("finca", 0.55), ("noche", 0.6), ("cuarto", 0.45)], "entrada": "estatica", "trans": None,
+                          "paleta": "estatica tono_telefono puerta_chirrido latido terror_largo caida_bajo golpe_seco (+ dial, radio_cola, taza_cae, pantuflas, timbre_fijo, timbre_uno sintetizados)"},
+    # ==== fin emisora_abuela ====
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 
