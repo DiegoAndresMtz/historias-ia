@@ -241,6 +241,18 @@ PERFILES = {
     "emisora_madrugada": {"camas": [("finca", 0.55), ("noche", 0.6), ("cuarto", 0.45)], "entrada": "estatica", "trans": None,
                           "paleta": "estatica tono_telefono puerta_chirrido latido terror_largo caida_bajo golpe_seco (+ dial, radio_cola, taza_cae, pantuflas, timbre_fijo, timbre_uno sintetizados)"},
     # ==== fin emisora_abuela ====
+# ==== 24-dic recalentado ====
+    "cocina_recalentado": {"camas": [("noche_casa", 0.8), ("cuarto", 0.6), ("gente_casa", 0.18)], "entrada": "pop_luz", "trans": None,
+                           "paleta": "pop swoosh tic_tac golpe_seco acierto error obturador (+ plip, plip_muchos, reloj_avanza, micro_hum, micro_ding, nevera, ventilador, contador sintetizados)"},
+    # ==== fin recalentado ====
+# ==== 24-dic regalos_peligro ====
+    "regalos_abiertos": {"camas": [("noche_casa", 1.0), ("gente_casa", 0.25)], "entrada": "swipe", "trans": None,
+                         "paleta": "swipe pop latido#1.6 terror_largo (muy bajo, solo en el #1) golpe_seco acierto (+ papel_rasga, gluglu, squish, clac, siseo_pila, bip_juguete, carton, contador sintetizados)"},
+    # ==== fin regalos_peligro ====
+# ==== 24-dic ano_viejo ====
+    "esquina_ano_viejo": {"camas": [("noche", 1.0), ("perros_lejos", 0.3), ("viento", 0.35), ("pirotecnia", 0.06)], "entrada": "reloj_campanada", "trans": None,
+                          "paleta": "perro perros_lejos pirotecnia#1.2 latido terror_largo caida_bajo golpe_seco (+ periodico, esfero, silla_cruje, aserrin, respira_relleno sintetizados)"},
+    # ==== fin ano_viejo ====
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 

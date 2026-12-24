@@ -461,3 +461,17 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Formatos nuevos usados: datos «pausa el video» (las cartas barajan desde el cuadro 0 y el final vuelve a barajar para que el que mira pause otra vez) e historia «llamada a la emisora del pueblo» (el susto es una voz que no cuadra).
 - La voz de Kokoro cambia un poco en cada corrida: después de poner los @ en CUES, remezcla solo con `python3 engine/sfx.py stories/<slug> 1` (no vuelvas a correr remo_audio.sh) para que los tiempos no se muevan.
 - Ideas para los próximos días: el muñeco de año viejo que respira (28–31-dic), ¿cuántas uvas…? (31-dic).
+
+### Kits nuevos (24-dic, para el 26-dic)
+- `remo/src/recalentado.tsx`: Comedor (`night`, `fridge` luz de la nevera, `sky` noche/alba/dia, `table`, `win`), Lechona (`bite`), Tamal, Natilla, Bunuelos, Bacteria (`split` se parte en dos, `dead`, `mood`), Swarm (enjambre en una elipse: `n`, `t0`/`dur`, `dead`),
+  Contador (`fmt` con puntos de miles, `hot`), Reloj (`h` hora decimal, `arc`), Fercho (`mood` calm/hungry/shock/ugh, `fork`, `plate`, `look`), Micro (`on`; hijos recortados en la ventana), Plato (`spin`), Nube (veneno, `k`), Sol (con termómetro 32 °C), Palmera, Nevera (`open`).
+  Ejemplo: stories/recalentado.tsx (Titulo de hasta 3 renglones, Mesa, Cero = cuadro 0 que vuelve al final). La escalera «reloj + contador que se duplica» sirve para cualquier «¿cuánto tiempo…?».
+- `remo/src/unboxing.tsx` (UNBOXING DE MIEDO, vista cenital): Defs (patrones de papel), Piso, Caja (`n`, `paper` mid/kraft, `open` tapa hacia la cámara, `glow`, contenido como hijos), Manos (`k`, `out`), Pila (CR2032 `hot` + Vapor), Bolitas, Vaso (`water`, `g` ×100), Torso, Barriga (`g`),
+  Intestino (`k` imanes que se buscan, `hole`), Iman, Cuello (esófago, `hot`), Crono (0:00→2:00), Juguete, Adorno y Control (con TapaPila resaltada), Arbol (a ras del piso). Ejemplo: stories/regalos_peligro.tsx.
+- `remo/src/anoviejo.tsx` (CLASIFICADOS del periódico inventado «LA CAMPANA»): Pagina (`year`, `who` julio/ofelia/marcela, `k` esfero azul que encierra, `hands`, `tremble`; AVISO_XY para el zoom), Esquina (`dusk`, `who`, `left` lo que quedó en la silla, `ash`, `others`, `b`, `mx`/`ms`),
+  Muneco (`clothes` marcela/julio/ofelia, `b` pecho que respira, `tag`, `gray`), Pecho (primer plano del pecho con aserrín), Marcela (`mood`, `shiver`, `look`), Cuarto (armario con el gancho vacío), `breath(t, t0, per)`. Ejemplo: stories/ano_viejo.tsx (Recorte, Hook).
+- Perfiles: `cocina_recalentado`, `regalos_abiertos` (los dos en SUAVE) y `esquina_ano_viejo`. Efectos nuevos en sfx.py: plip (_muchos, _largo), reloj_avanza (_largo), micro_hum (_largo), micro_ding, nevera, ventilador, papel_rasga (_largo), gluglu, squish (_largo), clac, siseo_pila (_largo), bip_juguete,
+  periodico, esfero (_corto), silla_cruje, aserrin (_corto), respira_relleno, respira_uno.
+- engine/tts.py ya usa temporales con el número de proceso (/tmp/_l_<pid>.wav): antes, dos copias generando voz a la vez se pisaban («Format not recognised»).
+- Formatos nuevos usados: datos «unboxing de miedo» (cada dato sale de una caja de regalo) e historia «avisos clasificados del periódico del pueblo» (el mismo aviso cada año; el susto es un objeto que respira).
+- Ideas para los próximos días: ¿cuántas uvas…? (31-dic), pólvora y quemados NO repetir; el muñeco de año viejo YA se usó (26-dic).

@@ -1013,6 +1013,125 @@ def timbre_fijo(n=2):
     return o
 FX.update({"dial": dial, "radio_cola": radio_cola, "radio_cola_larga": lambda: radio_cola(3.4), "taza_cae": taza_cae, "pantuflas": pantuflas, "timbre_fijo": timbre_fijo, "timbre_uno": lambda: timbre_fijo(1), "timbre_tres": lambda: timbre_fijo(3)})
 # ==== fin emisora_abuela ====
+# ==== 24-dic recalentado ====
+def plip(f0=None):
+    """Una bacteria que se parte en dos: gotita blanda que sube de tono («plip»)."""
+    d = 0.09; tt = T(d); f = (f0 or rng.uniform(900, 1500)) * (1 + 1.2 * tt / d); ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * env(len(tt), 0.002, 0.025) * 0.8
+def plip_muchos(d=1.6, n=14):
+    """Muchas bacterias partiéndose: plips que se aceleran."""
+    o = np.zeros(int((d + 0.2) * SR))
+    for i in range(n):
+        tq = d * (i / n) ** 0.7; put(o, plip(rng.uniform(800, 1900)) * rng.uniform(0.4, 0.8), tq)
+    return o
+def reloj_avanza(d=1.4, n=10):
+    """Manecillas del reloj de pared corriendo rápido: tics secos que se aceleran."""
+    o = np.zeros(int((d + 0.2) * SR)); m = int(0.02 * SR)
+    for i in range(n):
+        tq = d * (i / n) ** 0.8; x = hp(rng.normal(0, 1, m), 2000) * env(m, 0.0003, 0.004) + np.sin(2 * np.pi * 3200 * T(0.02)[:m]) * env(m, 0.0003, 0.006) * 0.4
+        put(o, x * 0.7, tq)
+    return o
+def micro_hum(d=2.2):
+    """Microondas calentando: zumbido de 120 Hz con su ventilador y el plato que gira."""
+    tt = T(d); h = np.sin(2 * np.pi * 120 * tt) * 0.25 + np.sin(2 * np.pi * 240 * tt) * 0.12
+    fan = bp(rng.normal(0, 1, len(tt)), 300, 2500) * 0.18
+    f = min(int(0.08 * SR), len(tt) // 4); a = np.ones(len(tt)); a[:f] = np.linspace(0, 1, f); a[-f:] = np.linspace(1, 0, f)
+    return (h + fan) * a
+def micro_ding():
+    """El «ding» del microondas."""
+    tt = T(1.2); return (np.sin(2 * np.pi * 2093 * tt) + 0.35 * np.sin(2 * np.pi * 4186 * tt) + 0.2 * np.sin(2 * np.pi * 3136 * tt)) * env(len(tt), 0.001, 0.35) * 0.5
+def nevera():
+    """Se abre la nevera: chupón del empaque y el motor que arranca."""
+    o = np.zeros(int(1.6 * SR)); tt = T(0.18); put(o, lp(rng.normal(0, 1, len(tt)), 700) * env(len(tt), 0.002, 0.05) * 0.9, 0.0)
+    t2 = T(1.3); put(o, (np.sin(2 * np.pi * 60 * t2) * 0.2 + bp(rng.normal(0, 1, len(t2)), 200, 900) * 0.08) * np.minimum(1, t2 / 0.3) * np.minimum(1, (1.3 - t2) / 0.3), 0.15)
+    return o
+def ventilador(d=2.0):
+    """Ventilador de tierra caliente: soplo con aspas."""
+    tt = T(d); n = lp(bp(rng.normal(0, 1, len(tt)), 150, 3000), 2200) * (0.7 + 0.3 * np.sin(2 * np.pi * 14 * tt))
+    f = min(int(0.3 * SR), len(tt) // 4); a = np.ones(len(tt)); a[:f] = np.linspace(0, 1, f); a[-f:] = np.linspace(1, 0, f); return n * a * 0.35
+FX.update({"plip": plip, "plip_muchos": plip_muchos, "plip_largo": lambda: plip_muchos(2.6, 26), "reloj_avanza": reloj_avanza, "reloj_largo": lambda: reloj_avanza(2.4, 16),
+           "micro_hum": micro_hum, "micro_largo": lambda: micro_hum(4.0), "micro_ding": micro_ding, "nevera": nevera, "ventilador": ventilador})
+# ==== fin recalentado ====
+# ==== 24-dic regalos_peligro ====
+def _buf(d): return np.zeros(int(d * SR))
+def _at(o, sig, t0, g=1.0):
+    i = int(t0 * SR); j = min(len(o), i + len(sig)); o[i:j] += sig[:j - i] * g
+def papel_rasga(d=0.55):
+    """Papel de regalo que se rasga de un tirón: crepitar seco de fibras (ráfagas cortas de ruido agudo) que acelera y se corta."""
+    o = _buf(d + 0.15); tt = 0.0
+    while tt < d:
+        m = int(rng.uniform(0.004, 0.014) * SR); x = bp(rng.normal(0, 1, m), 1800, 9000) * env(m, 0.0005, 0.004) * rng.uniform(0.4, 1.0)
+        _at(o, x, tt); tt += rng.uniform(0.004, 0.02) * (1 - 0.5 * tt / d)
+    n = T(d); _at(o, bp(rng.normal(0, 1, len(n)), 2500, 7000) * np.sin(np.pi * n / d) ** 0.6 * 0.18, 0.0)
+    return _pad(o * 0.8)
+def gluglu(d=1.0):
+    """Agua que cae en un vaso de vidrio: chorro de ruido + burbujitas que suben de tono mientras se llena."""
+    tt = T(d); o = lp(bp(rng.normal(0, 1, len(tt)), 300, 3500), 2600) * np.sin(np.pi * tt / d) ** 0.4 * 0.35
+    for k in range(int(d * 18)):
+        t0 = k / 18 + rng.uniform(0, 0.03); m = int(0.04 * SR); tb = T(0.04)[:m]; f = 500 + 900 * t0 / d + rng.uniform(-60, 60)
+        _at(o, np.sin(2 * np.pi * (f + 2500 * tb) * tb) * env(m, 0.001, 0.012) * 0.35, t0)
+    return _pad(o)
+def squish(d=0.9):
+    """Bolitas de hidrogel que se hinchan: chapoteo gelatinoso grave que sube (barrido de filtro sobre ruido + glup)."""
+    tt = T(d); o = np.zeros(len(tt)); n = rng.normal(0, 1, len(tt)); seg = int(0.02 * SR)
+    for i in range(0, len(tt) - seg, seg):
+        f = 180 + 900 * (i / len(tt)) ** 1.5; o[i:i + seg] = bp(n[i:i + seg], f, f * 2.2)
+    m = int(0.12 * SR); tb = T(0.12)[:m]
+    _at(o, np.sin(2 * np.pi * (140 + 400 * tb / 0.12) * tb) * env(m, 0.003, 0.05) * 0.9, d * 0.55)
+    return _pad(o * np.sin(np.pi * tt / d) ** 0.5 * 0.7)
+def clac():
+    """Dos imanes que se encuentran: zumbido que se acerca y ¡CLAC! metálico seco con un tintineo corto."""
+    o = _buf(0.9); tt = T(0.35); a = np.linspace(0, 1, len(tt)) ** 3
+    _at(o, bp(rng.normal(0, 1, len(tt)), 2000, 6000) * a * 0.15, 0.0)
+    m = int(0.25 * SR); t2 = T(0.25)[:m]
+    hit = sum(np.sin(2 * np.pi * f * t2) * env(m, 0.0003, dd) * g for f, dd, g in ((2350, 0.03, 0.7), (3870, 0.02, 0.5), (5600, 0.015, 0.4), (820, 0.04, 0.6)))
+    _at(o, hit + hp(rng.normal(0, 1, m), 3000) * env(m, 0.0002, 0.004) * 1.4 + lp(rng.normal(0, 1, m), 250) * env(m, 0.001, 0.02) * 0.7, 0.35)
+    return _pad(o)
+def siseo_pila(d=1.6):
+    """La pila quemando: siseo de vapor con chisporroteo fino (como algo caliente sobre algo mojado)."""
+    tt = T(d); o = hp(rng.normal(0, 1, len(tt)), 3500) * (0.5 + 0.5 * np.sin(np.pi * tt / d)) * 0.22
+    for k in range(int(d * 40)):
+        t0 = rng.uniform(0, d - 0.02); m = int(0.003 * SR); _at(o, hp(rng.normal(0, 1, m), 4000) * rng.uniform(0.2, 0.7), t0)
+    f = int(0.15 * SR); o[:f] *= np.linspace(0, 1, f); o[-f:] *= np.linspace(1, 0, f); return _pad(o)
+def bip_juguete(n=4, gap=0.16):
+    """Juguete con luces: bips cuadrados de juguete barato subiendo de tono."""
+    o = _buf(n * gap + 0.3)
+    for i in range(n):
+        tb = T(0.1); f = 880 * (1.26 ** (i % 4)); sq = np.sign(np.sin(2 * np.pi * f * tb)); _at(o, lp(sq, 4000) * env(len(tb), 0.002, 0.05) * 0.4, i * gap)
+    return _pad(o)
+FX.update({"papel_rasga": papel_rasga, "papel_rasga_largo": lambda: papel_rasga(0.9), "gluglu": gluglu, "squish": squish, "squish_largo": lambda: squish(1.6),
+           "clac": clac, "siseo_pila": siseo_pila, "siseo_largo": lambda: siseo_pila(2.6), "bip_juguete": bip_juguete})
+# ==== fin regalos_peligro ====
+# ==== 24-dic ano_viejo ====
+def periodico(d=0.9):
+    """Periódico que se abre: papel delgado que cruje y aletea, con un golpe suave al quedar extendido."""
+    tt = T(d); o = bp(rng.normal(0, 1, len(tt)), 700, 6500) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 6.5 * tt)) ** 2) * np.sin(np.pi * tt / d) ** 1.2 * 0.5
+    for k in range(22): m = int(0.008 * SR); put(o, hp(rng.normal(0, 1, m), 3000) * env(m, 0.0002, 0.002) * rng.uniform(0.2, 0.8), rng.uniform(0.05, d - 0.1))
+    m = int(0.06 * SR); put(o, lp(rng.normal(0, 1, m), 900) * env(m, 0.001, 0.015) * 0.9, d * 0.82); return o
+def esfero(d=0.8):
+    """Esfero de tinta azul que encierra un aviso: un trazo redondo, fino y rápido sobre papel periódico."""
+    tt = T(d); v = 0.45 + 0.55 * np.abs(np.sin(2 * np.pi * (1.0 / d) * tt * np.pi / 2)) ** 0.6
+    return bp(rng.normal(0, 1, len(tt)), 2200, 7500) * v * np.minimum(1, np.minimum(tt / 0.03, (d - tt) / 0.05)) * 0.42
+def silla_cruje(d=0.7):
+    """Silla plástica que cruje con un peso encima: chirrido corto del plástico que se dobla."""
+    tt = T(d); f = 260 + 120 * np.sin(np.pi * tt / d); pul = np.maximum(0, np.sin(2 * np.pi * np.cumsum(f * 0.5) / SR)) ** 10
+    return bp(pul * rng.normal(1, 0.3, len(tt)), 400, 3800) * np.sin(np.pi * tt / d) ** 0.8 * 1.8
+def aserrin(d=1.2):
+    """Aserrín que se sale y cae al piso: granitos finos que siseen."""
+    tt = T(d); o = bp(rng.normal(0, 1, len(tt)), 2500, 9000) * np.sin(np.pi * tt / d) ** 1.5 * 0.12
+    for k in range(int(d * 90)): m = int(0.004 * SR); put(o, hp(rng.normal(0, 1, m), 3500) * env(m, 0.0002, 0.0012) * rng.uniform(0.05, 0.35), rng.uniform(0, d))
+    return o
+def respira_relleno(n=2, gap=2.1):
+    """El muñeco respira: aire lento y apagado a través del relleno (soplo grave + crujido de paja y aserrín al subir el pecho)."""
+    o = np.zeros(int((n * gap + 0.4) * SR))
+    for i in range(n):
+        d = 1.6; tt = T(d); x = lp(bp(rng.normal(0, 1, len(tt)), 180, 1400), 900) * np.sin(np.pi * tt / d) ** 1.8
+        put(o, x * 0.9, i * gap)
+        for k in range(16): m = int(0.01 * SR); put(o, bp(rng.normal(0, 1, m), 1500, 6000) * env(m, 0.0003, 0.004) * rng.uniform(0.1, 0.4), i * gap + rng.uniform(0.1, 0.9))
+    return o
+FX.update({"periodico": periodico, "esfero": esfero, "esfero_corto": lambda: esfero(0.45), "silla_cruje": silla_cruje, "aserrin": aserrin, "aserrin_corto": lambda: aserrin(0.6),
+           "respira_relleno": respira_relleno, "respira_uno": lambda: respira_relleno(1)})
+# ==== fin ano_viejo ====
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -1021,7 +1140,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos", "desvelo_noche", "polvora_noche")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos", "desvelo_noche", "polvora_noche", "cocina_recalentado", "regalos_abiertos")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",

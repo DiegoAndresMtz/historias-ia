@@ -82,9 +82,9 @@ for sc, v, text, pause in LINES:
     st, sp, pitch = VOICES[v]
     if len(text) < 32 and not text.startswith("¿"): sp *= 0.9      # frases cortas = más dramáticas
     a, sr0 = k.create(text, voice=st, speed=sp, lang="es-419")
-    sf.write("/tmp/_l.wav", a, sr0)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_l.wav", "-af", chain(pitch) + ("," + EXTRA[v] if v in EXTRA else ""), "-ar", str(SR), "-ac", "1", "/tmp/_l2.wav"], check=True)
-    a, _ = sf.read("/tmp/_l2.wav")
+    sf.write(f"/tmp/_l_{os.getpid()}.wav", a, sr0)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"/tmp/_l_{os.getpid()}.wav", "-af", chain(pitch) + ("," + EXTRA[v] if v in EXTRA else ""), "-ar", str(SR), "-ac", "1", f"/tmp/_l2_{os.getpid()}.wav"], check=True)
+    a, _ = sf.read(f"/tmp/_l2_{os.getpid()}.wav")
     idx = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, idx[0] - 400):idx[-1] + 5000]
     if getattr(G, "NIVELAR", False):      # todas las líneas al mismo volumen (voces con filtro de parlante salían muy bajitas)
         r = np.sqrt(np.mean(a[np.abs(a) > 0.02] ** 2)) + 1e-9; a = a * ((G.NIVELAR.get(v, 0.16) if isinstance(G.NIVELAR, dict) else 0.16) / r); a = np.where(np.abs(a) > 0.7, np.sign(a) * (0.7 + 0.25 * np.tanh((np.abs(a) - 0.7) / 0.25)), a)
