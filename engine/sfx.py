@@ -1132,6 +1132,103 @@ def respira_relleno(n=2, gap=2.1):
 FX.update({"periodico": periodico, "esfero": esfero, "esfero_corto": lambda: esfero(0.45), "silla_cruje": silla_cruje, "aserrin": aserrin, "aserrin_corto": lambda: aserrin(0.6),
            "respira_relleno": respira_relleno, "respira_uno": lambda: respira_relleno(1)})
 # ==== fin ano_viejo ====
+# --- abejas ---
+def abeja(d=1.2, f0=None):
+    """Una abeja que pasa cerca: aleteo de ~230 Hz (más grave y «gordo» que el mosquito), tono que tiembla y se acerca/aleja."""
+    tt = T(d); j = lp(rng.normal(0, 1, len(tt)), 4); j = j / (np.abs(j).max() + 1e-9)
+    f = (f0 or rng.uniform(215, 250)) * (1 + 0.05 * j) * np.interp(tt, [0, d * 0.5, d], [1.06, 1.0, 0.9]); ph = 2 * np.pi * np.cumsum(f) / SR
+    v = sum(np.sin(k * ph) * (0.9 ** k) / k ** 0.6 for k in range(1, 14)); v *= 0.85 + 0.15 * np.sin(2 * np.pi * 31 * tt)
+    return bp(v, 180, 4200) * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 1.2 * 0.22
+def abejas_nube(d=3.0, n=22):
+    """Enjambre de abejas: muchos aleteos desafinados entre 190 y 290 Hz que se montan; entra y sale suave."""
+    tt = T(d); o = np.zeros(len(tt))
+    for k in range(n):
+        j = lp(rng.normal(0, 1, len(tt)), 2.5); j = j / (np.abs(j).max() + 1e-9); f = rng.uniform(190, 290) * (1 + 0.05 * j); ph = 2 * np.pi * np.cumsum(f) / SR
+        v = sum(np.sin(m * ph) * (0.85 ** m) for m in range(1, 9))
+        o += v * (0.55 + 0.45 * np.sin(2 * np.pi * rng.uniform(0.2, 0.8) * tt + rng.uniform(0, 6)))
+    return bp(o, 170, 4500) * 0.03 * np.minimum(1, np.minimum(tt / 0.5, (d - tt) / 0.6))
+def picadura():
+    """Una picadura: zumbido que se corta + «tsk» seco del aguijón."""
+    o = np.zeros(int(0.5 * SR)); put(o, abeja(0.28, 260) * 1.4, 0)
+    m = int(0.05 * SR); put(o, hp(rng.normal(0, 1, m), 2500) * env(m, 0.0005, 0.008) * 0.9 + np.sin(2 * np.pi * 2200 * T(0.05)) * env(m, 0.0005, 0.01) * 0.3, 0.27)
+    return o
+def picaduras(d=1.4, n=12):
+    """Muchas picaduras que se aceleran."""
+    o = np.zeros(int((d + 0.5) * SR))
+    for i in range(n):
+        tq = d * (i / n) ** 0.75; m = int(0.05 * SR)
+        put(o, hp(rng.normal(0, 1, m), 2500) * env(m, 0.0005, 0.008) * rng.uniform(0.5, 0.9), tq)
+    put(o, abejas_nube(d + 0.4, 10) * 1.3, 0); return o
+def glub(d=1.0):
+    """Algo que se hunde en el río: burbujas graves que bajan de tono."""
+    o = np.zeros(int((d + 0.2) * SR))
+    for i in range(7):
+        tq = d * i / 7; dd = 0.14; tt = T(dd); f = rng.uniform(140, 260) * (1 - 0.4 * tt / dd); ph = 2 * np.pi * np.cumsum(f) / SR
+        put(o, np.sin(ph) * env(len(tt), 0.004, 0.05) * (1 - i / 9) * 0.8, tq)
+    return lp(o, 1200)
+FX.update({"abeja": abeja, "abeja_corta": lambda: abeja(0.7), "abejas_nube": abejas_nube, "abejas_larga": lambda: abejas_nube(5.0, 26), "abejas_corta": lambda: abejas_nube(1.6, 14),
+           "picadura": picadura, "picaduras": picaduras, "picaduras_largo": lambda: picaduras(2.4, 26), "glub": glub})
+# --- fin abejas ---
+# --- verdad_mito ---
+def tiza(d=0.9, v=5.0):
+    """Tiza que raya el tablero: ruido rasposo agudo con granitos, a golpes de trazo (v trazos por segundo)."""
+    tt = T(d); tr = 0.35 + 0.65 * np.abs(np.sin(np.pi * v * tt)) ** 0.7
+    o = bp(rng.normal(0, 1, len(tt)), 1800, 8500) * tr * np.minimum(1, np.minimum(tt / 0.02, (d - tt) / 0.05)) * 0.45
+    for k in range(int(d * 60)): m = int(0.003 * SR); put(o, hp(rng.normal(0, 1, m), 3000) * env(m, 0.0002, 0.001) * rng.uniform(0.1, 0.5), rng.uniform(0, d - 0.01))
+    return o
+def tiza_golpe(g=1.0):
+    """La punta de la tiza golpea el tablero: toc seco de madera hueca con un chasquido arriba."""
+    m = int(0.25 * SR); tt = T(0.25)
+    x = lp(rng.normal(0, 1, m), 1400) * env(m, 0.0005, 0.02) * 1.2 + np.sin(2 * np.pi * 190 * tt) * env(m, 0.001, 0.05) * 0.6
+    c = int(0.01 * SR); x[:c] += hp(rng.normal(0, 1, c), 3500) * env(c, 0.0002, 0.002) * 0.6; return x * g
+def tiza_sello():
+    """Sello de tiza (VERDAD / MITO): golpe fuerte de la tiza contra el tablero y el círculo rayado de una pasada."""
+    o = np.zeros(int(0.75 * SR)); put(o, tiza_golpe(1.4), 0.0); put(o, tiza(0.42, 4), 0.05); return o
+def borrador(d=0.8):
+    """Borrador de fieltro que limpia la pizarra: soplo ancho y grave que va y viene, con polvillo."""
+    tt = T(d); sw = np.abs(np.sin(np.pi * 2.5 * tt / d * 2)) ** 0.8
+    return bp(rng.normal(0, 1, len(tt)), 300, 4200) * sw * np.sin(np.pi * tt / d) ** 0.7 * 0.5
+def tic_cuenta(n=3, gap=0.31):
+    """Cuenta 3-2-1: tic de madera (bloque) cada gap s, el último más alto."""
+    o = np.zeros(int((n * gap + 0.3) * SR))
+    for i in range(n):
+        m = int(0.08 * SR); tt = T(0.08); f = 1250 if i < n - 1 else 1650
+        put(o, (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * 2.7 * f * tt)) * env(m, 0.0004, 0.018) * 0.7, i * gap)
+    return o
+def tiza_puntos(n=14, gap=0.06):
+    """Muchos toquecitos de tiza seguidos (aparecen las siluetas una por una)."""
+    o = np.zeros(int((n * gap + 0.3) * SR))
+    for i in range(n): put(o, tiza_golpe(rng.uniform(0.45, 0.7)), i * gap)
+    return o
+FX.update({"latido_uno": heart, "tiza": tiza, "tiza_corta": lambda: tiza(0.45), "tiza_larga": lambda: tiza(1.6), "tiza_golpe": tiza_golpe, "tiza_sello": tiza_sello,
+           "borrador": borrador, "tic_cuenta": tic_cuenta, "tiza_puntos": tiza_puntos})
+# --- fin verdad_mito ---
+# --- resenas_finca ---
+def agua_piscina(d=36.0):
+    """Piscina de noche: agua que lame el borde (oleaje chiquito, lento) + el filtro/bomba que zumba bajito y gorgotea en el desagüe."""
+    tt = T(d); n = len(tt)
+    lap = lp(rng.normal(0, 1, n), 700) * (0.35 + 0.65 * np.clip(np.sin(2 * np.pi * 0.37 * tt) * np.sin(2 * np.pi * 0.23 * tt + 1) + 0.3, 0, 1)) * 0.5
+    for k in range(int(d * 1.6)):
+        m = int(rng.uniform(0.12, 0.3) * SR); put(lap, bp(rng.normal(0, 1, m), 300, 1800) * np.sin(np.pi * np.arange(m) / m) ** 2 * rng.uniform(0.15, 0.45), rng.uniform(0, d - 0.4))
+    hum = (np.sin(2 * np.pi * 100 * tt) + 0.5 * np.sin(2 * np.pi * 200 * tt) + 0.2 * np.sin(2 * np.pi * 300 * tt)) * 0.035
+    gur = bp(rng.normal(0, 1, n), 500, 2500) * (np.sin(2 * np.pi * 2.3 * tt) > 0.6) * 0.05
+    o = lap + hum + gur; f = int(0.6 * SR); o[:f] *= np.linspace(0, 1, f); o[-f:] *= np.linspace(1, 0, f); return o
+def scroll_app(d=0.35):
+    """Dedo que hace scroll en la app: roce suave del vidrio + clic chiquito al frenar."""
+    tt = T(d); o = bp(rng.normal(0, 1, len(tt)), 1500, 7000) * np.sin(np.pi * tt / d) ** 2 * 0.25
+    m = int(0.012 * SR); put(o, hp(rng.normal(0, 1, m), 3000) * env(m, 0.0003, 0.003) * 0.6, d * 0.85); return o
+def gota_vidrio(f=2300):
+    """Gota de agua que cae sobre la pantalla del celular: toque seco en el vidrio + una resonancia cortica."""
+    tt = T(0.25); o = np.sin(2 * np.pi * f * tt * (1 - 0.15 * tt / 0.25)) * env(len(tt), 0.0005, 0.03) * 0.5
+    m = int(0.006 * SR); put(o, bp(rng.normal(0, 1, m), 2500, 8000) * env(m, 0.0002, 0.0015) * 1.0, 0.0)
+    m = int(0.08 * SR); put(o, lp(rng.normal(0, 1, m), 900) * env(m, 0.001, 0.02) * 0.4, 0.0); return o
+def gotas_vidrio(n=9, gaps=(0, 0.55, 1.1, 1.45, 1.8, 2.05, 2.3, 2.6, 2.9)):
+    o = np.zeros(int(3.4 * SR))
+    for i in range(n): put(o, gota_vidrio(2000 + 160 * (i % 4)) * (0.8 + 0.2 * (i % 2)), gaps[i])
+    return o
+FX.update({"agua_piscina": agua_piscina, "scroll_app": scroll_app, "gota_vidrio": gota_vidrio, "gotas_vidrio": gotas_vidrio})
+# --- fin resenas_finca ---
+
 # ---------- perfil de sonido según el contenido (engine/sonidos.py) ----------
 # Diego (13-dic): «hay un sonido de fondo todo raro… que cada sonido de video sea acorde al contenido».
 # Ya no hay música sintetizada (beat, cajita, tense, piano… se ignoran): la cama es el ambiente REAL del lugar del video
@@ -1140,7 +1237,7 @@ _os_ = __import__("os"); sys.path.insert(0, _os_.path.dirname(_os_.path.abspath(
 import sonidos
 PERFIL = getattr(G, "PERFIL", None) or ("casa_noche" if getattr(G, "STYLE", "") == "3d" else "datos")
 PF = sonidos.PERFILES[PERFIL]
-SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos", "desvelo_noche", "polvora_noche", "cocina_recalentado", "regalos_abiertos")   # no es de terror
+SUAVE = PERFIL in ("selva_pelea", "rio_pelea", "espacio", "oceano", "datos", "estadio", "playa", "ciudad", "fiesta", "selva", "parque_hormigas", "trineo_navidad", "caida_tierra", "multitud_salta", "noche_mosquitos", "concurso_mentira", "cielo_globos", "desvelo_noche", "polvora_noche", "cocina_recalentado", "regalos_abiertos", "enjambre_abejas", "salon_tiza")   # no es de terror
 REALFX = {"creak": "puerta_chirrido", "lock": "cerradura", "heart": "latido", "ladrido": "perro", "aullido": "lobo",
           "burbujas": "burbujas", "relincho": "caballo", "whoosh": "swoosh", "pop": "pop", "ping": "bloop",
           "boom": "suspenso_golpe", "boom_s": ("aterriza" if SUAVE else "soft-horror-hit-drum-564"), "grito": "monsters-scream-1958",

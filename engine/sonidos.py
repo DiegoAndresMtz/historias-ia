@@ -253,6 +253,18 @@ PERFILES = {
     "esquina_ano_viejo": {"camas": [("noche", 1.0), ("perros_lejos", 0.3), ("viento", 0.35), ("pirotecnia", 0.06)], "entrada": "reloj_campanada", "trans": None,
                           "paleta": "perro perros_lejos pirotecnia#1.2 latido terror_largo caida_bajo golpe_seco (+ periodico, esfero, silla_cruje, aserrin, respira_relleno sintetizados)"},
     # ==== fin ano_viejo ====
+    # --- abejas ---
+    "enjambre_abejas": {"camas": [("aves_bosque", 1.0), ("insectos", 0.5), ("viento", 0.3)], "entrada": "swoosh", "trans": None,
+                        "paleta": "pop swoosh chapuzon salpicon rio_flujo perro golpe_seco acierto error (+ abeja, abejas_nube, picadura, picaduras, glub, pasos_corre, contador sintetizados)"},
+    # --- fin abejas ---
+    # --- verdad_mito ---
+    "salon_tiza": {"camas": [("cuarto", 1.0), ("lluvia_suave", 0.3)], "entrada": "golpe_seco", "trans": None,
+                   "paleta": "golpe_seco tic_tac latido#2.5 pop swoosh acierto error (+ tiza, tiza_corta, tiza_larga, tiza_golpe, tiza_sello, borrador, tic_cuenta, tiza_puntos sintetizados)"},
+    # --- fin verdad_mito ---
+    # --- resenas_finca ---
+    "finca_piscina": {"camas": [("summer-night-crickets-loop-1789", 1.0), ("pantano", 0.4)], "entrada": "pez_salpica", "trans": None,
+                      "paleta": "pez_salpica salpicon chapuzon notif_app pop latido terror_largo caida_bajo gotas (+ agua_piscina, scroll_app, gota_vidrio, gluglu, tecleo sintetizados)"},
+    # --- fin resenas_finca ---
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 
