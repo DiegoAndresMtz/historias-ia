@@ -1,3 +1,5 @@
+# ✍️ GUIONES: lee y cumple GUIONES.md antes de escribir cualquier guion (Diego 26-dic: «están muy malos»).
+
 # ⚠️ LO QUE DICEN LOS DATOS (13-dic) — MANDA SOBRE TODO LO DEMÁS
 Medido en Buffer (TikTok, 24-nov a 13-dic, ~60 videos): TODOS se quedan en 300–450 vistas. La gente se va a los **6–10 segundos**
 (retención 7–17 % en videos de 45–90 s). TikTok no empuja un video que la gente abandona tan rápido; no es el tema, es la duración y el arranque.
