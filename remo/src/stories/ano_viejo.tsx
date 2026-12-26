@@ -62,13 +62,13 @@ const s06: S = ({t, w}) => { const ch = w('chaqueta') - 0.1;
 const s07: S = ({t}) => { const t0 = L('a07').start - 0.4;
   return <Cam t={t} t0={t0} d={3.8} z0={1} z1={1.45} cx={MX} cy={880}><V><Esquina t={t} dusk={0.75} who="marcela" b={0} mx={MX} ms={MS} /></V></Cam>; };
 // y está respirando
-const T8 = 22.95;
+const T8 = L('a08').start - 0.05;
 const s08: S = ({t}) => <V><Pecho t={t} b={breath(t, T8)} t0={T8} /></V>;
 // final = cuadro 0
-const s09: S = ({t}) => { const q = L('a09').start; const wq = TL1.lines[TL1.lines.length - 1].words; const tc = wq.find(x => x[0].startsWith('¿Lo'))![1];
+const s09: S = ({t}) => { const q = L('a09').start; const wq = TL1.lines[TL1.lines.length - 1].words; const tc = (wq.find(x => x[0].startsWith('cerca')) || wq[wq.length - 1])[1];
   return (<><Cam t={t} t0={0} d={2} z0={1.12} z1={1.12} cx={560} cy={760}><Hook t={t} b={breath(t, q - 0.3, 2.6) * 0.35} /></Cam><V><Recorte t={t} /></V>
     <Tag t={t} t0={q - 0.1} x={540} y={1450} txt="EL 31 LO QUEMAN" bg={INK} col="#fff" fs={62} />
-    <Banner t={t} t0={tc - 0.1} big="¿LO COMPRARÍAS?" y={1570} col={AZUL} fs={76} /></>); };
+    <Banner t={t} t0={tc - 0.1} big="CADA DÍA MÁS CERCA" y={1570} col={AZUL} fs={76} /></>); };
 
 export const ANO_VIEJO: Record<number, Meta> = {
   1: {title: ['El aviso del muñeco de año viejo', ''], badge: '', audio: 'ano_viejo_p1.m4a', tl: TL1, grain: 0.08, vignette: 0.45, noEnd: true, endcard: ['', '', '', ''], capY: 1460,

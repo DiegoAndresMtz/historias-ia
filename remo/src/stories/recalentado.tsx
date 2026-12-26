@@ -40,8 +40,8 @@ const Cero: React.FC<{t: number}> = ({t}) => (<Cam t={t} t0={0} d={4.5} z0={1.0}
   <Contador x={540} y={590} n={16777216} s={0.9} hot />
 </V></Cam>);
 const s01: S = ({t, w}) => (<><Cero t={t} />
-  <Titulo t={t} t0={-1} a="¿CUÁNTAS HORAS" b="PUEDE ESTAR EL RECALENTADO" c="FUERA DE LA NEVERA?" y={60} fa={92} fb={54} />
-  <Tag t={t} t0={w('Di') - 0.15} x={400} y={730} txt="DI UN NÚMERO" bg={AMA} col={OUT} fs={62} /></>);
+  <Titulo t={t} t0={-1} a="¿CUÁNTAS HORAS" b="AGUANTA LA LECHONA" c="FUERA DE LA NEVERA?" y={60} fa={92} fb={54} />
+  <Tag t={t} t0={w('comiste') - 0.15} x={400} y={730} txt="Y TE LA COMISTE" bg={AMA} col={OUT} fs={62} /></>);
 
 // anoche, 10 p. m.: la lechona limpia en la mesa y se apaga la luz
 const s02: S = ({t, w}) => { const off = ramp(t, w('mesa') - 0.1, 0.35);
@@ -105,9 +105,9 @@ const s07: S = ({t, w}) => { const two = ramp(t, w('dos') - 0.2, 0.5), hot = ram
     <Tag t={t} t0={w('tierra') - 0.1} x={790} y={910} txt="TIERRA CALIENTE" bg={AMA} col={OUT} fs={40} /></>); };
 
 // ¿a qué hora guardaste el tuyo? → vuelve al cuadro 0
-const s08: S = ({t, w}) => { const q = w('¿Cuántas') - 0.1, s0 = L('r08').start - 0.4;
+const s08: S = ({t, w}) => { const q = w('guardaste') - 0.6, s0 = L('r08').start - 0.4;
   if (t >= q) return (<><Cero t={t - q} />
-    <Titulo t={t} t0={q} a="¿CUÁNTAS HORAS" b="DIJISTE TÚ?" fa={82} fb={70} /></>);
+    <Titulo t={t} t0={q} a="¿A QUÉ HORA" b="LA GUARDASTE?" fa={82} fb={70} /></>);
   const op = ramp(t, s0 + 0.15, 0.5);
   return (<><V><Comedor t={t} night={0.55} fridge={op} sky="alba" table={false} />
     <rect x={-50} y={1500} width={1180} height={500} fill="#6a4a3a" />

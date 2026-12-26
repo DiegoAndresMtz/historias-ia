@@ -88,11 +88,11 @@ const sg05: S = ({t, w}) => { const a1 = ramp(t, w('juguetes') - 0.2, 0.3), a2 =
 // ¿cuál hay en tu casa? → debajo del árbol → vuelve al cuadro 0 (bucle)
 const sg06: S = ({t, w}) => { const ta = w('Mira') - 0.12, t0b = w('árbol') + 0.45;
   if (t < ta) return (<><Mesa t={t} o3={1} o2={1} />
-    <Banner t={t} t0={L('g06').start - 0.3} big="¿CUÁL HAY" small="EN TU CASA?" y={130} col={BRASA} fs={84} /></>);
+    <Banner t={t} t0={L('g06').start - 0.3} big="¿CUÁNTAS PILAS" small="HAY DEBAJO DE TU ÁRBOL?" y={130} col={BRASA} fs={84} /></>);
   if (t < t0b) return (<><Cam t={t} t0={ta} d={1.4} z0={1} z1={1.12} cx={540} cy={1200}><V><Arbol t={t} /></V></Cam>
     <Banner t={t} t0={ta} big="MIRA DEBAJO" small="DEL ÁRBOL" y={130} col={JADE} fs={84} /></>);
   return (<><Cero t={t - t0b} />
-    <Banner t={t} t0={t0b} big="¿CUÁL HAY" small="EN TU CASA?" y={130} col={BRASA} fs={84} /></>);
+    <Banner t={t} t0={t0b} big="¿CUÁNTAS PILAS" small="HAY DEBAJO DE TU ÁRBOL?" y={130} col={BRASA} fs={84} /></>);
 };
 
 export const REGALOS_PELIGRO: Record<number, Meta> = {

@@ -16,12 +16,12 @@ PARTS = {
  ("f02", "N", "Cinco estrellas: «La piscina es hermosa».", 0.3),
  ("f03", "N", "Cuatro: «De noche alguien nada en la piscina. No es de los nuestros».", 0.35),
  ("f04", "N", "Dos: «Que los niños no se metan después de las doce».", 0.35),
- ("f05", "N", "Y la del año pasado, una: «Éramos seis. Volvimos cinco».", 0.45),
- ("f06", "N", "Ahorita, mientras leo, llega una nueva.", 0.3),
+ ("f05", "N", "Y la del año pasado, una estrella: «Éramos seis. Volvimos cinco».", 0.45),
+ ("f06", "N", "Mientras las leía, llega una nueva.", 0.3),
  ("f07", "N", "Una estrella. Tiene mi nombre. Fecha: primero de enero.", 0.35),
- ("f08", "N", "Dice: «El agua estaba tibia».", 1.1),
- ("f09", "N", "Y en la pantalla me empiezan a caer gotas… de mi pelo.", 0.6),
- ("f10", "N", "¿Tú te meterías a la piscina?", 1.2),
+ ("f08", "N", "Dice: «El agua estaba tibia».", 0.9),
+ ("f09", "N", "Y en la pantalla caen gotas. Me toco el pelo. Está mojado… y yo no me he metido.", 0.6),
+ ("f10", "N", "Abajo, en el agua, alguien con mi cara me saluda.", 1.2),
 ]}
 KEY = {"finca", "reseñas", "cinco", "estrellas", "piscina", "hermosa", "noche", "nada", "nuestros", "niños", "doce", "seis", "cinco»", "volvimos",
        "nueva", "estrella", "nombre", "primero", "enero", "agua", "tibia", "pantalla", "gotas", "pelo", "meterías"}
@@ -36,16 +36,16 @@ ENDCARD = {1: ("¿TE METERÍAS?", "", "", "")}
 # 24,68 el texto se escribe solo · 26,43–27,39 silencio · 27,91–30,8 caen las gotas en la pantalla (una lente por gota) · 29,92 se apaga el brillo: el reflejo con el pelo mojado y los dedos arrugados
 # 30,91 vuelve el cuadro 0 con la cosa nadando · 31,0 ¿TE METERÍAS?
 CUES = {
- "f01": [("@0.02", "agua_piscina", 0.3), ("@0.70", "r:pez_salpica", 0.2), ("@3.19", "scroll_app", 0.45)],
- "f02": [("@4.25", "scroll_app", 0.5)],
- "f03": [("@6.92", "scroll_app", 0.5), ("@8.05", "r:caida_bajo#0.8", 0.18), ("@9.40", "r:pez_salpica", 0.3), ("@10.60", "r:salpicon", 0.15)],
- "f04": [("@11.02", "scroll_app", 0.5), ("@13.60", "r:pez_salpica", 0.3), ("@13.67", "gluglu", 0.6)],
- "f05": [("@14.20", "scroll_app", 0.5), ("@17.22", "r:latido#1.4", 0.4), ("@17.80", "r:gotas#1.5", 0.35)],
- "f06": [("@19.50", "r:notif_app", 0.6), ("@20.40", "r:pez_salpica", 0.15)],
- "f07": [("@20.58", "scroll_app", 0.45), ("@21.06", "r:pop", 0.3), ("@21.95", "r:latido#1.1", 0.4), ("@22.45", "r:latido#1.1", 0.45)],
- "f08": [("@24.68", "tecleo", 0.45)],
- "f09": [("@27.91", "gotas_vidrio", 0.8), ("@29.95", "r:caida_bajo#1.0", 0.3), ("@30.05", "r:terror_largo#2.0", 0.22)],
- "f10": [("@30.95", "r:pez_salpica", 0.35)],
+ "f01": [("+0.00", "agua_piscina", 0.3), ("+0.35", "r:pez_salpica", 0.2), ("+2.84", "scroll_app", 0.45)],
+ "f02": [("+0.00", "scroll_app", 0.5)],
+ "f03": [("+0.00", "scroll_app", 0.5), ("+0.74", "r:caida_bajo#0.8", 0.18), ("+2.09", "r:pez_salpica", 0.3), ("+3.29", "r:salpicon", 0.15)],
+ "f04": [("+0.00", "scroll_app", 0.5), ("+2.20", "r:pez_salpica", 0.3), ("+2.27", "gluglu", 0.6)],
+ "f05": [("+0.00", "scroll_app", 0.5), ("+2.62", "r:latido#1.4", 0.4), ("+3.20", "r:gotas#1.5", 0.35)],
+ "f06": [("+1.13", "r:notif_app", 0.6), ("+2.03", "r:pez_salpica", 0.15)],
+ "f07": [("+0.00", "scroll_app", 0.45), ("+0.08", "r:pop", 0.3), ("+0.97", "r:latido#1.1", 0.4), ("+1.47", "r:latido#1.1", 0.45)],
+ "f08": [("+0.34", "tecleo", 0.45)],
+ "f09": [("+0.48", "gotas_vidrio", 0.8), ("+2.52", "r:caida_bajo#1.0", 0.3), ("+2.62", "r:terror_largo#2.0", 0.22)],
+ "f10": [("+0.00", "r:pez_salpica", 0.35)],
 }
 SILENCE = {1: [("f09", "Y", 1.0)]}
 MUSIC = {}

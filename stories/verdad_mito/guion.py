@@ -8,14 +8,14 @@ SNR_VOZ = 15
 TITLE = ("¿Verdad o mito?", "")
 PARTS = {
 1: [
- ("v01", "N", "¿Verdad o mito? Tienes un segundo para cada uno.", 0.3),
- ("v02", "N", "Uno: el pelo y las uñas siguen creciendo después de muerto.", 1.0),
- ("v03", "N", "Mito. Es la piel, que se seca y se encoge.", 0.3),
+ ("v01", "N", "Si aciertas las tres, eres más rápido que casi todos. Tienes un segundo.", 0.3),
+ ("v02", "N", "Uno: el pelo y las uñas siguen creciendo cuando ya estás muerto.", 1.0),
+ ("v03", "N", "Mito. La piel se seca, se encoge… y por eso parecen más largos.", 0.3),
  ("v04", "N", "Dos: hoy hay más gente viva que muerta en toda la historia.", 1.0),
  ("v05", "N", "Mito. Por cada persona viva hay unos catorce muertos.", 0.3),
  ("v06", "N", "Y tres: te puedes morir de un susto.", 1.0),
- ("v07", "N", "Verdad. El susto suelta tanta adrenalina que el corazón puede perder el ritmo.", 0.35),
- ("v08", "N", "¿Cuántas acertaste? Comenta: cero, una, dos o tres.", 1.3),
+ ("v07", "N", "Verdad. Un susto suelta tanta adrenalina que el corazón puede perder el ritmo… y pararse.", 0.35),
+ ("v08", "N", "¿Cuántas acertaste? Si fueron tres, vuélvelo a ver: seguro hiciste trampa.", 1.3),
 ]}
 KEY = {"verdad", "mito", "segundo", "pelo", "uñas", "creciendo", "muerto", "piel", "seca", "encoge", "viva", "muerta", "historia",
        "persona", "catorce", "muertos", "morir", "susto", "adrenalina", "corazón", "ritmo", "acertaste", "cero", "una", "dos", "tres"}
@@ -33,24 +33,24 @@ ENDCARD = {1: ("¿CUÁNTAS ACERTASTE?", "", "", "")}
 # 22,74 «ADRENALINA» · 22,79–23,1 flechas · 25,12 pierde el ritmo: latidos desordenados y la línea se enloquece · 25,70 vuelve el cuadro 0
 # 25,95 «¿CUÁNTAS ACERTASTE?» · 27,55 / 27,90 / 28,20 / 28,51 se encierran el 0, 1, 2 y 3
 CUES = {
- "v01": [("@1.79", "tiza_corta", 0.45), ("@2.04", "tiza_corta", 0.3)],
- "v02": [("@3.23", "borrador", 0.6), ("@3.58", "tiza_larga", 0.4), ("@3.76", "tiza_golpe", 0.5), ("@5.10", "tiza", 0.3),
-         ("@5.15", "pelitos", 0.45), ("@5.28", "tiza_corta", 0.35), ("@7.02", "tic_cuenta", 1.0)],
- "v03": [("@7.90", "tiza_sello", 1.0), ("@7.86", "r:error", 0.3), ("@8.20", "r:swoosh", 0.3), ("@8.55", "tiza_corta", 0.4),
-         ("@9.08", "tiza", 0.35), ("@9.23", "crujido", 0.45), ("@9.56", "tiza_corta", 0.35), ("@9.66", "tiza_corta", 0.3), ("@10.06", "tiza", 0.3)],
- "v04": [("@10.27", "borrador", 0.6), ("@10.67", "tiza_golpe", 0.5), ("@10.85", "tiza_larga", 0.4), ("@11.47", "tiza", 0.35),
-         ("@11.78", "tiza_corta", 0.3), ("@12.19", "tiza_corta", 0.3), ("@13.84", "tic_cuenta", 1.0)],
- "v05": [("@14.72", "tiza_sello", 1.0), ("@14.67", "r:error", 0.3), ("@15.14", "tiza_puntos", 0.6), ("@15.09", "r:susurros#2.6", 0.3),
-         ("@17.61", "aliento", 0.5), ("@17.56", "r:golpe_seco", 0.35)],
- "v06": [("@17.89", "borrador", 0.6), ("@18.29", "tiza", 0.35), ("@18.63", "tiza_larga", 0.35), ("@19.13", "tiza_larga", 0.3),
-         ("@19.60", "aliento", 0.35), ("@20.45", "tic_cuenta", 1.0)],
- "v07": [("@21.33", "tiza_sello", 1.0), ("@21.28", "r:acierto", 0.35), ("@21.90", "r:swoosh", 0.35), ("@21.95", "r:golpe_seco", 1.0),
-         ("@22.64", "r:latido#0.45", 0.7), ("@23.32", "r:latido#0.45", 0.75), ("@23.84", "r:latido#0.45", 0.8), ("@24.28", "r:latido#0.45", 0.85),
-         ("@24.66", "r:latido#0.45", 0.9), ("@25.00", "r:latido#0.45", 0.9),
-         ("@25.25", "latido_uno", 0.5), ("@25.38", "latido_uno", 0.4), ("@25.46", "latido_uno", 0.45), ("@25.63", "latido_uno", 0.35), ("@25.71", "latido_uno", 0.4),
-         ("@22.84", "tiza", 0.35), ("@22.89", "tiza_corta", 0.3)],
- "v08": [("@25.75", "r:swoosh", 0.3), ("@26.05", "tiza", 0.35), ("@27.65", "tiza_golpe", 0.5), ("@28.00", "tiza_golpe", 0.5), ("@28.30", "tiza_golpe", 0.5),
-         ("@28.61", "tiza_golpe", 0.55), ("@28.66", "r:pop", 0.3)],
+ "v01": [("+1.44", "tiza_corta", 0.45), ("+1.69", "tiza_corta", 0.3)],
+ "v02": [("+0.00", "borrador", 0.6), ("+0.05", "tiza_larga", 0.4), ("+0.23", "tiza_golpe", 0.5), ("+1.57", "tiza", 0.3),
+         ("+1.62", "pelitos", 0.45), ("+1.75", "tiza_corta", 0.35), ("+3.49", "tic_cuenta", 1.0)],
+ "v03": [("+0.10", "tiza_sello", 1.0), ("+0.06", "r:error", 0.3), ("+0.40", "r:swoosh", 0.3), ("+0.75", "tiza_corta", 0.4),
+         ("+1.28", "tiza", 0.35), ("+1.43", "crujido", 0.45), ("+1.76", "tiza_corta", 0.35), ("+1.86", "tiza_corta", 0.3), ("+2.26", "tiza", 0.3)],
+ "v04": [("+0.00", "borrador", 0.6), ("+0.10", "tiza_golpe", 0.5), ("+0.28", "tiza_larga", 0.4), ("+0.90", "tiza", 0.35),
+         ("+1.21", "tiza_corta", 0.3), ("+1.62", "tiza_corta", 0.3), ("+3.27", "tic_cuenta", 1.0)],
+ "v05": [("+0.10", "tiza_sello", 1.0), ("+0.05", "r:error", 0.3), ("+0.52", "tiza_puntos", 0.6), ("+0.47", "r:susurros#2.6", 0.3),
+         ("+2.99", "aliento", 0.5), ("+2.94", "r:golpe_seco", 0.35)],
+ "v06": [("+0.00", "borrador", 0.6), ("+0.10", "tiza", 0.35), ("+0.44", "tiza_larga", 0.35), ("+0.94", "tiza_larga", 0.3),
+         ("+1.41", "aliento", 0.35), ("+2.26", "tic_cuenta", 1.0)],
+ "v07": [("+0.10", "tiza_sello", 1.0), ("+0.05", "r:acierto", 0.35), ("+0.67", "r:swoosh", 0.35), ("+0.72", "r:golpe_seco", 1.0),
+         ("+1.41", "r:latido#0.45", 0.7), ("+2.09", "r:latido#0.45", 0.75), ("+2.61", "r:latido#0.45", 0.8), ("+3.05", "r:latido#0.45", 0.85),
+         ("+3.43", "r:latido#0.45", 0.9), ("+3.77", "r:latido#0.45", 0.9),
+         ("+4.02", "latido_uno", 0.5), ("+4.15", "latido_uno", 0.4), ("+4.23", "latido_uno", 0.45), ("+4.40", "latido_uno", 0.35), ("+4.48", "latido_uno", 0.4),
+         ("+1.61", "tiza", 0.35), ("+1.66", "tiza_corta", 0.3)],
+ "v08": [("+0.00", "r:swoosh", 0.3), ("+0.00", "tiza", 0.35), ("+1.55", "tiza_golpe", 0.5), ("+1.90", "tiza_golpe", 0.5), ("+2.20", "tiza_golpe", 0.5),
+         ("+2.51", "tiza_golpe", 0.55), ("+2.56", "r:pop", 0.3)],
 }
 SILENCE = {}
 MUSIC = {}

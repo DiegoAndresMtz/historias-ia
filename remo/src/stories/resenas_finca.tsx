@@ -125,7 +125,7 @@ const s09: S = ({t, w}) => { const fy = FY; const pe = ramp(t, w('pelo.') - 0.2,
 // ¿tú te meterías a la piscina? → vuelve al cuadro 0
 const s10: S = ({t}) => { const q = L('f10').start - 0.4;
   return (<><Cero t={t} t0={q} /><Titulo t={t} />
-    <Banner t={t} t0={q + 0.1} big="¿TE METERÍAS?" y={1750} col={CORAL} fs={76} /></>); };
+    <Banner t={t} t0={q + 0.1} big="TIENE MI CARA" y={1750} col={CORAL} fs={76} /></>); };
 
 export const RESENAS_FINCA: Record<number, Meta> = {
   1: {title: ['Las reseñas de la finca', ''], badge: '', audio: 'resenas_finca_p1.m4a', tl: TL1, grain: 0.06, vignette: 0.4, noEnd: true, endcard: ['', '', '', ''],

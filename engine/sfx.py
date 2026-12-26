@@ -28,6 +28,7 @@ def clean(x): return re.sub(r"[^\wáéíóúñü]", "", x.lower())
 def S(sc): return TL[IDX[sc]]["start"]
 def W(sc, tok):
     if tok.startswith("@"): return float(tok[1:])      # tiempo absoluto en segundos (para sincronizar con la animación)
+    if tok.startswith("+"): return S(sc) + float(tok[1:])   # segundos desde que empieza la escena (sobrevive a cambios del guion)
     for x, a, b in TL[IDX[sc]]["words"]:
         if clean(x).startswith(clean(tok)): return a
     return S(sc)

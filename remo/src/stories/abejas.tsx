@@ -29,7 +29,7 @@ const Cero: React.FC<{t: number}> = ({t}) => (<Cam t={t} t0={0} d={4} z0={1.0} z
 </V></Cam>);
 const s01: S = ({t, w}) => (<><Cero t={t} />
   <Titulo t={t} t0={-1} a="¿CUÁNTAS PICADURAS" b="AGUANTA TU CUERPO?" />
-  <Tag t={t} t0={w('Di') - 0.15} x={540} y={350} txt="DI UN NÚMERO" bg={MIEL_L} col={INK} fs={60} /></>);
+  <Tag t={t} t0={w('aguantarías') - 0.15} x={540} y={350} txt="¿Y TÚ?" bg={MIEL_L} col={INK} fs={60} /></>);
 
 // una abeja llega y pica: 1 → 15
 const s02: S = ({t, w}) => {
@@ -117,7 +117,7 @@ const s07: S = ({t, w}) => {
 
 // vuelve al cuadro 0
 const s08: S = ({t, w}) => { const q = L('a08').start - 0.3;
-  return (<><Cero t={t - q} /><Titulo t={t} t0={q} a="¿CUÁNTAS PICADURAS" b="DIJISTE TÚ?" fb={84} /></>); };
+  return (<><Cero t={t - q} /><Titulo t={t} t0={q} a="¿CUÁNTAS PICADURAS" b="AGUANTARÍAS TÚ?" fb={84} /></>); };
 
 export const ABEJAS: Record<number, Meta> = {
   1: {title: ['¿Cuántas picaduras de abeja aguanta tu cuerpo?', ''], badge: '', audio: 'abejas_p1.m4a', tl: TL1, grain: 0, vignette: 0.15, noEnd: true, noCut: true, endcard: ['', '', '', ''], capY: 1460,

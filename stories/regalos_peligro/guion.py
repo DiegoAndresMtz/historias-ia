@@ -9,12 +9,12 @@ SNR_VOZ = 15
 TITLE = ("3 cosas que vinieron en los regalos de ayer", "")
 PARTS = {
 1: [
- ("g01", "N", "Uno de los regalos que abriste ayer puede quemar por dentro en dos horas.", 0.35),
- ("g02", "N", "Número tres: bolitas de hidrogel. Con agua crecen cien veces… y en la barriga también.", 0.35),
- ("g03", "N", "Número dos: imanes chiquitos. Si se tragan dos, se pegan a través del intestino y lo rompen.", 0.35),
- ("g04", "N", "Número uno: la pila de botón. Atascada en la garganta, en dos horas ya la quema.", 0.35),
- ("g05", "N", "Viene en juguetes con luces, adornos de Navidad y controles.", 0.3),
- ("g06", "N", "¿Cuál de los tres hay en tu casa? Mira debajo del árbol.", 1.3),
+ ("g01", "N", "Uno de estos regalos quema por dentro en dos horas… y seguro está en tu casa.", 0.35),
+ ("g02", "N", "El tres parece un dulce: bolitas de hidrogel. Con agua crecen cien veces… y en la barriga de un niño, también.", 0.35),
+ ("g03", "N", "El dos: imanes chiquiticos. Si un niño se traga dos, se buscan a través del intestino… y lo rompen.", 0.35),
+ ("g04", "N", "Y el uno, el que casi todos tienen: la pila de botón. Atascada en la garganta, en dos horas ya quema.", 0.35),
+ ("g05", "N", "Está en las luces del árbol, en los juguetes que suenan y en el control de la tele.", 0.3),
+ ("g06", "N", "Ahora mira debajo de tu árbol… y cuenta cuántas pilas ves.", 1.3),
 ]}
 KEY = {"regalos", "ayer", "quemar", "dentro", "dos", "horas", "tres", "bolitas", "hidrogel", "agua", "cien", "veces", "barriga",
        "imanes", "chiquitos", "intestino", "rompen", "uno", "pila", "botón", "garganta", "quema", "juguetes", "luces", "adornos", "navidad", "controles",
@@ -28,15 +28,15 @@ ENDCARD = {1: ("¿CUÁL HAY EN TU CASA?", "", "", "")}
 # 18,92–20,2 el cronómetro corre 0:00 → 2:00 y la pila se pone al rojo (latido, siseo, impacto grave muy bajo al final) · 20,75 letrero · 21,22 robotico con luces (bips)
 # 22,31 adorno · 23,39 control · 24,3 las tres cajas abiertas: ¿cuál hay en tu casa? · 26,35 debajo del árbol · 27,70 vuelve el cuadro 0 (siseo)
 CUES = {
- "g01": [("@0.05", "siseo_largo", 0.5), ("@2.77", "r:swoosh", 0.3)],
- "g02": [("@4.27", "r:swipe", 0.25), ("@4.66", "papel_rasga", 0.8), ("@5.02", "carton", 0.55), ("@5.42", "r:pop", 0.35), ("@6.48", "r:swoosh", 0.25),
-         ("@6.50", "gluglu", 0.7), ("@7.05", "squish_largo", 0.6), ("@7.41", "r:pop", 0.4), ("@7.95", "r:swoosh", 0.25), ("@8.10", "squish_largo", 0.5)],
- "g03": [("@9.59", "r:swipe", 0.25), ("@9.98", "papel_rasga", 0.8), ("@10.34", "carton", 0.55), ("@10.73", "r:pop", 0.35), ("@11.66", "r:swoosh", 0.25),
-         ("@12.64", "clac", 0.95), ("@13.10", "r:golpe_seco", 0.3), ("@14.78", "squish", 0.45)],
- "g04": [("@15.51", "r:swoosh", 0.3), ("@15.90", "siseo_pila", 0.55), ("@16.71", "r:pop", 0.3), ("@17.55", "r:swoosh", 0.25), ("@18.92", "contador", 0.4),
-         ("@18.90", "r:latido#1.6", 0.4), ("@19.30", "siseo_largo", 0.6), ("@19.95", "r:terror_largo#1.5", 0.15)],
- "g05": [("@20.75", "r:pop", 0.3), ("@21.24", "bip_juguete", 0.5), ("@22.31", "r:pop", 0.35), ("@23.39", "r:pop", 0.35)],
- "g06": [("@24.30", "r:swoosh", 0.25), ("@24.42", "r:pop", 0.35), ("@26.35", "r:swoosh", 0.25), ("@26.40", "r:pop_luz", 0.3), ("@27.70", "siseo_pila", 0.32), ("@27.72", "r:pop", 0.35)],
+ "g01": [("+0.00", "siseo_largo", 0.5), ("+2.42", "r:swoosh", 0.3)],
+ "g02": [("+0.00", "r:swipe", 0.25), ("+0.04", "papel_rasga", 0.8), ("+0.40", "carton", 0.55), ("+0.80", "r:pop", 0.35), ("+1.86", "r:swoosh", 0.25),
+         ("+1.88", "gluglu", 0.7), ("+2.43", "squish_largo", 0.6), ("+2.79", "r:pop", 0.4), ("+3.33", "r:swoosh", 0.25), ("+3.48", "squish_largo", 0.5)],
+ "g03": [("+0.00", "r:swipe", 0.25), ("+0.04", "papel_rasga", 0.8), ("+0.40", "carton", 0.55), ("+0.79", "r:pop", 0.35), ("+1.72", "r:swoosh", 0.25),
+         ("+2.70", "clac", 0.95), ("+3.16", "r:golpe_seco", 0.3), ("+4.84", "squish", 0.45)],
+ "g04": [("+0.00", "r:swoosh", 0.3), ("+0.00", "siseo_pila", 0.55), ("+0.80", "r:pop", 0.3), ("+1.64", "r:swoosh", 0.25), ("+3.01", "contador", 0.4),
+         ("+2.98", "r:latido#1.6", 0.4), ("+3.39", "siseo_largo", 0.6), ("+4.04", "r:terror_largo#1.5", 0.15)],
+ "g05": [("+0.00", "r:pop", 0.3), ("+0.29", "bip_juguete", 0.5), ("+1.36", "r:pop", 0.35), ("+2.44", "r:pop", 0.35)],
+ "g06": [("+0.00", "r:swoosh", 0.25), ("+0.00", "r:pop", 0.35), ("+1.65", "r:swoosh", 0.25), ("+1.70", "r:pop_luz", 0.3), ("+3.00", "siseo_pila", 0.32), ("+3.02", "r:pop", 0.35)],
 }
 SILENCE = {}
 MUSIC = {}

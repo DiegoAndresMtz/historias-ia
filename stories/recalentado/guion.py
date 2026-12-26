@@ -9,14 +9,14 @@ SNR_VOZ = 15
 TITLE = ("¿Cuántas horas puede estar el recalentado afuera de la nevera?", "")
 PARTS = {
 1: [
- ("r01", "N", "¿Cuántas horas puede estar el recalentado afuera de la nevera? Di un número.", 0.35),
- ("r02", "N", "El de anoche quedó en la mesa desde las diez.", 0.25),
- ("r03", "N", "Si le cae una sola bacteria, puede duplicarse cada veinte minutos.", 0.25),
- ("r04", "N", "A las doce ya son sesenta y cuatro.", 0.25),
- ("r05", "N", "A las seis de la mañana: más de dieciséis millones.", 0.35),
- ("r06", "N", "Y recalentarlo no lo salva: algunas dejan un veneno que el calor no mata.", 0.35),
- ("r07", "N", "La respuesta: dos horas. En tierra caliente, una.", 0.35),
- ("r08", "N", "¿A qué hora guardaste el tuyo? ¿Cuántas horas dijiste?", 1.3),
+ ("r01", "N", "Esta lechona pasó toda la noche en la mesa… y hoy te la comiste. ¿Cuántas horas aguanta afuera?", 0.3),
+ ("r02", "N", "Anoche, a las diez, la dejaron en la mesa destapada.", 0.25),
+ ("r03", "N", "Le cae una bacteria. Cada veinte minutos se parte en dos: empieza a duplicarse.", 0.25),
+ ("r04", "N", "A las doce de la noche ya son sesenta y cuatro.", 0.25),
+ ("r05", "N", "A las seis, cuando tu tía la guarda: dieciséis millones.", 0.3),
+ ("r06", "N", "¿Y recalentarlo? No la salva. Algunas dejan un veneno que el calor no mata.", 0.35),
+ ("r07", "N", "Aguanta solo dos horas. En tierra caliente, una.", 0.4),
+ ("r08", "N", "Y la de tu casa… ¿a qué hora la guardaste?", 1.3),
 ]}
 KEY = {"cuántas", "horas", "recalentado", "nevera", "número", "anoche", "mesa", "diez", "bacteria", "duplicarse", "veinte", "minutos",
        "doce", "sesenta", "cuatro", "seis", "mañana", "dieciséis", "millones", "veneno", "calor", "dos", "tierra", "caliente", "una", "guardaste", "tuyo", "dijiste"}
@@ -31,16 +31,16 @@ ENDCARD = {1: ("¿CUÁNTAS HORAS DIJISTE?", "", "", "")}
 # 21,92 corte a la respuesta · 22,87–23,37 el reloj pinta 2 horas · 23,64 sale el sol de tierra caliente · 25,08 corte: se abre la nevera (25,23)
 # 26,98 vuelve al cuadro 0 con la pregunta
 CUES = {
- "r01": [("@0.30", "plip_muchos", 0.3), ("@3.40", "r:pop", 0.35)],
- "r02": [("@4.47", "r:swoosh", 0.25), ("@5.09", "r:pop", 0.3), ("@6.06", "r:light-switch-sound-2579", 0.55), ("@6.81", "r:pop", 0.3), ("@6.95", "r:tic_tac#1.2", 0.3)],
- "r03": [("@7.32", "r:swoosh", 0.25), ("@7.96", "r:swoosh", 0.2), ("@8.50", "plip", 0.7), ("@9.58", "r:pop", 0.3), ("@9.90", "plip", 0.75), ("@11.04", "plip", 0.7), ("@11.10", "plip", 0.6)],
- "r04": [("@11.45", "reloj_avanza", 0.5), ("@11.50", "plip_muchos", 0.45), ("@12.10", "r:pop", 0.3)],
- "r05": [("@13.97", "reloj_largo", 0.45), ("@14.00", "plip_largo", 0.5), ("@14.58", "r:pop", 0.3), ("@16.42", "r:pop", 0.35), ("@16.52", "r:golpe_seco", 0.5)],
- "r06": [("@17.18", "r:swoosh", 0.25), ("@17.55", "r:micro_bip", 0.4), ("@17.62", "micro_largo", 0.5), ("@18.61", "r:pop", 0.3), ("@18.71", "r:error", 0.3),
-         ("@19.98", "viscoso", 0.4), ("@20.03", "r:pop", 0.3), ("@21.55", "micro_ding", 0.5)],
- "r07": [("@21.92", "r:swoosh", 0.25), ("@22.12", "r:pop", 0.3), ("@22.97", "r:acierto", 0.4), ("@23.64", "ventilador", 0.35), ("@23.74", "r:pop", 0.3)],
- "r08": [("@25.08", "r:swoosh", 0.25), ("@25.25", "nevera", 0.6), ("@25.28", "r:pop", 0.3), ("@25.95", "r:pop", 0.3),
-         ("@26.98", "r:swoosh", 0.3), ("@27.05", "r:pop_luz", 0.45), ("@27.10", "plip_muchos", 0.35)],
+ "r01": [("+0.00", "plip_muchos", 0.3), ("+3.05", "r:pop", 0.35)],
+ "r02": [("+0.00", "r:swoosh", 0.25), ("+0.22", "r:pop", 0.3), ("+1.19", "r:light-switch-sound-2579", 0.55), ("+1.94", "r:pop", 0.3), ("+2.08", "r:tic_tac#1.2", 0.3)],
+ "r03": [("+0.00", "r:swoosh", 0.25), ("+0.24", "r:swoosh", 0.2), ("+0.78", "plip", 0.7), ("+1.86", "r:pop", 0.3), ("+2.18", "plip", 0.75), ("+3.32", "plip", 0.7), ("+3.38", "plip", 0.6)],
+ "r04": [("+0.00", "reloj_avanza", 0.5), ("+0.00", "plip_muchos", 0.45), ("+0.25", "r:pop", 0.3)],
+ "r05": [("+0.00", "reloj_largo", 0.45), ("+0.00", "plip_largo", 0.5), ("+0.21", "r:pop", 0.3), ("+2.05", "r:pop", 0.35), ("+2.15", "r:golpe_seco", 0.5)],
+ "r06": [("+0.00", "r:swoosh", 0.25), ("+0.00", "r:micro_bip", 0.4), ("+0.04", "micro_largo", 0.5), ("+1.03", "r:pop", 0.3), ("+1.13", "r:error", 0.3),
+         ("+2.40", "viscoso", 0.4), ("+2.45", "r:pop", 0.3), ("+3.97", "micro_ding", 0.5)],
+ "r07": [("+0.00", "r:swoosh", 0.25), ("+0.00", "r:pop", 0.3), ("+0.65", "r:acierto", 0.4), ("+1.32", "ventilador", 0.35), ("+1.42", "r:pop", 0.3)],
+ "r08": [("+0.00", "r:swoosh", 0.25), ("+0.00", "nevera", 0.6), ("+0.00", "r:pop", 0.3), ("+0.47", "r:pop", 0.3),
+         ("+1.50", "r:swoosh", 0.3), ("+1.57", "r:pop_luz", 0.45), ("+1.62", "plip_muchos", 0.35)],
 }
 SILENCE = {}
 MUSIC = {}
