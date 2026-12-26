@@ -29,7 +29,7 @@ const Cero: React.FC<{t: number}> = ({t}) => (<Cam t={t} t0={0} d={4} z0={1.0} z
 </V></Cam>);
 const s01: S = ({t, w}) => (<><Cero t={t} />
   <Titulo t={t} t0={-1} a="¿CUÁNTAS PICADURAS" b="AGUANTA TU CUERPO?" />
-  <Tag t={t} t0={w('aguantarías') - 0.15} x={540} y={350} txt="¿Y TÚ?" bg={MIEL_L} col={INK} fs={60} /></>);
+  <Tag t={t} t0={w('aguantarías') - 0.15} x={540} y={470} txt="¿Y TÚ?" bg={MIEL_L} col={INK} fs={60} /></>);
 
 // una abeja llega y pica: 1 → 15
 const s02: S = ({t, w}) => {
