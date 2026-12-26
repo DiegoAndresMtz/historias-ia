@@ -5,7 +5,10 @@ cuadros JPG a `remo/public/<slug>3d/fNNNN.jpg` (30 fps); la escena de Remotion l
 - Motor: Cycles en CPU (EEVEE no funciona sin GPU). Con `use_persistent_data` sale ~1 cuadro/s a 612×312 y 8 muestras → panel o recuadro;
   para pantalla completa usa 540×960 y ~6 muestras (unos 3–5 s/cuadro): solo para tomas cortas (3–6 s), lo demás en 2D.
 - Prueba 4–6 cuadros sueltos con `--test` y míralos ANTES del render completo (en segundo plano con nohup).
-- Ejemplo completo: `engine/blender/sol_apagado.py` (Sol que se apaga, luz que viaja, Tierra que se congela, Luna, estrellas).
+- Ejemplos: `engine/blender/apophis.py` (TODO el video en 3D a pantalla completa: asteroide con cráteres, Tierra con textura real, anillo de satélites,
+  escombros, toma nocturna) y `engine/blender/sol_apagado.py` (panel). A Diego NO le gustó el panel 3D chiquito del Sol: preferir 3D a pantalla completa.
+- Pantalla completa 540×960: ~9 s por cuadro → renderiza con `--paso2` (un cuadro sí, uno no) y rellena con `python3 engine/blender/intercalar.py <slug>`
+  (≈ 1 h para 35 s). Arranca el render apenas tengas el audio y haz las otras cosas mientras tanto.
 - Nada de personajes o diseños con derechos de autor en 3D tampoco.
 - Películas y series de moda: NO se hacen videos sobre la película (sin poder mostrar a los personajes no sirven). La tendencia se usa como tema propio
   (doomsday → fin del mundo, búnkeres, asteroides, el Sol), como en «El Sol se apagó».

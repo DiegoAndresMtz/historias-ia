@@ -33,3 +33,6 @@ fi
 bash engine/get_sfx.sh || echo "AVISO: no se pudieron bajar los sonidos reales"
 # Blender como módulo de Python (tomas 3D de los datos curiosos: engine/blender/*.py). Cycles en CPU; EEVEE no sirve sin GPU.
 python3 -c "import bpy" 2>/dev/null || pip install --break-system-packages -q bpy || echo "AVISO: no se pudo instalar Blender (bpy)"
+# Texturas reales de la Tierra para las tomas 3D (three.js, examples/textures/planets)
+mkdir -p /home/claude/assets/tex && for f in earth_atmos_2048.jpg earth_lights_2048.png earth_clouds_1024.png earth_normal_2048.jpg; do
+  [ -f /home/claude/assets/tex/$f ] || curl -sfL -o /home/claude/assets/tex/$f https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/$f; done

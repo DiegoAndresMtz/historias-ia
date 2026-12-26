@@ -215,3 +215,5 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 - 26-dic (4:00 p. m., extra): doomsday_record REHECHO → «3 cosas de Avengers: Doomsday que casi nadie sabe» (cuenta regresiva: el título que cambiaron, la fecha movida al día de Dune + taquilla, el actor de Iron Man ahora villano y Favreau). Voz con PRON (ya no dice mal Avengers/Doomsday).
 - 26-dic (03:15): doomsday_record REHECHO otra vez → «4 detalles de Avengers: Doomsday que se te pasaron» (spoilers: reloj de Mobius 12:28 = cumpleaños de Stan Lee, casco de Kang de trofeo, Johnny Storm/Chris Evans, cápsula Stark + Back in Black). Diego: datos «muy obvios» y video «cero dinámico».
   Protagonista: un FAN propio (gorra al revés, hoodie, crispetas) que reacciona; golpes de zoom, temblor, destellos, corte cada 1–3 s. NUNCA personajes de Marvel dibujados.
+- 28-dic 12:30: «El Sol se apagó» REEMPLAZADO (a Diego no le gustó) → apophis «Viernes 13: la roca del dios del caos» (DATOS DE MIEDO, tendencia doomsday).
+  Primer video TODO en 3D a pantalla completa (engine/blender/apophis.py, Tierra con textura real, --paso2 + engine/blender/intercalar.py: ~55 min de render).
