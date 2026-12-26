@@ -265,6 +265,8 @@ PERFILES = {
     "finca_piscina": {"camas": [("summer-night-crickets-loop-1789", 1.0), ("pantano", 0.4)], "entrada": "pez_salpica", "trans": None,
                       "paleta": "pez_salpica salpicon chapuzon notif_app pop latido terror_largo caida_bajo gotas (+ agua_piscina, scroll_app, gota_vidrio, gluglu, tecleo sintetizados)"},
     # --- fin resenas_finca ---
+    "cine": {"camas": [("multitud_habla", 0.6), ("cuarto", 0.6)], "entrada": "pop_luz", "trans": "swoosh",
+             "paleta": "ovacion abucheo aterriza acierto error tic_tac pop swoosh caida_bajo"},
     "bunker": {"camas": [("nave_hum", 1.0), ("gotas", 0.25)], "entrada": "suspenso_golpe", "trans": None,
                "paleta": "estatica cerradura portazo gotas latido suspenso_golpe terror_largo caida_bajo pop"},
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},

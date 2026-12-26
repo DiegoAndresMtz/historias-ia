@@ -199,3 +199,6 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 - 26-dic (madrugada, a mano): Diego pidió «sin Colombia» y «tendencias del momento como doomsday». El terror de las 9:30 p. m. del 26 pasó de «año viejo» (tradición andina)
   a «EL BÚNKER A MITAD DE PRECIO» (stories/bunker): tendencia doomsday / fin del mundo, formato TOUR del búnker cuarto por cuarto + cámara de seguridad,
   seis sombras escondidas en cada cuarto para volver a verlo, perfil de sonido nuevo «bunker», 30,9 s, nota 28/30. Recalentado: «lechona» → «cena», «tierra caliente» → «si hace calor».
+- 26-dic (extra 4:00 p. m., a mano): Diego pidió «Doomsday avengers» → «TU BOLETA ROMPIÓ UN RÉCORD» (stories/doomsday_record): dato de tendencia con las cifras del estreno
+  (975 M en 3 días, ≈3.761 dólares por segundo, #1 en EE. UU., 2.º en el mundo detrás de Endgame, primera de los Avengers reprobada por la crítica). Sin personajes ni logos:
+  sala de cine por detrás, contadores, gráfica y boleta propia. Perfil de sonido nuevo «cine». 36,3 s, nota 26/30.
