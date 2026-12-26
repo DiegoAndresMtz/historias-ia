@@ -213,3 +213,5 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
   (975 M en 3 días, ≈3.761 dólares por segundo, #1 en EE. UU., 2.º en el mundo detrás de Endgame, primera de los Avengers reprobada por la crítica). Sin personajes ni logos:
   sala de cine por detrás, contadores, gráfica y boleta propia. Perfil de sonido nuevo «cine». 36,3 s, nota 26/30.
 - 26-dic (4:00 p. m., extra): doomsday_record REHECHO → «3 cosas de Avengers: Doomsday que casi nadie sabe» (cuenta regresiva: el título que cambiaron, la fecha movida al día de Dune + taquilla, el actor de Iron Man ahora villano y Favreau). Voz con PRON (ya no dice mal Avengers/Doomsday).
+- 26-dic (03:15): doomsday_record REHECHO otra vez → «4 detalles de Avengers: Doomsday que se te pasaron» (spoilers: reloj de Mobius 12:28 = cumpleaños de Stan Lee, casco de Kang de trofeo, Johnny Storm/Chris Evans, cápsula Stark + Back in Black). Diego: datos «muy obvios» y video «cero dinámico».
+  Protagonista: un FAN propio (gorra al revés, hoodie, crispetas) que reacciona; golpes de zoom, temblor, destellos, corte cada 1–3 s. NUNCA personajes de Marvel dibujados.

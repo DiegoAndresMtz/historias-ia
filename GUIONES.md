@@ -84,3 +84,8 @@ La voz lee TODO como español. Cualquier palabra en inglés o nombre extranjero 
 4. **El mejor dato va de último** y se conecta con el gancho del principio (cierre en bucle: el final hace querer volver a verlo).
 5. **Datos que casi nadie sabe**, no lo que ya salió en todos los titulares. El titular (la taquilla) va como apoyo, no como gancho.
 6. Verifica cada dato y anótalo en FUENTES; las citas textuales solo si son exactas (si no, parafrasea sin comillas).
+
+## 🎬 TENDENCIAS DE PELÍCULAS/SERIES (Diego 26-dic: «datos muy obvios, nada de lo que pasó en la película», «cero dinámico»)
+- Los datos tienen que ser de ADENTRO de la película (detalles escondidos, guiños, la escena final, la poscréditos), con aviso «¡Ojo, spoilers!» al inicio. La taquilla y las fechas de estreno son «obvias»: no sirven de gancho.
+- Nunca se dibujan los personajes de la película (ni con nuestro estilo) ni se usan fotos/escenas reales: el que sale en pantalla es un FAN propio que reacciona (ver `Fan` y `FanPop` en remo/src/stories/doomsday_record.tsx) y objetos genéricos propios.
+- Ritmo: corte o cambio fuerte cada 1–3 s; golpe de zoom + temblor + destello en cada dato clave (`Shk`, `Flash`); burbuja del fan reaccionando en cada remate; al final, reacción grande del fan a pantalla completa.
