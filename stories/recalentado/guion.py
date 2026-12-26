@@ -9,13 +9,13 @@ SNR_VOZ = 15
 TITLE = ("¿Cuántas horas puede estar el recalentado afuera de la nevera?", "")
 PARTS = {
 1: [
- ("r01", "N", "Esta lechona pasó toda la noche en la mesa… y hoy te la comiste. ¿Cuántas horas aguanta afuera?", 0.3),
+ ("r01", "N", "Esta cena pasó toda la noche en la mesa… y hoy te la comiste. ¿Cuántas horas aguanta afuera?", 0.3),
  ("r02", "N", "Anoche, a las diez, la dejaron en la mesa destapada.", 0.25),
  ("r03", "N", "Le cae una bacteria. Cada veinte minutos se parte en dos: empieza a duplicarse.", 0.25),
  ("r04", "N", "A las doce de la noche ya son sesenta y cuatro.", 0.25),
  ("r05", "N", "A las seis, cuando tu tía la guarda: dieciséis millones.", 0.3),
  ("r06", "N", "¿Y recalentarlo? No la salva. Algunas dejan un veneno que el calor no mata.", 0.35),
- ("r07", "N", "Aguanta solo dos horas. En tierra caliente, una.", 0.4),
+ ("r07", "N", "Aguanta solo dos horas. Si hace calor, una.", 0.4),
  ("r08", "N", "Y la de tu casa… ¿a qué hora la guardaste?", 1.3),
 ]}
 KEY = {"cuántas", "horas", "recalentado", "nevera", "número", "anoche", "mesa", "diez", "bacteria", "duplicarse", "veinte", "minutos",

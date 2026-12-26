@@ -40,7 +40,7 @@ const Cero: React.FC<{t: number}> = ({t}) => (<Cam t={t} t0={0} d={4.5} z0={1.0}
   <Contador x={540} y={590} n={16777216} s={0.9} hot />
 </V></Cam>);
 const s01: S = ({t, w}) => (<><Cero t={t} />
-  <Titulo t={t} t0={-1} a="¿CUÁNTAS HORAS" b="AGUANTA LA LECHONA" c="FUERA DE LA NEVERA?" y={60} fa={92} fb={54} />
+  <Titulo t={t} t0={-1} a="¿CUÁNTAS HORAS" b="AGUANTA LA CENA" c="FUERA DE LA NEVERA?" y={60} fa={92} fb={54} />
   <Tag t={t} t0={w('comiste') - 0.15} x={400} y={730} txt="Y TE LA COMISTE" bg={AMA} col={OUT} fs={62} /></>);
 
 // anoche, 10 p. m.: la lechona limpia en la mesa y se apaga la luz
@@ -94,15 +94,15 @@ const s06: S = ({t, w}) => { const on = ramp(t, w('recalentarlo') - 0.1, 0.2) * 
     <Tag t={t} t0={w('veneno') - 0.1} x={540} y={250} txt="…EL VENENO NO" bg={TOX} col="#fff" fs={70} /></>); };
 
 // la respuesta: 2 horas; en tierra caliente, 1
-const s07: S = ({t, w}) => { const two = ramp(t, w('dos') - 0.2, 0.5), hot = ramp(t, w('tierra') - 0.2, 0.4);
+const s07: S = ({t, w}) => { const two = ramp(t, w('dos') - 0.2, 0.5), hot = ramp(t, w('calor') - 0.2, 0.4);
   return (<><V><Comedor t={t} sky="dia" win={false} />
     <Lechona x={540} y={1300} s={0.55} />
     <g opacity={two}><Reloj x={hot > 0 ? lerp(540, 290, hot) : 540} y={lerp(640, 600, hot)} h={22 + 2 * two} s={lerp(1.1, 0.78, hot)} arc={[22, 22 + 2 * two + 0.001, '#3fae5f']} /></g>
     <g opacity={hot}><Palmera x={1010} y={1150} s={0.8} t={t} /><Sol t={t} x={720} y={600} s={0.55} v={0.85} /></g></V>
     <Tag t={t} t0={L('r07').start - 0.2} x={540} y={130} txt="LA RESPUESTA" bg="#fff" col={OUT} fs={64} />
     <Tag t={t} t0={w('dos') - 0.1} x={hot > 0 ? lerp(540, 290, hot) : 540} y={lerp(870, 800, hot)} txt="2 HORAS" bg="#3fae5f" col="#fff" fs={lerp(90, 64, hot)} />
-    <Tag t={t} t0={w('tierra') - 0.1} x={790} y={800} txt="1 HORA" bg="#ff4a4a" col="#fff" fs={64} />
-    <Tag t={t} t0={w('tierra') - 0.1} x={790} y={910} txt="TIERRA CALIENTE" bg={AMA} col={OUT} fs={40} /></>); };
+    <Tag t={t} t0={w('calor') - 0.1} x={790} y={800} txt="1 HORA" bg="#ff4a4a" col="#fff" fs={64} />
+    <Tag t={t} t0={w('calor') - 0.1} x={790} y={910} txt="SI HACE CALOR" bg={AMA} col={OUT} fs={40} /></>); };
 
 // ¿a qué hora guardaste el tuyo? → vuelve al cuadro 0
 const s08: S = ({t, w}) => { const q = w('guardaste') - 0.6, s0 = L('r08').start - 0.4;

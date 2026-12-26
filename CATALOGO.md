@@ -195,3 +195,7 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 | abejas | ¿Cuántas picaduras de abeja aguanta tu cuerpo? |
 | verdad_mito | ¿Verdad o mito? (pelo y uñas, vivos y muertos, morir de un susto) |
 | resenas_finca | Las reseñas de la finca (app de alquiler) |
+
+- 26-dic (madrugada, a mano): Diego pidió «sin Colombia» y «tendencias del momento como doomsday». El terror de las 9:30 p. m. del 26 pasó de «año viejo» (tradición andina)
+  a «EL BÚNKER A MITAD DE PRECIO» (stories/bunker): tendencia doomsday / fin del mundo, formato TOUR del búnker cuarto por cuarto + cámara de seguridad,
+  seis sombras escondidas en cada cuarto para volver a verlo, perfil de sonido nuevo «bunker», 30,9 s, nota 28/30. Recalentado: «lechona» → «cena», «tierra caliente» → «si hace calor».
