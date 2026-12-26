@@ -3,6 +3,7 @@
 // abajo «LO QUE VES» (la sala de Nora con la ventana, el rayo de sol en el piso y su sombra). Cuadro 0 = final (bucle).
 // Paleta nueva: durazno y mostaza de tarde → azul tinta de noche → celeste de escarcha.
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {Meta, TL, ramp, ease, clamp} from '../kit';
 import {Cam, Banner} from '../info';
 import {Tag} from '../deep';
@@ -21,6 +22,7 @@ const interp = (t: number, k: [number, number][]) => { if (t <= k[0][0]) return 
   for (let i = 1; i < k.length; i++) if (t < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]);
   return k[k.length - 1][1]; };
 const OUT = '#1b1420', F = 'Montserrat';
+const NF3D = Math.round((p1 as any).END * 30);
 
 // ---------- arriba: el espacio ----------
 const SX = 170, SY = 330, EX = 920, EY = 330;
@@ -29,34 +31,14 @@ const Espacio: React.FC<{t: number; p: number; on?: number; sec: number; ice?: n
   const x0 = SX + 100 + (EX - 60 - SX - 100) * clamp(p);    // cola de la luz
   const mm = Math.floor(sec / 60), ss = Math.floor(sec % 60);
   const flick = q > 0 ? (Math.sin(t * 9) > 0 ? 1 : 0) : on;
+  // el espacio es una toma 3D hecha en Blender (engine/blender/sol_apagado.py → remo/public/sol3d/fNNNN.jpg, un cuadro por cuadro del video)
+  const fr = Math.min(NF3D, Math.max(1, Math.round(t * 30) + 1));
   return (<g>
-    <rect x={30} y={70} width={1020} height={520} rx={36} fill="#070a18" stroke="#000" strokeWidth={6} />
-    {[...Array(70)].map((_, i) => <circle key={i} cx={50 + rnd(i) * 980} cy={90 + rnd(i + 40) * 480} r={1 + rnd(i + 7) * 2.4} fill="#fff" opacity={0.35 + 0.5 * rnd(i + 3) * (0.7 + 0.3 * Math.sin(t * 2 + i))} />)}
-    {/* la luz que viaja: banda amarilla de la cola hasta la Tierra */}
-    {(flick > 0 || p < 1) && <g>
-      <defs><linearGradient id="beamS" x1="0" x2="1"><stop offset="0" stopColor="#ffd36b" stopOpacity={0.15} /><stop offset="1" stopColor="#fff1b0" stopOpacity={0.85} /></linearGradient></defs>
-      <polygon points={`${flick > 0 ? SX + 90 : x0},${SY - 60} ${EX - 50},${EY - 40} ${EX - 50},${EY + 40} ${flick > 0 ? SX + 90 : x0},${SY + 60}`} fill="url(#beamS)" />
-      {[...Array(9)].map((_, i) => { const xx = (flick > 0 ? SX + 90 : x0) + ((t * 260 + i * 80) % Math.max(10, EX - 50 - (flick > 0 ? SX + 90 : x0)));
-        return <circle key={i} cx={xx} cy={SY - 30 + rnd(i) * 60} r={5} fill="#fff8d0" opacity={0.8} />; })}
-    </g>}
-    {/* el Sol: encendido (con corona) o apagado (disco negro con borde rojo apagándose) */}
-    {flick > 0 ? <g>
-      <circle cx={SX} cy={SY} r={150} fill="#ffb02e" opacity={0.25} />
-      <circle cx={SX} cy={SY} r={118} fill="#ffc94a" opacity={0.5} />
-      <circle cx={SX} cy={SY} r={95} fill="#ffe27a" stroke="#ff9f1c" strokeWidth={8} />
-    </g> : <g>
-      <circle cx={SX} cy={SY} r={98} fill="none" stroke="#5a1a10" strokeWidth={6} opacity={0.8} />
-      <circle cx={SX} cy={SY} r={95} fill="#050507" stroke="#2a0e0a" strokeWidth={4} />
-    </g>}
-    {q > 0 && <text x={SX} y={SY + 34} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={110} fill={flick ? '#7a3b00' : '#ffd36b'}>?</text>}
-    {/* la Tierra (se congela con ice) y la Luna */}
-    <g>
-      <circle cx={EX} cy={EY} r={58} fill={mix('#2f7fd0', '#e8f4ff', ice)} stroke="#0b1530" strokeWidth={5} />
-      <path d={`M${EX - 40} ${EY - 20} q20 -26 44 -10 q14 18 -6 30 q-22 6 -38 -20 Z M${EX + 8} ${EY + 18} q22 -8 34 8 q-10 22 -32 10 Z`} fill={mix('#3c9a4a', '#ffffff', ice)} />
-      <circle cx={EX - 18} cy={EY + 110} r={18} fill={mix('#d9d6cc', '#15151a', moonOff)} stroke="#0b1530" strokeWidth={3} />
-      <text x={EX} y={EY + 170} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill="#9fb0d6">TIERRA</text>
-    </g>
-    <text x={SX} y={SY + 165} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill="#9fb0d6">SOL</text>
+    <clipPath id="esp3d"><rect x={30} y={70} width={1020} height={520} rx={36} /></clipPath>
+    <foreignObject x={30} y={70} width={1020} height={520} clipPath="url(#esp3d)">
+      <Img src={staticFile(`sol3d/f${String(fr).padStart(4, '0')}.jpg`)} style={{width: 1020, height: 520, display: 'block'}} />
+    </foreignObject>
+    <rect x={30} y={70} width={1020} height={520} rx={36} fill="none" stroke="#000" strokeWidth={6} />
     <text x={70} y={125} fontFamily={F} fontWeight={900} fontSize={30} fill="#ffd36b">{label}</text>
     {/* cronómetro */}
     <rect x={390} y={430} width={300} height={110} rx={22} fill="#000" stroke="#ffd36b" strokeWidth={5} />

@@ -1,3 +1,15 @@
+# 🎥 BLENDER EN LOS DATOS CURIOSOS (Diego 26-dic: «usa Blender para mejorar los videos de datos curiosos que enganchen… necesito videos súper virales»)
+Los videos de DATOS CURIOSOS y PREGUNTA GANCHO llevan al menos una toma 3D hecha en Blender (planetas, el Sol, objetos, máquinas, animales en 3D sencillo,
+cámaras que vuelan): `engine/blender/<slug>.py` arma la escena con Python (bpy), la sincroniza con `remo/src/data/<slug>_p1.json` y renderiza
+cuadros JPG a `remo/public/<slug>3d/fNNNN.jpg` (30 fps); la escena de Remotion los pone con <Img> y encima van textos y cronómetros.
+- Motor: Cycles en CPU (EEVEE no funciona sin GPU). Con `use_persistent_data` sale ~1 cuadro/s a 612×312 y 8 muestras → panel o recuadro;
+  para pantalla completa usa 540×960 y ~6 muestras (unos 3–5 s/cuadro): solo para tomas cortas (3–6 s), lo demás en 2D.
+- Prueba 4–6 cuadros sueltos con `--test` y míralos ANTES del render completo (en segundo plano con nohup).
+- Ejemplo completo: `engine/blender/sol_apagado.py` (Sol que se apaga, luz que viaja, Tierra que se congela, Luna, estrellas).
+- Nada de personajes o diseños con derechos de autor en 3D tampoco.
+- Películas y series de moda: NO se hacen videos sobre la película (sin poder mostrar a los personajes no sirven). La tendencia se usa como tema propio
+  (doomsday → fin del mundo, búnkeres, asteroides, el Sol), como en «El Sol se apagó».
+
 # 🌎 SIN COLOMBIA (Diego 26-dic: «Deja de ambientar en Colombia, que sea general»): todo lo que diga abajo de «ambientar en Colombia», leyendas colombianas,
 #    Bogotá, banderas o comidas de aquí queda ANULADO. Historias, datos y lugares universales, español neutro, hashtags sin país. (Las horas de publicación siguen en hora de Bogotá.)
 

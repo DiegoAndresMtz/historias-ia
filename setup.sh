@@ -31,3 +31,5 @@ if [ -d remo/public ] && [ ! -f remo/public/anims/M_Walk_001.glb ]; then
 fi
 # Sonidos grabados reales (Mixkit / CC0) para los efectos «r:» y ambientes «amb:» del guion
 bash engine/get_sfx.sh || echo "AVISO: no se pudieron bajar los sonidos reales"
+# Blender como módulo de Python (tomas 3D de los datos curiosos: engine/blender/*.py). Cycles en CPU; EEVEE no sirve sin GPU.
+python3 -c "import bpy" 2>/dev/null || pip install --break-system-packages -q bpy || echo "AVISO: no se pudo instalar Blender (bpy)"
