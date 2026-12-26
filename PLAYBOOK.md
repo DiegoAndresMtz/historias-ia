@@ -1,3 +1,14 @@
+# 🤔 FORMATO NUEVO: «¿QUÉ PASARÍA SI…?» CONTADO COMO HISTORIA (Diego 26-dic)
+«Haz como qué pasaría si cada día tuvieras más fuerza… como si contaras una historia (que te meterías a boxear para sacarle ventaja), con inicio,
+nudo y desenlace, y más historias de qué pasaría si». Primer ejemplo: `mas_fuerte` (27-dic). Reglas:
+- En segunda persona («tú»), con un protagonista PROPIO en estilo plano (rig `Cuerpo` de remo/src/stories/mas_fuerte.tsx: poses idle/guardia/golpe/flex/
+  victoria/abre/idea/triste/vuela y caras normal/wow/feliz/esfuerzo/miedo/serio). Nunca personajes con derechos de autor.
+- INICIO (la regla del superpoder y la primera prueba chiquita) → NUDO (escala por días/niveles con un marcador en pantalla que sube, y el protagonista
+  lo usa para sacar ventaja: deporte, trabajo, dinero, fama) → DESENLACE con giro y final cerrado (el poder se vuelve problema o se voltea).
+- Números reales si hay cuentas (ej. 10 % diario compuesto: día 30 ×17, día 60 ×304, día 100 ×13 781).
+- Ideas: ¿y si pudieras leer mentes 10 segundos al día? ¿y si cada mentira te quitara un año de vida? ¿y si dejaras de necesitar dormir? ¿y si cada día
+  fueras 1 cm más alto? ¿y si pudieras pausar el tiempo 1 minuto? ¿y si te dieran 1 dólar por cada paso? Uno de estos va al menos 3 veces por semana.
+
 # 🎥 BLENDER EN LOS DATOS CURIOSOS (Diego 26-dic: «usa Blender para mejorar los videos de datos curiosos que enganchen… necesito videos súper virales»)
 Los videos de DATOS CURIOSOS y PREGUNTA GANCHO llevan al menos una toma 3D hecha en Blender (planetas, el Sol, objetos, máquinas, animales en 3D sencillo,
 cámaras que vuelan): `engine/blender/<slug>.py` arma la escena con Python (bpy), la sincroniza con `remo/src/data/<slug>_p1.json` y renderiza
