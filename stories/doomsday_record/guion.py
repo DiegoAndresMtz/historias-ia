@@ -1,39 +1,38 @@
-# «Tu boleta rompió un récord» — PREGUNTA/DATO de TENDENCIA (Diego 26-dic: «Doomsday avengers»). Extra del sábado 26-dic, 4:00 p. m.
-# Tema: el estreno récord de «Avengers: Doomsday» contado con cifras reales. SIN personajes, logos, pósters ni escenas de la película (derechos de autor):
-# solo un cine visto por detrás, contadores, gráficas y boletas dibujadas por nosotros. El título se nombra como dato.
-# Español neutro, sin país (EE. UU. solo como dato de taquilla).
-# NOTA: gancho 5 · curiosidad 4 · escalada 4 · giro 5 · detalles 4 · volver a ver 4 = 26/30
+# «3 cosas de Avengers: Doomsday que casi nadie sabe» — DATOS CURIOSOS de TENDENCIA (Diego 26-dic: «Doomsday avengers» + «datos curiosos, cosas que retengan»).
+# Extra del sábado 26-dic, 4:00 p. m. Cuenta regresiva 3→1 con el gancho abierto desde el segundo 0 («la última empezó hace casi veinte años»).
+# SIN personajes, logos, pósters ni escenas de la película (derechos de autor): pantalla de cine, guion tachado, calendario, perchero y una cita en texto.
+# NOTA: gancho 5 · curiosidad 5 · escalada 4 · giro 5 · detalles 4 · volver a ver 4 = 27/30
 STYLE = "3d"
 PERFIL = "cine"
 SNR_VOZ = 15
-TITLE = ("Tu boleta rompió un récord", "")
+TITLE = ("3 cosas de Avengers: Doomsday que casi nadie sabe", "")
 PARTS = {
 1: [
- ("d01", "N", "Si fuiste a ver Avengers: Doomsday este fin de semana, fuiste parte de algo que solo había pasado una vez.", 0.3),
- ("d02", "N", "En tres días hizo novecientos setenta y cinco millones de dólares en todo el mundo.", 0.3),
- ("d03", "N", "Eso son unos tres mil setecientos dólares cada segundo, de día y de noche.", 0.35),
- ("d04", "N", "En Estados Unidos fue el estreno más grande de la historia. En el mundo, solo Endgame lo supera.", 0.4),
- ("d05", "N", "Y lo más loco: es la primera película de los Avengers que la crítica reprueba.", 0.3),
- ("d06", "N", "La destrozaron… y aun así la gente llenó las salas.", 0.4),
- ("d07", "N", "Así que ya lo sabes: tu boleta también rompió un récord.", 1.3),
+ ("c01", "N", "Tres cosas de Avengers: Doomsday que casi nadie sabe… y la última empezó hace casi veinte años.", 0.35),
+ ("c02", "N", "Número tres: no se iba a llamar así. Era «La dinastía de Kang»… y la cambiaron entera.", 0.4),
+ ("c03", "N", "Número dos: iba a salir en mayo. La movieron a diciembre, el mismo día que Dune… y aun así hizo casi mil millones en tres días.", 0.4),
+ ("c04", "N", "Y el número uno: el villano lo hace el mismo actor que fue Iron Man durante once años.", 0.35),
+ ("c05", "N", "Y Jon Favreau, el director, contó que ya le habían hablado de ese villano… antes de grabar Iron Man.", 0.4),
+ ("c06", "N", "O sea: ese villano lleva casi veinte años esperando su turno.", 1.3),
 ]}
-KEY = {"avengers", "doomsday", "semana", "vez", "tres", "días", "novecientos", "setenta", "cinco", "millones", "dólares", "mundo", "mil", "setecientos",
-       "segundo", "estados", "unidos", "estreno", "grande", "historia", "endgame", "supera", "primera", "crítica", "reprueba", "destrozaron", "salas", "boleta", "récord"}
+KEY = {"avengers", "doomsday", "nadie", "sabe", "veinte", "años", "tres", "dinastía", "kang", "cambiaron", "dos", "mayo", "diciembre", "dune", "mil", "millones", "uno", "villano", "actor", "iron", "man", "once", "favreau", "director", "turno"}
 ENDCARD = {1: ("", "", "", "")}
 CUES = {
- "d01": [("+0.00", "r:multitud_habla", 0.35), ("vez", "r:suspenso_golpe", 0.6)],
- "d02": [("+0.20", "r:swoosh", 0.4), ("millones", "r:aterriza", 0.7), ("mundo", "r:acierto", 0.5)],
- "d03": [("+0.30", "r:tic_tac", 0.5), ("segundo", "pop", 0.5), ("noche", "pop", 0.4)],
- "d04": [("estreno", "r:ovacion", 0.45), ("Endgame", "r:aterriza", 0.6)],
- "d05": [("crítica", "r:error", 0.55), ("reprueba", "r:abucheo", 0.45)],
- "d06": [("destrozaron", "r:caida_bajo", 0.6), ("salas", "r:ovacion", 0.6)],
- "d07": [("boleta", "pop", 0.45), ("récord", "r:acierto", 0.7)],
+ "c01": [("+0.00", "r:multitud_habla", 0.3), ("última", "r:suspenso_golpe", 0.6)],
+ "c02": [("tres:", "pop", 0.45), ("Kang»…", "r:golpe_seco", 0.5), ("cambiaron", "r:swoosh", 0.5)],
+ "c03": [("dos:", "pop", 0.45), ("diciembre,", "r:swoosh", 0.5), ("Dune…", "r:aterriza", 0.55), ("mil", "r:acierto", 0.6)],
+ "c04": [("uno:", "pop", 0.5), ("villano", "r:suspenso_golpe", 0.8), ("once", "r:aterriza", 0.5)],
+ "c05": [("Favreau,", "r:swoosh", 0.4), ("villano…", "r:caida_bajo", 0.6), ("grabar", "r:suspenso_golpe", 0.7)],
+ "c06": [("veinte", "r:tic_tac", 0.5), ("turno.", "r:terror_largo", 0.5)],
 }
 SILENCE = {}
 MUSIC = {}
 FUENTES = """
-- Taquilla del primer fin de semana: 975 millones de dólares en el mundo (365 millones en Norteamérica, el mayor estreno de la historia en la región; 610 millones en el resto del mundo),
-  según Box Office (EFE/Emol, 21-dic-2026). Segundo mejor estreno mundial de la historia, solo detrás de Avengers: Endgame (Merca2.0, 2026).
-- 975.000.000 / (3 días × 86.400 s) ≈ 3.761 dólares por segundo (cuenta propia).
-- Crítica: primera película de los Avengers con calificación «podrida» en Rotten Tomatoes (entre 39 % y 51 % según la fecha; ComicBookMovie, FandomWire, Netflix Junkie, dic-2026).
+- #3: en la Comic-Con de San Diego 2024 Marvel anunció que «Avengers: The Kang Dynasty» se rehízo como «Avengers: Doomsday» (Collider/IMDb, mayo 2025).
+- #2: iba a estrenarse el 1 de mayo de 2026 y se movió al 18 de diciembre de 2026, el mismo día que «Dune» (El Imparcial, 2025). Taquilla del primer fin de semana:
+  975 millones de dólares en el mundo (EFE/Emol, 21-dic-2026).
+- #1: Robert Downey Jr. fue Iron Man de 2008 (Iron Man) a 2019 (Endgame) y en Doomsday es el villano Doctor Doom (Comic-Con 2024). Jon Favreau, director de Iron Man,
+  dijo en 2023: «Recuerdo que ya habíamos hablado con Robert para hacer algo con él en relación con Doctor Doom, mucho antes de que llegara Iron Man» (eCartelera).
+  2008 → 2026 = 18 años («casi veinte»).
+- Pronunciación: Avengers/Doomsday/Iron Man/Favreau/Dune van con PRON de engine/tts.py.
 """

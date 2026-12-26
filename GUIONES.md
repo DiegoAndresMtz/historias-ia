@@ -67,3 +67,20 @@ con frases completas que se conectan («y entonces», «pero», «lo raro es que
 **Año viejo (antes, final):** «El treinta y uno lo queman. ¿Lo comprarías para salvarme?»
 **Año viejo (después, final):** «Lo queman el treinta y uno. Y esta mañana… amaneció sentado en mi puerta.»
 → termina en una imagen que da escalofrío y deja la historia abierta en la cabeza, no en una pregunta.
+
+---
+## 🗣️ PRONUNCIACIÓN (Diego 26-dic: «la voz dice las palabras mal dichas»)
+La voz lee TODO como español. Cualquier palabra en inglés o nombre extranjero (películas, marcas, actores, apps) se lee mal si no se le dice cómo.
+- `engine/tts.py` tiene el diccionario `PRON` (Avengers→Avényers, Doomsday→Dúmsdei, Iron Man→Áiron Man, Favreau→Fávro, Netflix, TikTok, YouTube, Hollywood…).
+  El SUBTÍTULO sigue mostrando la palabra bien escrita: el cambio es solo para la voz.
+- Si el guion trae una palabra extranjera que no está en `PRON`, agrégala en el guion con `PRON = {"Palabra": "como se dice"}` (o en tts.py si se va a repetir).
+- Antes de generar, revisa el texto línea por línea buscando inglés, siglas y nombres raros. Siglas: escríbelas como se dicen («la NASA» va bien; «FBI» → `PRON = {"FBI": "efe be i"}`).
+- Mejor aún: si una palabra extranjera no aporta, cámbiala por una en español.
+
+## 🧲 DATOS CURIOSOS QUE RETENGAN (Diego 26-dic: «datos curiosos, cosas que retengan al espectador»)
+1. **Bucle abierto en el segundo 0**: promete algo que solo se paga al final («…y la última empezó hace casi veinte años»). Nunca des el mejor dato primero.
+2. **Cuenta regresiva** (3 → 2 → 1) cuando son varios datos: el número grande en pantalla le dice al que mira cuánto falta y lo hace quedarse.
+3. **Un «¿qué?» cada 3–4 segundos**: cada línea trae un detalle concreto que sorprende (una fecha, una cifra, un nombre, un cambio de último minuto). Nada de relleno.
+4. **El mejor dato va de último** y se conecta con el gancho del principio (cierre en bucle: el final hace querer volver a verlo).
+5. **Datos que casi nadie sabe**, no lo que ya salió en todos los titulares. El titular (la taquilla) va como apoyo, no como gancho.
+6. Verifica cada dato y anótalo en FUENTES; las citas textuales solo si son exactas (si no, parafrasea sin comillas).

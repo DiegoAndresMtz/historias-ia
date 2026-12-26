@@ -77,12 +77,26 @@ def chain(pitch):
             "equalizer=f=2800:t=q:w=1:g=1.5,equalizer=f=7000:t=q:w=1:g=-2,"
             "acompressor=threshold=-22dB:ratio=3:attack=4:release=120:makeup=3")
 
+# Pronunciación (Diego 26-dic: «la voz dice las palabras mal dichas»): la voz lee en español, así que las palabras en inglés y los nombres
+# propios se le pasan escritos como se dicen. El subtítulo sigue mostrando la palabra bien escrita. Cada guion puede agregar más con PRON = {...}.
+PRON = {"Avengers": "Avényers", "Doomsday": "Dúmsdei", "Endgame": "Éndgueim", "Iron Man": "Áiron Man", "Spider-Man": "Spáiderman",
+        "Marvel": "Márvel", "Jon Favreau": "Yon Fávro", "Favreau": "Fávro", "Dune": "Diun", "Secret Wars": "Sícret Uors", "Disney": "Dísni",
+        "Rotten Tomatoes": "Rótten Tomeitos", "TikTok": "Tiktok", "YouTube": "Yutub", "WhatsApp": "Guatsap", "Instagram": "Ínstagram",
+        "iPhone": "Áifon", "Netflix": "Nétflix", "Hollywood": "Jólibud", "Black Friday": "Blak Fráidei", "Wi-Fi": "Uaifai", "wifi": "uaifai",
+        "Google": "Gúgol", "Facebook": "Féisbuk", "Robert Downey": "Róbert Dáuni", "Downey": "Dáuni", "Chris Evans": "Cris Évans",
+        "show": "chou", "online": "onláin", "selfie": "sélfi", "streaming": "estríming", "spoiler": "espóiler", "trailer": "tréiler"}
+PRON.update(getattr(G, "PRON", {}))
+def say(text):
+    for a in sorted(PRON, key=len, reverse=True):
+        text = re.sub(rf"(?<![\wáéíóúñ]){re.escape(a)}(?![\wáéíóúñ])", PRON[a], text)
+    return text
+
 SR = 44100; t = 0.35; segs = []; TL = []
 for sc, v, text, pause in LINES:
     st, sp, pitch = VOICES[v]
     if len(text) < 32 and not text.startswith("¿"): sp *= 0.9      # frases cortas = más dramáticas
     sp *= getattr(G, "VEL", 1.0)                                    # VEL en el guion: todo el narrador un poco más rápido (para quedar en 20–35 s)
-    a, sr0 = k.create(text, voice=st, speed=sp, lang="es-419")
+    a, sr0 = k.create(say(text), voice=st, speed=sp, lang="es-419")
     sf.write(f"/tmp/_l_{os.getpid()}.wav", a, sr0)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"/tmp/_l_{os.getpid()}.wav", "-af", chain(pitch) + ("," + EXTRA[v] if v in EXTRA else ""), "-ar", str(SR), "-ac", "1", f"/tmp/_l2_{os.getpid()}.wav"], check=True)
     a, _ = sf.read(f"/tmp/_l2_{os.getpid()}.wav")

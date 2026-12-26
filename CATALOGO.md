@@ -212,3 +212,4 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 - 26-dic (extra 4:00 p. m., a mano): Diego pidió «Doomsday avengers» → «TU BOLETA ROMPIÓ UN RÉCORD» (stories/doomsday_record): dato de tendencia con las cifras del estreno
   (975 M en 3 días, ≈3.761 dólares por segundo, #1 en EE. UU., 2.º en el mundo detrás de Endgame, primera de los Avengers reprobada por la crítica). Sin personajes ni logos:
   sala de cine por detrás, contadores, gráfica y boleta propia. Perfil de sonido nuevo «cine». 36,3 s, nota 26/30.
+- 26-dic (4:00 p. m., extra): doomsday_record REHECHO → «3 cosas de Avengers: Doomsday que casi nadie sabe» (cuenta regresiva: el título que cambiaron, la fecha movida al día de Dune + taquilla, el actor de Iron Man ahora villano y Favreau). Voz con PRON (ya no dice mal Avengers/Doomsday).

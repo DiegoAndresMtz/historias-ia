@@ -1,4 +1,4 @@
-// «Tu boleta rompió un récord» — dato de tendencia (26-dic): el estreno récord de Avengers: Doomsday.
+// «3 cosas de Avengers: Doomsday que casi nadie sabe» — DATOS CURIOSOS de tendencia (26-dic), cuenta regresiva 3→1 con gancho abierto.
 // SIN personajes, logos, pósters ni escenas de la película: cine visto por detrás, contadores, gráficas y boletas propias.
 import React from 'react';
 import {Meta, TL, ramp, ease} from '../kit';
@@ -56,76 +56,88 @@ const Boleta: React.FC<{t: number; stamp: number}> = ({t, stamp}) => (<g transfo
     <text x={-30} y={30} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={96} fill={RED}>RÉCORD</text></g>}
 </g>);
 
-// cuadro 0: la sala llena por detrás + la boleta con el sello (mismo remate del final)
+// número de la cuenta regresiva
+const Num: React.FC<{t: number; t0: number; n: number}> = ({t, t0, n}) => { const k = ease(ramp(t, t0 - 0.1, 0.35));
+  return k > 0 ? (<div style={{position: 'absolute', top: 170, left: 0, width: 1080, display: 'flex', justifyContent: 'center', transform: `scale(${0.4 + 0.6 * k})`, opacity: k}}>
+    <div style={{width: 230, height: 230, borderRadius: 120, background: GOLD, border: '12px solid #0b0b14', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 900, fontSize: 150, color: INK}}>{n}</div></div>) : null; };
+const Tacha: React.FC<{k: number; x: number; y: number; w: number}> = ({k, x, y, w}) => k <= 0 ? null : <line x1={x} y1={y} x2={x + w * k} y2={y - 20 * k} stroke={RED} strokeWidth={16} strokeLinecap="round" />;
+
+// 0: la sala llena por detrás; el gancho abierto («la última empezó hace casi veinte años»)
 const s01: S = ({t, w}) => (<><Cam t={t} t0={0} d={6} z0={1.12} z1={1.0} cx={540} cy={900}><V><Sala t={t} /></V></Cam>
-  <Banner t={t} t0={-1} big="¿FUISTE A VERLA?" y={150} col={RED} fs={84} />
-  <Tag t={t} t0={w('Avengers:') - 0.1} x={540} y={820} txt="AVENGERS: DOOMSDAY" bg={NAVY} col="#fff" fs={64} />
-  <Tag t={t} t0={w('una') - 0.1} x={540} y={940} txt="SOLO HABÍA PASADO 1 VEZ" bg={GOLD} col={INK} fs={54} /></>);
-// la plata sube: 0 → 975.000.000 en 3 días, con billetes que caen y se apilan
-const s02: S = ({t, w}) => { const t0 = L('d02').start, k = ease(ramp(t, w('novecientos') - 0.2, w('mundo.') - w('novecientos') + 0.2));
+  <Banner t={t} t0={-1} big="3 COSAS QUE CASI NADIE SABE" y={140} col={GOLD} fs={56} />
+  <Tag t={t} t0={w('Avengers:') - 0.1} x={540} y={470} txt="AVENGERS: DOOMSDAY" bg={NAVY} col="#fff" fs={64} />
+  <Tag t={t} t0={w('veinte') - 0.15} x={540} y={900} txt="LA ÚLTIMA: HACE ~20 AÑOS" bg={RED} col="#fff" fs={56} /></>);
+// #3: el guion con el título viejo, tachado, y el nuevo escrito encima
+const s02: S = ({t, w}) => { const k = ease(ramp(t, w('cambiaron') - 0.1, 0.5)), n = ease(ramp(t, w('entera.') - 0.1, 0.4));
+  return (<><V bg="#14110c"><rect width={1080} height={1920} fill="#14110c" />
+    <g transform={`translate(540 1060) rotate(${-3 + Math.sin(t) * 0.8})`}>
+      <rect x={-380} y={-500} width={760} height={1000} fill="#f6f1e2" stroke={INK} strokeWidth={8} />
+      {[...Array(12)].map((_, i) => <rect key={i} x={-300} y={-30 + i * 44} width={600 - (i % 4) * 90} height={14} rx={7} fill="#cfc6ad" />)}
+      <text x={0} y={-380} textAnchor="middle" fontFamily="Courier New, monospace" fontWeight={900} fontSize={40} fill="#6a5a3a">GUION · BORRADOR 1</text>
+      <text x={0} y={-270} textAnchor="middle" fontFamily="Courier New, monospace" fontWeight={900} fontSize={56} fill={INK}>«LA DINASTÍA</text>
+      <text x={0} y={-205} textAnchor="middle" fontFamily="Courier New, monospace" fontWeight={900} fontSize={56} fill={INK}>DE KANG»</text>
+      <Tacha k={k} x={-300} y={-240} w={600} />
+      {n > 0 && <text x={0} y={-150} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={70} fill={RED} opacity={n} transform="rotate(-6 0 -150)">DOOMSDAY</text>}
+    </g></V>
+    <Num t={t} t0={w('tres:')} n={3} />
+    <Tag t={t} t0={w('llamar') - 0.1} x={540} y={470} txt="NO SE IBA A LLAMAR ASÍ" bg="#fff" col={INK} fs={54} /></>); };
+// #2: calendario (mayo tachado → 18 de diciembre, mismo día que Dune) y la plata subiendo
+const s03: S = ({t, w}) => { const sc = 0.62; const k = ease(ramp(t, w('diciembre,') - 0.1, 0.5)), m = ease(ramp(t, w('mil') - 0.3, 0.9)), cal = 1 - ramp(t, w('aun') - 0.1, 0.4);
   return (<><V bg="#0e1a12"><rect width={1080} height={1920} fill="#0e1a12" />
-    {[...Array(Math.floor(k * 60))].map((_, i) => <Billete key={i} x={140 + (i % 6) * 160 + (rnd(i) - 0.5) * 30} y={1760 - Math.floor(i / 6) * 70} r={(rnd(i + 3) - 0.5) * 16} s={0.95} />)}
-    {[...Array(12)].map((_, i) => { const p = ((t - t0) * 0.8 + i / 12) % 1; return <Billete key={'f' + i} x={80 + rnd(i) * 920} y={-100 + p * 1200} r={p * 360 + i * 30} s={0.8} />; })}
+    <g opacity={cal}>
+      {[['MAYO', 1, 600], ['DICIEMBRE', 18, 1250]].map(([mes, d, y], i) => (<g key={i} transform={`translate(540 ${(y as number) + 100}) scale(${sc})`} opacity={i === 1 ? k : 1}>
+        <rect x={-300} y={-260} width={600} height={520} rx={30} fill="#f4f0e0" stroke={INK} strokeWidth={8} />
+        <rect x={-300} y={-260} width={600} height={130} rx={30} fill={i ? GREEN : '#8a8fa8'} />
+        <text x={0} y={-170} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={60} fill="#fff">{mes as string}</text>
+        <text x={0} y={140} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={230} fill={INK}>{d as number}</text>
+        {i === 0 && <Tacha k={k} x={-260} y={100} w={520} />}</g>))}
+      <path d={`M540 ${1000} L540 ${1110}`} stroke={GOLD} strokeWidth={18} strokeLinecap="round" opacity={k} /><path d="M490 1070 L540 1120 L590 1070" fill="none" stroke={GOLD} strokeWidth={18} strokeLinecap="round" opacity={k} />
+    </g>
+    {m > 0 && [...Array(Math.floor(m * 60))].map((_, i) => <Billete key={i} x={140 + (i % 6) * 160 + (rnd(i) - 0.5) * 30} y={1760 - Math.floor(i / 6) * 70} r={(rnd(i + 3) - 0.5) * 16} s={0.95} />)}
   </V>
-    <Tag t={t} t0={w('tres') - 0.15} x={540} y={230} txt="EN 3 DÍAS" bg="#fff" col={INK} fs={70} />
-    <Cifra v={975000000 * k} y={420} pre="US$ " fs={104} />
-    <Tag t={t} t0={w('mundo.') - 0.1} x={540} y={600} txt="EN TODO EL MUNDO" bg={GREEN} col="#fff" fs={56} /></>); };
-// cada segundo: un reloj que corre y monedas que caen al ritmo
-const s03: S = ({t, w}) => { const t0 = L('d03').start, sec = Math.max(0, t - t0);
-  return (<><V bg={NAVY}><rect width={1080} height={1920} fill={NAVY} />
-    <circle cx={540} cy={1050} r={300} fill="#f4f0e0" stroke={INK} strokeWidth={16} />
-    {[...Array(12)].map((_, i) => <line key={i} x1={540 + Math.cos(i / 6 * Math.PI) * 250} y1={1050 + Math.sin(i / 6 * Math.PI) * 250} x2={540 + Math.cos(i / 6 * Math.PI) * 280} y2={1050 + Math.sin(i / 6 * Math.PI) * 280} stroke={INK} strokeWidth={10} />)}
-    <line x1={540} y1={1050} x2={540 + Math.sin(sec * Math.PI * 2 / 60 * 6) * 250} y2={1050 - Math.cos(sec * Math.PI * 2 / 60 * 6) * 250} stroke={RED} strokeWidth={10} strokeLinecap="round" />
-    <circle cx={540} cy={1050} r={18} fill={INK} />
-    {[...Array(Math.floor(sec * 2))].map((_, i) => <Billete key={i} x={200 + (i * 137) % 700} y={1500 + Math.floor(i / 6) * -40} r={(i * 37) % 30 - 15} s={0.75} />)}
+    <Num t={t} t0={w('dos:')} n={2} />
+    {cal > 0.05 && <Tag t={t} t0={w('Dune…') - 0.2} x={540} y={470} txt="EL MISMO DÍA QUE DUNE" bg="#fff" col={INK} fs={52} />}
+    {m > 0 && <><Cifra v={975000000 * m} y={560} pre="US$ " fs={100} /><Tag t={t} t0={w('tres') - 0.1} x={540} y={740} txt="EN 3 DÍAS" bg={GOLD} col={INK} fs={60} /></>}</>); };
+// #1: el camerino — mismo actor; la placa de la puerta pasa de HÉROE a VILLANO
+const s04: S = ({t, w}) => { const k = ease(ramp(t, w('villano') - 0.1, 0.4)), yrs = ramp(t, w('durante') - 0.1, 0.8);
+  return (<><V bg="#120d1c"><rect width={1080} height={1920} fill="#120d1c" />
+    <rect x={240} y={560} width={600} height={880} rx={18} fill="#3b2a52" stroke={INK} strokeWidth={10} />
+    <rect x={290} y={610} width={500} height={780} rx={10} fill="none" stroke="#2a1d3d" strokeWidth={8} />
+    <circle cx={780} cy={1000} r={22} fill={GOLD} stroke={INK} strokeWidth={5} />
+    <path d="M540 700 l26 54 59 8 -43 41 10 58 -52 -28 -52 28 10 -58 -43 -41 59 -8z" fill={GOLD} stroke={INK} strokeWidth={6} />
+    <text x={540} y={960} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={40} fill="#cbb8e6">CAMERINO</text>
+    <g transform="translate(540 1180)"><rect x={-230} y={-60} width={460} height={120} rx={14} fill={k > 0.5 ? RED : '#2f6fdf'} stroke={INK} strokeWidth={6} />
+      <text x={0} y={22} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={68} fill="#fff" transform={`scale(1 ${Math.abs(1 - 2 * k) + 0.02})`}>{k > 0.5 ? 'VILLANO' : 'HÉROE'}</text></g>
   </V>
-    <Cifra v={3761} y={300} pre="US$ " post=" " fs={130} />
-    <Tag t={t} t0={w('segundo,') - 0.1} x={540} y={480} txt="CADA SEGUNDO" bg={GOLD} col={INK} fs={64} />
-    <Tag t={t} t0={w('noche.') - 0.2} x={540} y={1430} txt="DE DÍA Y DE NOCHE" bg="#fff" col={INK} fs={52} /></>); };
-// gráfica de los estrenos más grandes del mundo
-const BARRAS: [string, number, string][] = [['ENDGAME', 1223, '#8a8fa8'], ['DOOMSDAY', 975, GOLD], ['SPIDER-MAN', 932, '#8a8fa8']];
-const s04: S = ({t, w}) => { const k1 = ramp(t, w('Estados') - 0.1, 0.8), k2 = ramp(t, w('mundo,') - 0.2, 1.0);
-  return (<><V bg="#101426"><rect width={1080} height={1920} fill="#101426" />
-    <g opacity={1 - k2}><rect x={140} y={700} width={800} height={520} rx={30} fill="#1b2240" stroke="#2d3766" strokeWidth={6} />
-      <text x={540} y={830} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={54} fill="#fff">ESTADOS UNIDOS</text>
-      <text x={540} y={1010} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={170} fill={GOLD}>{`#${k1 > 0.5 ? 1 : 2}`}</text>
-      <text x={540} y={1130} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={44} fill="#cfd6f0">US$ 365 millones</text></g>
-    <g opacity={k2}>{BARRAS.map(([n, v, c], i) => { const h = (v / 1223) * 760 * ease(ramp(t, w('mundo,') + i * 0.15, 0.8)), x = 180 + i * 260;
-      return (<g key={n}><rect x={x} y={1500 - h} width={200} height={h} rx={14} fill={c} stroke={INK} strokeWidth={6} />
-        <text x={x + 100} y={1490 - h - 20} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={44} fill="#fff">{`${fmt(v)} M`}</text>
-        <text x={x + 100} y={1560} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill={c === GOLD ? GOLD : '#cfd6f0'}>{n}</text>
-        <text x={x + 100} y={1600} textAnchor="middle" fontFamily={F} fontWeight={700} fontSize={26} fill="#8a92b8">{['2019', '2026', '2026'][i]}</text></g>); })}</g>
-  </V>
-    <Tag t={t} t0={w('estreno') - 0.15} x={540} y={250} txt="EL ESTRENO MÁS GRANDE" bg={GOLD} col={INK} fs={56} />
-    <Tag t={t} t0={w('Endgame') - 0.15} x={540} y={360} txt="EN EL MUNDO: 2.º" bg="#fff" col={INK} fs={56} /></>); };
-// la crítica: reseñas que caen con pulgar abajo y el sello «REPROBADA»
-const s05: S = ({t, w}) => { const t0 = L('d05').start, st = ramp(t, w('reprueba.') - 0.1, 0.2);
-  return (<><V bg="#1a0f12"><rect width={1080} height={1920} fill="#1a0f12" />
-    {[...Array(9)].map((_, i) => { const k = ease(ramp(t, t0 + 0.2 + i * 0.25, 0.4)); const x = 160 + (i % 3) * 380, y = 600 + Math.floor(i / 3) * 330;
-      return k > 0 && (<g key={i} transform={`translate(${x},${y - (1 - k) * 200}) rotate(${(rnd(i) - 0.5) * 14})`} opacity={k}>
-        <rect x={-150} y={-120} width={300} height={240} rx={16} fill="#f4f0e0" stroke={INK} strokeWidth={5} />
-        {[0, 1, 2, 3].map(l => <rect key={l} x={-120} y={-80 + l * 34} width={220 - l * 30} height={14} rx={7} fill="#c9c0a8" />)}
-        <g transform="translate(95 70)"><circle r={34} fill={RED} stroke={INK} strokeWidth={4} /><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#fff" strokeWidth={8} strokeLinecap="round" /></g>
-      </g>); })}
-    {st > 0 && <g transform={`translate(540 1000) rotate(-12) scale(${1 + 0.5 * (1 - st)})`} opacity={st}>
-      <rect x={-380} y={-110} width={760} height={220} rx={24} fill="#1a0f12" stroke={RED} strokeWidth={18} />
-      <text x={0} y={42} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={104} fill={RED}>REPROBADA</text></g>}
-  </V>
-    <Tag t={t} t0={w('primera') - 0.15} x={540} y={250} txt="LA PRIMERA DE LOS AVENGERS" bg="#fff" col={INK} fs={50} />
-    <Tag t={t} t0={w('crítica') - 0.15} x={540} y={360} txt="CON MALA NOTA DE LA CRÍTICA" bg={RED} col="#fff" fs={50} /></>); };
-// y aun así: la sala se llena (asientos vacíos → llenos) y el letrero de AGOTADO
-const s06: S = ({t, w}) => { const f = ramp(t, w('gente') - 0.2, 1.0);
-  return (<><Cam t={t} t0={L('d06').start} d={3.4} z0={1.0} z1={1.08} cx={540} cy={1300}><V><Sala t={t} full={0.25 + 0.75 * f} glow={0.6 + 0.4 * f} /></V></Cam>
-    <Tag t={t} t0={w('salas.') - 0.15} x={540} y={420} txt="AGOTADO" bg={RED} col="#fff" fs={96} /></>); };
-// final: mi boleta recibe el sello RÉCORD
-const s07: S = ({t, w}) => { const st = ramp(t, w('récord.') - 0.15, 0.25);
-  return (<><Cam t={t} t0={L('d07').start} d={3.5} z0={1.05} z1={1.12} cx={540} cy={980}><V bg="#07091a"><Sala t={t} glow={0.5} />
-    <rect width={1080} height={1920} fill="#000" opacity={0.45} /><Boleta t={t} stamp={st} /></V></Cam>
-    <Tag t={t} t0={w('tu') - 0.1} x={540} y={300} txt="TU BOLETA" bg="#fff" col={INK} fs={70} /></>); };
+    <Num t={t} t0={w('uno:')} n={1} />
+    <Tag t={t} t0={w('actor') - 0.1} x={540} y={470} txt="EL MISMO ACTOR" bg="#fff" col={INK} fs={60} />
+    {yrs > 0 && <div style={{position: 'absolute', top: 1470, width: 1080, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 110, color: '#fff', WebkitTextStroke: '12px #0b0b14', paintOrder: 'stroke fill'}}>{`2008 → ${Math.round(2008 + 11 * ease(yrs))}`}</div>}</>); };
+// la cita de Favreau en texto (sin foto): ya hablaban de ese villano antes de Iron Man
+const s05: S = ({t, w}) => { const a = ease(ramp(t, w('contó') - 0.1, 0.4)), b = ease(ramp(t, w('antes') - 0.1, 0.4));
+  return (<><V bg="#0d1530"><rect width={1080} height={1920} fill="#0d1530" />
+    <g opacity={a} transform={`translate(540 ${960 - 40 * (1 - a)})`}>
+      <rect x={-420} y={-300} width={840} height={600} rx={36} fill="#f4f0e0" stroke={INK} strokeWidth={8} />
+      <text x={0} y={-170} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={44} fill="#b08a1e">LO CONTÓ EN 2023:</text>
+      {['ya habían hablado', 'con el actor', 'de ese villano…'].map((l, i) => <text key={i} x={0} y={-40 + i * 80} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={54} fill={INK}>{l}</text>)}
+      <text x={0} y={230} textAnchor="middle" fontFamily={F} fontWeight={700} fontSize={38} fill="#6a5a3a">Jon Favreau, director de Iron Man</text>
+    </g></V>
+    <Tag t={t} t0={w('director,') - 0.2} x={540} y={420} txt="EL DIRECTOR LO CONTÓ" bg="#fff" col={INK} fs={56} />
+    {b > 0 && <Tag t={t} t0={w('antes') - 0.1} x={540} y={1430} txt="ANTES DE GRABAR IRON MAN" bg={RED} col="#fff" fs={52} />}</>); };
+// cierre: línea de tiempo 2008 → 2026 que se llena y la sala que se enciende — «su turno»
+const s06: S = ({t, w}) => { const k = ease(ramp(t, L('c06').start, w('turno.') - L('c06').start)), on = ramp(t, w('turno.') - 0.1, 0.3);
+  return (<><Cam t={t} t0={L('c06').start} d={4.5} z0={1.0} z1={1.08} cx={540} cy={900}><V><Sala t={t} glow={0.3 + 0.7 * on} />
+    <rect width={1080} height={1920} fill="#000" opacity={0.5 * (1 - on)} />
+    <g transform="translate(0 820)"><rect x={140} y={-22} width={800} height={44} rx={22} fill="#1d2340" stroke="#fff" strokeWidth={4} />
+      <rect x={140} y={-22} width={800 * k} height={44} rx={22} fill={GOLD} />
+      <text x={140} y={-50} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={44} fill="#fff">2008</text>
+      <text x={940} y={-50} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={44} fill={GOLD}>2026</text></g>
+  </V></Cam>
+    <Tag t={t} t0={w('veinte') - 0.15} x={540} y={420} txt="CASI 20 AÑOS ESPERANDO" bg="#fff" col={INK} fs={56} />
+    <Tag t={t} t0={w('turno.') - 0.1} x={540} y={1000} txt="SU TURNO" bg={RED} col="#fff" fs={100} /></>); };
 
 export const DOOMSDAY_RECORD: Record<number, Meta> = {
-  1: {title: ['Tu boleta rompió un récord', ''], badge: '', audio: 'doomsday_record_p1.m4a', tl: TL1, grain: 0, vignette: 0.25, noEnd: true, endcard: ['', '', '', ''], capY: 1640,
-    keys: ['avengers', 'doomsday', 'vez', 'tres', 'días', 'millones', 'dólares', 'mundo', 'segundo', 'estreno', 'historia', 'endgame', 'primera', 'crítica', 'reprueba',
-      'destrozaron', 'salas', 'boleta', 'récord'],
-    scenes: {d01: s01, d02: s02, d03: s03, d04: s04, d05: s05, d06: s06, d07: s07}} as Meta,
+  1: {title: ['3 cosas de Avengers: Doomsday que casi nadie sabe', ''], badge: '', audio: 'doomsday_record_p1.m4a', tl: TL1, grain: 0, vignette: 0.25, noEnd: true, endcard: ['', '', '', ''], capY: 1640,
+    keys: ['avengers', 'doomsday', 'nadie', 'veinte', 'años', 'tres', 'dinastía', 'kang', 'cambiaron', 'dos', 'mayo', 'diciembre', 'dune', 'mil', 'millones', 'uno',
+      'villano', 'actor', 'iron', 'man', 'once', 'favreau', 'director', 'turno'],
+    scenes: {c01: s01, c02: s02, c03: s03, c04: s04, c05: s05, c06: s06}} as Meta,
 };

@@ -9,7 +9,7 @@ el Reloj del Juicio Final, el pez del fin del mundo (pez remo), la bóveda del f
 búnkeres de millonarios, «¿cuántos días durarías si mañana se acaba el mundo?». NUNCA personajes, logos ni escenas de la obra con derechos:
 la tendencia es el gancho del tema, no se copia la película.
 
-# ✍️ GUIONES: lee y cumple GUIONES.md antes de escribir cualquier guion (Diego 26-dic: «están muy malos»).
+# ✍️ GUIONES: lee y cumple GUIONES.md (incluye 🗣️ PRONUNCIACIÓN de palabras en inglés y 🧲 DATOS CURIOSOS QUE RETENGAN) antes de escribir cualquier guion (Diego 26-dic: «están muy malos»).
 
 # ⚠️ LO QUE DICEN LOS DATOS (13-dic) — MANDA SOBRE TODO LO DEMÁS
 Medido en Buffer (TikTok, 24-nov a 13-dic, ~60 videos): TODOS se quedan en 300–450 vistas. La gente se va a los **6–10 segundos**
