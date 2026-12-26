@@ -1,3 +1,14 @@
+# 🌎 SIN COLOMBIA (Diego 26-dic: «Deja de ambientar en Colombia, que sea general»): todo lo que diga abajo de «ambientar en Colombia», leyendas colombianas,
+#    Bogotá, banderas o comidas de aquí queda ANULADO. Historias, datos y lugares universales, español neutro, hashtags sin país. (Las horas de publicación siguen en hora de Bogotá.)
+
+# 🔥 TENDENCIAS DEL MOMENTO (Diego 26-dic: «usa tendencias del momento como doomsday»)
+Cada día, AL MENOS 2 de los 3 videos se cuelgan de algo que la gente ya está buscando ESA semana (película/serie/juego del momento, meme, noticia rara,
+trend de TikTok). La palabra de la tendencia va en el gancho, en el texto grande del cuadro 0 y en los hashtags (ej. #doomsday).
+Ejemplo dic-2026: «Avengers: Doomsday» (el estreno más grande del año) y el meme «Doomsday movie interview» → temas propios con «doomsday»:
+el Reloj del Juicio Final, el pez del fin del mundo (pez remo), la bóveda del fin del mundo (Svalbard), el asteroide Apophis (2029),
+búnkeres de millonarios, «¿cuántos días durarías si mañana se acaba el mundo?». NUNCA personajes, logos ni escenas de la obra con derechos:
+la tendencia es el gancho del tema, no se copia la película.
+
 # ✍️ GUIONES: lee y cumple GUIONES.md antes de escribir cualquier guion (Diego 26-dic: «están muy malos»).
 
 # ⚠️ LO QUE DICEN LOS DATOS (13-dic) — MANDA SOBRE TODO LO DEMÁS

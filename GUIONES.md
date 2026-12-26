@@ -9,13 +9,13 @@ Lo que estaba mal en los guiones del 24 al 27 de diciembre:
 - **Ningún personaje ni lugar concreto**: todo es «una persona», «el cuerpo», «un niño».
 
 ## 1. La regla de oro
-Cada guion tiene que sonar como **un amigo que te está contando algo que le pasó o que descubrió y no puede creer**, hablado en español de Colombia,
+Cada guion tiene que sonar como **un amigo que te está contando algo que le pasó o que descubrió y no puede creer**, en español neutro que se entienda en cualquier país (Diego 26-dic: «Deja de ambientar en Colombia, que sea general»),
 con frases completas que se conectan («y entonces», «pero», «lo raro es que»). Nunca como un locutor que lee datos.
 
 ## 2. Estructura de 25–35 segundos (las 5 piezas)
 1. **GANCHO (0–2 s, una sola frase)**: te mete a ti adentro y abre una pregunta que solo se responde al final. Tiene una imagen concreta y algo en juego.
    Fórmulas que funcionan:
-   - **Tú ya lo hiciste**: «Esto que ves es la lechona de anoche… y hoy te la comiste.»
+   - **Tú ya lo hiciste**: «Esto que ves es la cena de anoche… y hoy te la comiste.»
    - **Algo está mal en lo normal**: «En mi pueblo, cada diciembre, el periódico vende un muñeco con la ropa de alguien que todavía está vivo.»
    - **Número imposible**: «Un hombre aguantó dos mil cuatrocientas picaduras de abeja… y lo peor no fueron las abejas.»
    - **Reto con premio**: «Si aciertas las tres, tienes mejor instinto que el noventa por ciento.»
@@ -32,7 +32,9 @@ con frases completas que se conectan («y entonces», «pero», «lo raro es que
 - Máximo **18 palabras por línea**; mínimo 6 (las de 1–3 palabras solo como golpe de efecto, una por video).
 - Nada de dos líneas seguidas que empiecen igual («Y…», «Número…»).
 - Verbos en presente y en segunda persona cuando se pueda («te cae», «la guardas»).
-- Detalles sensoriales y de aquí: la lechona, la natilla, la tía que recoge, el aguinaldo, la buseta, el tinto, la finca en Melgar, el año viejo.
+- Detalles sensoriales concretos pero UNIVERSALES (que reconozca alguien de México, España, Argentina o EE. UU.): la cena de Navidad, la tía que recoge,
+  el celular a las 3 a. m., el elevador, la casa de la abuela, el bus de la noche. **Nada ambientado en Colombia**: sin ciudades, comidas, leyendas, modismos
+  («tinto», «buseta», «tierra caliente», «parce»), tradiciones ni hashtags colombianos. Lugares sin país o famosos en todo el mundo.
 - Cifras dichas como se dicen («dos mil cuatrocientas», no «2.443»), y siempre con algo para compararlas («más grande que un balón»).
 - Nada de moraleja ni consejos de salud al final. Si hay un aviso necesario va en una frase corta dentro de la historia, no como cierre.
 - El narrador nunca explica el chiste ni repite lo que ya se ve en pantalla.
@@ -59,7 +61,7 @@ con frases completas que se conectan («y entonces», «pero», «lo raro es que
 
 ## 7. Antes y después (ejemplos reales)
 **Recalentado (antes):** «¿Cuántas horas puede estar el recalentado afuera de la nevera? Di un número. / El de anoche quedó en la mesa desde las diez.»
-**Recalentado (después):** «Esto que ves es la lechona de anoche… y hoy te la comiste. ¿Cuántas horas crees que aguanta afuera de la nevera? / Anoche, a las diez, todos se acostaron y la dejaron en la mesa. Nadie la tapó.»
+**Recalentado (después):** «Esto que ves es la cena de anoche… y hoy te la comiste. ¿Cuántas horas crees que aguanta afuera de la nevera? / Anoche, a las diez, todos se acostaron y la dejaron en la mesa. Nadie la tapó.»
 → te implica (te la comiste), hay una escena y una hora concreta.
 
 **Año viejo (antes, final):** «El treinta y uno lo queman. ¿Lo comprarías para salvarme?»
