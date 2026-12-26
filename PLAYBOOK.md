@@ -496,3 +496,13 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Perfiles: `enjambre_abejas` (SUAVE), `salon_tiza` (SUAVE), `finca_piscina`. Efectos nuevos en sfx.py: abeja, abeja_corta, abejas_nube, abejas_larga, picadura, picaduras, glub; tiza, tiza_corta, tiza_larga, tiza_golpe, tiza_sello, borrador, tic_cuenta, tiza_puntos, latido_uno; agua_piscina, scroll_app, gota_vidrio, gotas_vidrio.
 - Formatos nuevos usados: datos «¿verdad o mito?» en pizarra (1 s para contestar cada uno) e historia «reseñas de la app de alquiler» (una reseña por año, la última con tu nombre y fecha futura).
 - Ideas para los próximos días: ¿cuántas uvas…? (31-dic); el muñeco de año viejo YA se usó (26-dic), pólvora/quemados YA (24-dic); finca de fin de año YA (27-dic).
+
+### Kits nuevos (26-dic, para el 28-dic)
+- `remo/src/stories/sol_apagado.tsx`: Espacio (panel de arriba: Sol encendido/apagado, banda de la última luz que viaja `p`, cronómetro `sec` o `txt`, Tierra que se congela `ice`, Luna `moonOff`, «?» `q`), Sala (sala de tarde con ventana, techos sin país, matera, rayo de sol en el piso con la sombra; `dk` noche, `moon`, `frost`), Nora (`look`, `shock`, `cold`), termómetro.
+  La PANTALLA PARTIDA «lo que pasa / lo que ves» sirve para cualquier pregunta de «¿cuánto tardas en notarlo?».
+- `remo/src/stories/boton_rojo.tsx`: Pantalla (monitor de fósforo verde con trayectorias de misiles `n`/`k` y alerta), Boton (botón rojo con tapa; `press`, `finger`), Cuenta (3-2-1 visible desde el cuadro 0), Norte (costa, radar y cohete en arco), Maletin (`open`), Aurora, Sub (submarino con cargas que revientan `exp`), Votos (sellos SÍ/SÍ/NO a contraluz), Bunker83, Comparar (5 contra cientos), Reflejo (Sol en las nubes desde el satélite).
+- `remo/src/stories/reloj_pasos.tsx`: Reloj (`mode` meta/pasos/corazon, `strap` flat/loop con radio `r`, `vib`), Dedos (dedos grises larguísimos `k`), Mesita (`lamp`, `morning`, `drawer`, `key2`), Ivan (dormido de lado), Plano (apartamento desde arriba con huellas que dan vueltas a la cama `k`).
+- kit.tsx: `lastCap: true` en el Meta muestra también los subtítulos de la ÚLTIMA línea (antes nunca salían). engine/tts.py: `VEL = 1.1` en el guion acelera al narrador para quedar en 20–35 s.
+- Perfiles: `sol_apagado` (SUAVE), `boton_rojo` (SUAVE), `reloj_noche`.
+- Formatos nuevos usados: pregunta en pantalla partida, datos «tú tienes el botón» (decides en 3 s y el #1 es la pantalla del principio) e historia «notificaciones del reloj inteligente».
+- Ideas para los próximos días: ¿cuántas uvas…? (31-dic); doomsday sigue sirviendo (Apophis el viernes 13 de abril de 2029 a 31.860 km, más cerca que los satélites —USGS—; la bóveda de semillas de Svalbard; el pez remo).

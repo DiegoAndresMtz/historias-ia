@@ -144,11 +144,11 @@ export const Camera: React.FC<{t: number; keys: [number, number, number, number]
 
 // ---------- episodio genérico: escenas + subtítulos + título + tarjeta A/B + audio ----------
 export type Meta = {title: [string, string]; badge: string; endcard: [string, string, string, string]; keys: string[]; audio: string; tl: TL;
-  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>; preload?: string[]; overlay?: React.FC<{t: number}>; grain?: number; noEnd?: boolean; noCut?: boolean; vignette?: number; capY?: number | ((t: number) => number)};
+  scenes: Record<string, React.FC<{t: number; w: (tok: string) => number}>>; preload?: string[]; overlay?: React.FC<{t: number}>; grain?: number; noEnd?: boolean; noCut?: boolean; lastCap?: boolean; vignette?: number; capY?: number | ((t: number) => number)};
 const normK = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ0-9]/g, '');
 const Captions: React.FC<{t: number; m: Meta}> = ({t, m}) => {
   const L = m.tl.lines; const last = L[L.length - 1];
-  const l = L.find(x => t >= x.start - 0.05 && t < x.end + 0.3); if (!l || l === last) return null;
+  const l = L.find(x => t >= x.start - 0.05 && t < x.end + 0.3); if (!l || (l === last && !m.lastCap)) return null;
   const ws = l.words; let i = ws.findIndex(x => t < x[2]); if (i < 0) i = ws.length - 1;
   const g0 = Math.floor(i / 3) * 3, grp = ws.slice(g0, g0 + 3);
   const pop = ease((t - grp[0][1]) / 0.12); const K = new Set(m.keys.map(normK));

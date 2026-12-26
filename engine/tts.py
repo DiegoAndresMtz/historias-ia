@@ -81,6 +81,7 @@ SR = 44100; t = 0.35; segs = []; TL = []
 for sc, v, text, pause in LINES:
     st, sp, pitch = VOICES[v]
     if len(text) < 32 and not text.startswith("¿"): sp *= 0.9      # frases cortas = más dramáticas
+    sp *= getattr(G, "VEL", 1.0)                                    # VEL en el guion: todo el narrador un poco más rápido (para quedar en 20–35 s)
     a, sr0 = k.create(text, voice=st, speed=sp, lang="es-419")
     sf.write(f"/tmp/_l_{os.getpid()}.wav", a, sr0)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"/tmp/_l_{os.getpid()}.wav", "-af", chain(pitch) + ("," + EXTRA[v] if v in EXTRA else ""), "-ar", str(SR), "-ac", "1", f"/tmp/_l2_{os.getpid()}.wav"], check=True)

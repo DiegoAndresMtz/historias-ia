@@ -269,6 +269,14 @@ PERFILES = {
              "paleta": "ovacion abucheo aterriza acierto error tic_tac pop swoosh caida_bajo"},
     "bunker": {"camas": [("nave_hum", 1.0), ("gotas", 0.25)], "entrada": "suspenso_golpe", "trans": None,
                "paleta": "estatica cerradura portazo gotas latido suspenso_golpe terror_largo caida_bajo pop"},
+    # --- 26-dic (para el 28-dic) ---
+    "sol_apagado": {"camas": [("cuarto", 1.0), ("ciudad_alto", 0.25)], "entrada": "light-switch-sound-2579", "trans": None,
+                    "paleta": "light-switch-sound-2579 aves_bosque (capa de día) viento (capa del frío) swoosh revela pop caida_bajo tic_tac (+ reloj_avanza, hielo, termo_sube, contador sintetizados)"},
+    "boton_rojo": {"camas": [("oficina", 1.0), ("nave_hum", 0.35)], "entrada": "alarma", "trans": None,
+                   "paleta": "alarma cuenta_regresiva cohete#1.5 cerradura bajo_agua (capa del submarino) viento (capa de la aurora) explosion#1.2 golpe_piso pop aterriza tic_tac (+ sonar, monitor, sello, contador sintetizados)"},
+    "reloj_noche": {"camas": [("noche_casa", 1.0), ("cuarto", 0.5)], "entrada": "notif_app", "trans": None,
+                    "paleta": "notif_app cerradura latido terror_largo caida_bajo golpe_seco puerta_chirrido (+ vibra, pasos_lentos, flatline, monitor, llaves sintetizados)"},
+    # --- fin 26-dic ---
     "datos": {"camas": [("cuarto", 1.0)], "entrada": "pop_luz", "trans": "swoosh", "paleta": "pop bloop aterriza revela riser_corte error acierto redoble"},
 }
 
