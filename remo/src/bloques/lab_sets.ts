@@ -1,0 +1,6 @@
+import * as THREE from 'three'; import {Motor, cargarSet} from '../redondos/motor'; import {CARAS, Muneco} from './muneco'; import {HEROE} from './reparto';
+const A = (window as any).ANCHO || 1080; const c = document.getElementById('c') as HTMLCanvasElement; const M = new Motor(c, A, A * 16 / 9); const S: any = {}, P: any = {};
+// 'set;w0,w1;cx,cy,cz;mx,my,mz;fov;escala;bg;emi'
+(window as any).cuadro = async (k: string, q = .92) => { const [n, w, cam, mi, fov, es, bg, emi, exp] = k.split(';'); const v = (x: string) => x.split(',').map(Number) as any; S[n] = S[n] || await cargarSet(n, f => '/' + f); M.escena.background = new THREE.Color(bg || '#88aadd'); M.poner(S[n], v(w)); S[n].grupo.scale.setScalar(+(es || 1)); S[n].mat.uniforms.uEmi.value = +(emi || 0); M.entorno(n + w, [0, 1, 0]); if (!P.papa) { P.papa = new Muneco(HEROE.papa); M.escena.add(P.papa.g); } P.papa.poner({pos: [0, 0, 0], cara: CARAS.sonrisa, parp: 0}, 1); P.papa.capa.set(P.papa, 1, [0, 0, -.4], .4);
+  M.luz({key: [-2, 3.5, 3], hacia: [0, 1, 0], col: '#ffe9d0', int: 30, amb: ['#dfe9ff', '#8a7f86', .3], env: 1}, [0, 1, 0]); M.camara(v(cam), v(mi), +fov, null, .15, 0, 3); M.dibujar({t: 1, exp: +(exp || 1)}); return c.toDataURL('image/jpeg', q); };
+(window as any).listo = true;

@@ -13,7 +13,7 @@ Vale para los dos: guion completo aprobado por Diego antes de animar, sin cambia
 **Render**: `python3 engine/titeres_render.py remo/src/titeres/lab_X.ts stories/<slug>/build/r1 <dur> --audio … --salida …` (unos 6 min por historia).
 
 ## 2. BLOQUES 3D — lámina `estilos/bloques_3d.jpg` y muestra `estilos/bloques_3d_muestra.mp4`
-**Usado en**: prueba del gancho de «El preso soy yo» (15 s).
+**Usado en**: «Mi papá cree que todavía tiene poderes» (completo, 2:39, `remo/src/bloques/papa_heroe.ts`) y la prueba del gancho de «El preso soy yo» (15 s).
 **Con qué se hace**: Blender arma el escenario y calcula su luz real (`engine/blender/sets_carcel.py`, Cycles); los muñecos, la cámara y la animación van en Three.js (`remo/src/bloques/`, con la cámara de cine de `remo/src/redondos/motor.ts`).
 - Muñecos de bloques PROPIOS con cantos redondeados, codos, rodillas y dedos que doblan, nariz y orejas. Nada de proporciones, caras o ropa de juegos conocidos.
 - La cara se dibuja en cada cuadro (`CARAS`: calma, grito, súplica, pícaro, monstruo…): ojos grandes con brillo, cejas, sudor, lágrimas, barba, dientes. Pelo de mechones gruesos.
@@ -23,6 +23,10 @@ Vale para los dos: guion completo aprobado por Diego antes de animar, sin cambia
 - La cara cabe entera: a 34° de lente, la cámara va a 2 m o más de la cara.
 **Pasos**: 1) escenario: copiar `sets_carcel.py`, dos capas de luz que cada toma mezcla, `python3 engine/blender/sets_carcel.py celda 72` (8 min; no va al repo, se regenera). 2) personajes en `reparto.ts`, verlos con `lab_reparto.ts`. 3) tomas como en `preso_prueba.ts`. 4) cuadros sueltos: `python3 engine/titeres_render.py remo/src/bloques/lab_preso.ts /tmp/x 15 --gl --ancho 540 --fotos 0.5,3,9`. 5) movimiento: `--ancho 270 --fps 10` (40 s). 6) final sin esas opciones, con `--gl --tramo 1.6 --audio … --salida …`.
 **Tarda**: unos 35 s por segundo de video a tamaño completo (una historia de 2:30, cerca de hora y media).
+**Historia larga (papa_heroe)**: 1) escenarios `python3 engine/blender/sets_heroe.py avenida|torre|incendio 110` (el apartamento es `sets_redondos.py depto`); 2) voces: `stories/papa_heroe/montar_voz.py`; 3) revisar TODAS las tomas de un golpe con `python3 engine/hojas.py remo/src/bloques/lab_papa.ts /tmp/h 360 "" 0.5`, y el movimiento con una previa a 270 px y 10 fps + `python3 engine/tira.py previa.mp4 /tmp/t 2 0 159`.
+**Luz que se quema**: las manos que brillan usan `brilla()` con halo pequeño; blanco total solo en destellos de menos de medio segundo. En escenas oscuras siempre un relleno azul suave de frente, para que se lea en el teléfono.
+**Peso**: el render sale en ~300 MB (grano); para subirlo se comprime a dos pasadas de 4.350 kb/s con `hqdn3d=1.2:1.0:2.5:2.5` (~90 MB; GitHub y Buffer aceptan hasta 100 MB).
+**Luz de entorno**: `historia.ts` la calcula con el fondo y la luz de cada toma; si depende de otra toma, la ropa cambia de color entre tramos.
 **Ojo**: el brillo de los ojos se fija en cada cuadro, no se multiplica (si no, crece solo); en los gritos `parp: 0`; las huellas del vidrio van a los lados, nunca sobre la cara.
 
 ## Tipo de historia que pide Diego (27-dic)

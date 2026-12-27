@@ -137,7 +137,7 @@ class Set:
         # punto de muestra: un poco hacia el centro de sus caras vecinas y separado de la superficie (evita esquinas negras)
         cen = V[FA].mean(1); acc = np.zeros((nv, 3)); cnt = np.zeros(nv)
         for k in range(4): np.add.at(acc, FA[:, k], cen); np.add.at(cnt, FA[:, k], 1)
-        cen = np.where(cnt[:, None] > 0, acc / np.maximum(cnt, 1)[:, None], V); dt = cen - V; dt -= N * (dt * N).sum(1, keepdims=True); S = V + dt * .30 + N * .005
+        cen = np.where(cnt[:, None] > 0, acc / np.maximum(cnt, 1)[:, None], V); dt = cen - V; dt -= N * (dt * N).sum(1, keepdims=True); S = V + dt * .30 + N * np.concatenate([np.full(len(p['V']), p.get('sep', .005)) for p in P])[:, None]
         bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
         me = bpy.data.meshes.new('set'); me.from_pydata(V.tolist(), [], F); at = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', np.hstack([C, np.ones((nv, 1))]).ravel().astype('f'))
         ae = me.attributes.new('Emi', 'FLOAT', 'POINT'); ae.data.foreach_set('value', E.astype('f')); ob = bpy.data.objects.new('set', me); sc.collection.objects.link(ob)
