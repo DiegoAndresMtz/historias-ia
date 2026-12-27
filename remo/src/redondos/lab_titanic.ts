@@ -1,0 +1,3 @@
+import {Historia, TL} from './titanic'; import tl from '../data/titanic_olympic_p1.json';
+const c = document.getElementById('c') as HTMLCanvasElement; const H = new Historia(c, (window as any).ANCHO || 1080, ((window as any).ANCHO || 1080) * 16 / 9, tl as any as TL, f => '/' + f); (window as any).H = H;
+(window as any).cuadro = (t: number, q = .9) => { const n = H.dibujar(t); (window as any).ult = n; return c.toDataURL('image/jpeg', q); }; (window as any).fotoF = (k: string) => H.F[k].c.toDataURL('image/jpeg', .9); H.cargar().then(() => { console.log(H.T.map(x => x.n + ' ' + x.a.toFixed(2) + '-' + x.b.toFixed(2)).join(' | ')); (window as any).listo = true; }).catch(e => console.error(e.stack));

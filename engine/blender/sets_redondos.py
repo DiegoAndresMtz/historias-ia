@@ -131,6 +131,8 @@ class Set:
         P = s.parts; off = 0; F = []
         for p in P: F += [[int(v) + off for v in q] for q in p['F']]; off += len(p['V'])
         V = np.vstack([p['V'] for p in P]); N = np.vstack([p['N'] for p in P]); C = np.vstack([p['C'] for p in P]); M = np.concatenate([p['M'] for p in P]); E = np.concatenate([p['E'] for p in P]); UV = np.vstack([p['UV'] for p in P])
+        V0 = V.copy()                                     # s.despl = {grupo: (dx, dy, dz)}: hornea ese grupo apartado (para grupos que comparten el origen) y lo exporta en su sitio
+        if getattr(s, 'despl', None): V = V + np.concatenate([np.broadcast_to(np.array(s.despl.get(p['g'], (0, 0, 0)), float), p['V'].shape) for p in P])
         nv = len(V); FA = np.array(F); print(s.name, 'vértices', nv, 'caras', len(F), flush=True)
         # punto de muestra: un poco hacia el centro de sus caras vecinas y separado de la superficie (evita esquinas negras)
         cen = V[FA].mean(1); acc = np.zeros((nv, 3)); cnt = np.zeros(nv)
@@ -180,7 +182,7 @@ class Set:
         def put(a): o_ = len(blob); blob.extend(a.tobytes()); blob.extend(b'\0' * (-len(blob) % 4)); return [o_, int(a.size)]
         for gi, g in enumerate(names):
             sel = np.where(gid == gi)[0]; mp_ = np.full(nv, -1); mp_[sel] = np.arange(len(sel)); t3 = tri[gid[tri[:, 0]] == gi]; t3 = mp_[t3]; t3 = t3[(t3[:, 0] != t3[:, 1]) & (t3[:, 1] != t3[:, 2]) & (t3[:, 0] != t3[:, 2])]
-            v, n = V[sel], N[sel]; ent = {'n': g, 'pos': put(np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1).astype('<f4')), 'nor': put(np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1).astype('<f4')),
+            v, n = V0[sel], N[sel]; ent = {'n': g, 'pos': put(np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1).astype('<f4')), 'nor': put(np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1).astype('<f4')),
                    'uv': put(np.stack([UV[sel, 0], UV[sel, 1]], 1).astype('<f4')), 'col': put(np.clip(C[sel], 0, 1).astype('<f4')), 'mat': put(np.stack([M[sel], E[sel]], 1).astype('<f4')), 'idx': put(t3.astype('<u4')), 'luz': {}}
             for k, I in capas.items(): ent['luz'][k] = put(I[sel].astype('<f4'))
             info['grupos'].append(ent)

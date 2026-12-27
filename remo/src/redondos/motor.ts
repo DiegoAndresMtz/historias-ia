@@ -6,9 +6,9 @@ const VS = `
 #include <common>
 #include <shadowmap_pars_vertex>
 attribute vec2 mat; attribute vec3 luzA; attribute vec3 luzB; uniform vec2 uW;
-varying vec3 vCol; varying vec2 vMat; varying vec3 vL; varying vec3 vN; varying vec3 vP; varying vec2 vUv2;
+varying vec3 vCol; varying vec2 vMat; varying vec3 vL; varying vec3 vAO; varying vec3 vN; varying vec3 vP; varying vec2 vUv2;
 void main(){
-  vCol = color; vMat = mat; vL = luzA*uW.x + luzB*uW.y; vUv2 = uv;
+  vCol = color; vMat = mat; vL = luzA*uW.x + luzB*uW.y; vAO = luzB; vUv2 = uv;
   vec3 transformed = position; vec4 worldPosition = modelMatrix*vec4(transformed,1.); vP = worldPosition.xyz; vN = normalize(mat3(modelMatrix)*normal);
   vec3 transformedNormal = normalMatrix*normal;
   #include <shadowmap_vertex>
@@ -20,8 +20,8 @@ const FS = `
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
-varying vec3 vCol; varying vec2 vMat; varying vec3 vL; varying vec3 vN; varying vec3 vP; varying vec2 vUv2;
-uniform vec3 uKeyDir; uniform vec3 uKeyCol; uniform vec4 uPt[4]; uniform vec3 uPc[4]; uniform float uEmi; uniform float uSombra; uniform samplerCube uEnv; uniform float uSpec; uniform vec3 uTint;
+varying vec3 vCol; varying vec2 vMat; varying vec3 vL; varying vec3 vAO; varying vec3 vN; varying vec3 vP; varying vec2 vUv2;
+uniform vec4 uFaP[2]; uniform vec4 uFaD[2]; uniform vec3 uFaC[2]; uniform vec4 uFog; uniform vec3 uKeyDir; uniform vec3 uKeyCol; uniform vec4 uPt[4]; uniform vec3 uPc[4]; uniform float uEmi; uniform float uSombra; uniform samplerCube uEnv; uniform float uSpec; uniform vec3 uTint;
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 float linea(float x,float w){ float d=abs(fract(x-.5)-.5); float a=fwidth(x)*1.2; return 1.-smoothstep(w,w+a,d); }
@@ -42,10 +42,12 @@ void main(){
   float sh = mix(1., getShadowMask(), uSombra);
   vec3 L = vL*mix(vec3(.42,.40,.48), vec3(1.), sh);
   for(int i=0;i<4;i++){ if(uPt[i].w>0.){ vec3 d=uPt[i].xyz-vP; float r2=dot(d,d); float k=max(dot(N,normalize(d))*.75+.25,0.)/(r2+.03); L+=uPc[i]*uPt[i].w*k; } }
+  for(int i=0;i<2;i++){ if(uFaP[i].w>0.){ vec3 d=uFaP[i].xyz-vP; float q=length(d); vec3 l=d/q; float a=dot(-l,uFaD[i].xyz); float k=smoothstep(uFaD[i].w,mix(uFaD[i].w,1.,.6),a)*(max(dot(N,l),0.)*.88+.12)/(1.+q*q*.045)*exp(-q*.09); L+=uFaC[i]*uFaP[i].w*k*clamp(vAO*1.15,0.,1.3); } } // focos en movimiento (la capa B guarda la oclusión)
   vec3 c = alb*L;
   if(gloss>0.){ vec3 R=reflect(-V,N); float fr=.04+.96*pow(1.-max(dot(N,V),0.),5.); vec3 e=textureCube(uEnv,R,rough*6.).rgb; float met=step(7.5,m); c = mix(c, alb*e*1.1, met*.8); c += e*fr*gloss*uSpec;
     vec3 H=normalize(uKeyDir+V); c += uKeyCol*pow(max(dot(N,H),0.),mix(220.,30.,rough))*gloss*.6*sh; }
   c += vCol*vMat.y*uEmi*2.2;
+  if(uFog.w>0.) c=mix(uFog.rgb,c,exp(-length(cameraPosition-vP)*uFog.w));
   if(any(isnan(c))||any(isinf(c))) c=vec3(0.); gl_FragColor = vec4(clamp(c*uTint,0.,60.),1.);
 }`;
 
@@ -57,7 +59,7 @@ export class Set3D {
   constructor(nombre: string, info: any, bin: ArrayBuffer) {
     this.nombre = nombre; this.capas = info.capas;
     this.mat = new THREE.ShaderMaterial({vertexShader: VS, fragmentShader: FS, vertexColors: true, lights: true, side: THREE.DoubleSide, uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, {uW: {value: new THREE.Vector2(1, 0)}, uKeyDir: {value: new THREE.Vector3(0, 1, 0)}, uKeyCol: {value: new THREE.Color(1, 1, 1)},
-      uPt: {value: [0, 1, 2, 3].map(() => new THREE.Vector4())}, uPc: {value: [0, 1, 2, 3].map(() => new THREE.Vector3())}, uEmi: {value: 1}, uSombra: {value: 1}, uEnv: {value: null}, uSpec: {value: 1}, uTint: {value: new THREE.Vector3(1, 1, 1)}}])});
+      uPt: {value: [0, 1, 2, 3].map(() => new THREE.Vector4())}, uPc: {value: [0, 1, 2, 3].map(() => new THREE.Vector3())}, uFaP: {value: [0, 1].map(() => new THREE.Vector4(0, 0, 0, 0))}, uFaD: {value: [0, 1].map(() => new THREE.Vector4(0, 0, 0, 0))}, uFaC: {value: [0, 1].map(() => new THREE.Vector3())}, uFog: {value: new THREE.Vector4(0, 0, 0, 0)}, uEmi: {value: 1}, uSombra: {value: 1}, uEnv: {value: null}, uSpec: {value: 1}, uTint: {value: new THREE.Vector3(1, 1, 1)}}])});
     this.mat.uniforms.uEnv.value = vacio();
     for (const g of info.grupos) { const G = new THREE.BufferGeometry(); const f = (p: number[], k: number) => new THREE.BufferAttribute(new Float32Array(bin, p[0], p[1]), k);
       G.setAttribute('position', f(g.pos, 3)); G.setAttribute('normal', f(g.nor, 3)); G.setAttribute('uv', f(g.uv, 2)); G.setAttribute('color', f(g.col, 3)); G.setAttribute('mat', f(g.mat, 2));
@@ -126,6 +128,9 @@ export class Motor {
     if (this.set) { const u = this.set.mat.uniforms; u.uKeyDir.value.set(L.key[0] - h[0], L.key[1] - h[1], L.key[2] - h[2]).normalize(); u.uKeyCol.value.set(L.col).multiplyScalar(Math.min(1.4, L.int / 60)); u.uSombra.value = L.sombra ?? .8; }
   }
   brillo(i: number, pos: V3, col: string, int: number, enSet = int) { const p = this.rojo[i]; p.position.set(...pos); p.color.set(col); p.intensity = int; if (this.set) { const u = this.set.mat.uniforms; u.uPt.value[i].set(pos[0], pos[1], pos[2], enSet > 0 ? 1 : 0); const c = new THREE.Color(col); u.uPc.value[i].set(c.r, c.g, c.b).multiplyScalar(enSet); } }
+  // faro: foco en movimiento sobre el escenario (i = 0 o 1). La segunda capa horneada del escenario debe ser la oclusión.
+  faro(i: number, pos: V3, hacia: V3, col: string, int: number, abre = .30) { if (!this.set) return; const u = this.set.mat.uniforms; const d = v(hacia).sub(v(pos)).normalize(); u.uFaP.value[i].set(pos[0], pos[1], pos[2], int); u.uFaD.value[i].set(d.x, d.y, d.z, Math.cos(abre)); const c = new THREE.Color(col); u.uFaC.value[i].set(c.r, c.g, c.b); }
+  niebla(col: string | null, dens = 0) { const c = new THREE.Color(col || '#000'); if (this.set) this.set.mat.uniforms.uFog.value.set(c.r, c.g, c.b, col ? dens : 0); this.escena.fog = col ? new THREE.FogExp2(c, dens * .55) : null; }
   camara(pos: V3, mira: V3, fov: number, foco: number | null, apertura = 1, rueda = 0, prof = .16) { const c = this.cam; c.position.set(...pos); c.up.set(Math.sin(rueda), Math.cos(rueda), 0); c.lookAt(...mira); c.fov = fov; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     const f = foco ?? c.position.distanceTo(v(mira)); for (const m of [this.mCoc, this.mFin]) m.uniforms.uFoc.value.set(f, apertura * 1.6, prof); }
   dibujar(o: {t: number; exp?: number; vin?: number; bloom?: number; sat?: number; negro?: number; flash?: number; ab?: number; som?: V3; luz?: V3}) {
