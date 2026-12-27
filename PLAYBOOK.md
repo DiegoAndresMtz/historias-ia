@@ -1,9 +1,12 @@
 # ⭐ FORMA DE TRABAJO Y ESTILO DEFINITIVO (Diego, 26-dic 7:56 p. m.) — MANDA SOBRE TODO LO DE ABAJO
 «No vamos a volver a cambiar de estilo visual cada dos días.» «El primer filtro será siempre el guion.» Sin Higgsfield ni generadores de video de pago.
 
-**Flujo (en este orden, nunca al revés):** 1) tres ideas distintas → 2) guion completo de la elegida, APROBADO por Diego → 3) storyboard → 4) animación → 5) publicación → 6) análisis con números reales.
+**Identidad editorial (Diego, 26-dic 10:16 p. m.):** lee `IDENTIDAD_EDITORIAL.md` antes de proponer nada. Dos categorías con la misma exigencia: HISTORIAS DE SUSPENSO y DATOS CURIOSOS reales (con fuente, nunca demasiado conocidos).
+Antes de animar se presentan TRES propuestas, cada una con: título, gancho exacto, concepto, desarrollo, elemento diferenciador, giro, final, duración estimada y potencial de retención. La duración la decide la historia; no se recorta una buena historia para hacerla corta.
+
+**Flujo (en este orden, nunca al revés):** 1) tres propuestas distintas (formato de arriba) → 2) guion completo de la elegida, APROBADO por Diego → 3) storyboard → 4) animación → 5) publicación → 6) análisis con números reales.
 No se programa, modela ni anima nada antes de que Diego apruebe el guion. La tarea diaria de 3 videos quedó en pausa el 26-dic.
-Historias de «¿qué pasaría si…?», 40–60 s (la historia manda), español neutro, sin Colombia, final potente, sin «¿qué opinas?».
+Español neutro, sin Colombia, final potente, sin «¿qué opinas?».
 
 **Estilo visual:** 3D estilizado de CABEZAS REDONDAS: cabezas grandes, ojos expresivos, cuerpos blandos, luz de cine, desenfoque, escenarios llenos. Nada de bloques, nada plano, nadie rígido.
 Motor: `remo/src/redondos/` (three.js dentro de Remotion) + escenarios con luz real horneada en Blender.
