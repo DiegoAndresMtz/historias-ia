@@ -1,3 +1,11 @@
+# 🎨 ESTILO OFICIAL DE LAS HISTORIAS «¿QUÉ PASARÍA SI…?» (Diego 26-dic 19:32, con video de referencia: «esas animaciones se ven rígidas. Que sea este estilo»)
+Caricatura plana de CABEZAS REDONDAS (contorno grueso, cara de líneas simples, media cara en sombra), fondos PINTADOS con mucha luz (rayos, bokeh,
+polvo en el aire, gradación de color y viñeta), BRILLOS de energía (auras, chispas, ondas de impacto, ojos que brillan) y CÁMARA que se mueve suave
+(acercamientos lentos, primeros planos, golpes de zoom en los impactos). El movimiento lo hacen la cámara y los efectos, no tanto los cuerpos.
+Ejemplo y piezas reutilizables: remo/src/stories/mas_fuerte.tsx (`Cabeza`, `Pj`, `Cam`, `Grade`, `Rayos`, `Bokeh`, `Chispas`, `Onda`, fondos `Cuarto`,
+`Gimnasio`, `Estadio`). Ya NO se usa el 3D de bloques de Blender para estas historias (a Diego le pareció rígido); Blender queda para planetas y objetos.
+Personajes siempre propios: el estilo se copia, los personajes no.
+
 # 🤔 FORMATO NUEVO: «¿QUÉ PASARÍA SI…?» CONTADO COMO HISTORIA (Diego 26-dic)
 «Haz como qué pasaría si cada día tuvieras más fuerza… como si contaras una historia (que te meterías a boxear para sacarle ventaja), con inicio,
 nudo y desenlace, y más historias de qué pasaría si». Luego (26-dic 17:48): «hazlo en Blender, esa animación básica no me gustó, no hay más personajes…
