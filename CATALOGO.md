@@ -224,3 +224,6 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
   Aprobados y pendientes: **perro_habla** (tu perro habla 24 horas) y **hormigas_huyen** (el día que se fueron las hormigas) → `stories/pendientes.md`.
 - 27-dic (madrugada): **hombre_avion** «El hombre que saltó del avión» (SUSPENSO, 60 s): caso real de D. B. Cooper, 1971. Nunca se le ven los ojos; la corbata del asiento vacío es el cierre.
   Ojo con el dato: del salto (24-nov-1971) al hallazgo del niño (10-feb-1980) hay 8 años y 2 meses y medio; el guion aprobado dice «nueve años después». Siguen: **guerra_emus** (DATOS) y **titanic_olympic** (TEORÍA), ya aprobados.
+- 27-dic: **titanic_olympic** «¿Y si no era el Titanic?» (TEORÍA, 51 s): Diego lo pidió antes que los emús. OLYMPIC y TITANIC tienen 7 letras y comparten IC: las letras giran y un barco se vuelve el otro.
+  Gemelos del astillero (rojo = Titanic, azul = Olympic); al final solo queda la foto del Titanic en el tablero. La teoría es falsa y el video lo dice. Dueños, banquero y obreros inventados; sin víctimas en pantalla. Sigue: **guerra_emus**.
+  Ojo guerra_emus: la ametralladora se trabó en la emboscada del 4-nov, no en el primer ataque (2-nov). Cambio propuesto a Diego: «Primer ataque» → «Preparan una emboscada» (pendiente de su sí).

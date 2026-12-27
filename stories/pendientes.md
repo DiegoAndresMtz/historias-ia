@@ -18,19 +18,6 @@ Habían peleado contra su propio escudo.
 Y el escudo ganó.
 Fuentes: nationalgeographic.com (Emu War), australiangeographic.com.au, mentalfloss.com (986 aves / 9.860 balas según Meredith), pmc.gov.au (escudo de 1908). No dibujar el escudo oficial: hacer uno propio con emú y canguro.
 
-## titanic_olympic · ¿Y si no era el Titanic? (≈55 s) — TEORÍAS DE CONSPIRACIÓN (aprobado 26-dic 10:26 p. m.)
-¿Y si el barco que se hundió no era el Titanic?
-Eran dos hermanos casi idénticos: el Titanic y el Olympic.
-En 1911, el Olympic choca contra un buque de guerra. Y el seguro no paga.
-Aquí empieza la teoría: ¿y si los dueños les cambiaron el nombre y hundieron el barco dañado para cobrar?
-Hay un detalle raro: el banquero detrás de la compañía iba a viajar. Canceló a última hora.
-Todo encaja. Hasta que alguien bajó a mirar.
-A casi cuatro kilómetros de profundidad, una pieza tenía un número: 401.
-El Olympic era el 400. El Titanic, el 401.
-Sí era el Titanic.
-Y el mar guardó la prueba más de setenta años.
-Fuentes: skeptic.org.uk (choque de 1911 y seguro), leadstories.com (falsa), titanicswitch.com (el 401 en los restos).
-
 # En pausa (inventadas; Diego pidió temas famosos el 26-dic 10:24 p. m.). Ya tenían guion aprobado.
 
 ## perro_habla · Tu perro habla por 24 horas (≈55 s)

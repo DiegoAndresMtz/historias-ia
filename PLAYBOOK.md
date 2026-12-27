@@ -577,3 +577,8 @@ Cada historia nueva reutiliza estas piezas; no se empieza de cero:
 - Render: `engine/remo_obrero.sh <slug> 1 adelante` y `… atras` a la vez (~110 s por tramo de 60 cuadros). 60 s de video ≈ 30 min con los dos.
 - Antes del render final: hojas de contacto de TODAS las tomas. Revisar pupilas muy de lado (el ojo queda blanco), reflejos en gafas, ropa que atraviesan las piernas al caminar.
 - Verificar fechas y cifras del guion ANTES de pedir aprobación, restando las fechas exactas.
+- Escenarios con varios objetos en el mismo origen (barcos, submarino): `s.despl = {grupo: (dx, dy, dz)}` en el set, o se manchan de negro al hornear.
+- Focos en movimiento sobre un escenario: `M.faro(i, desde, hacia, color, fuerza, apertura)`; la SEGUNDA capa del set tiene que ser la oclusión (`cielo('ao', 1)`). Niebla submarina: `M.niebla(color, densidad)`.
+- Los subtítulos ocupan la franja y ≈ 72–80 % del cuadro: caras, nombres y objetos clave van por encima del 68 %.
+- Letras pegadas a un casco: `bordePopa()` en `cosas_barco.ts` (misma fórmula del casco que `sets_titanic.py`).
+- Efectos: la lista completa de nombres se saca clonando `GFXER/sfx-library` sin archivos (`git clone --filter=blob:none --no-checkout` + `git ls-tree`).
