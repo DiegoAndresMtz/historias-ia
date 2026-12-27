@@ -568,3 +568,12 @@ y dibujo por profundidad (componente Depth en stories/gorila.tsx). Ejemplo compl
 - Perfiles: `sol_apagado` (SUAVE), `boton_rojo` (SUAVE), `reloj_noche`.
 - Formatos nuevos usados: pregunta en pantalla partida, datos «tú tienes el botón» (decides en 3 s y el #1 es la pantalla del principio) e historia «notificaciones del reloj inteligente».
 - Ideas para los próximos días: ¿cuántas uvas…? (31-dic); doomsday sigue sirviendo (Apophis el viernes 13 de abril de 2029 a 31.860 km, más cerca que los satélites —USGS—; la bóveda de semillas de Svalbard; el pez remo).
+
+## 1h. PRODUCCIÓN 3D CABEZAS REDONDAS (desde 26-dic — estilo definitivo)
+Cada historia nueva reutiliza estas piezas; no se empieza de cero:
+- `remo/src/redondos/historia.ts` (`HistoriaBase`: tomas, actores, cámara) y `stories/<slug>` con `storyboard.md`, `guion.py`, `sonido.py`. Ejemplo completo: `hombre_avion`.
+- `engine/sonido_base.py`: música, efectos y mezcla (la voz queda unos 18 dB por encima del fondo).
+- Escenarios: un archivo `engine/blender/sets_<tema>.py` por historia, con la luz horneada (`python3 engine/blender/sets_avion.py todos 160`). Los `sets3d/` no se suben: se regeneran.
+- Render: `engine/remo_obrero.sh <slug> 1 adelante` y `… atras` a la vez (~110 s por tramo de 60 cuadros). 60 s de video ≈ 30 min con los dos.
+- Antes del render final: hojas de contacto de TODAS las tomas. Revisar pupilas muy de lado (el ojo queda blanco), reflejos en gafas, ropa que atraviesan las piernas al caminar.
+- Verificar fechas y cifras del guion ANTES de pedir aprobación, restando las fechas exactas.

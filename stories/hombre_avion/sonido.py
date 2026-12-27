@@ -30,7 +30,7 @@ for k in range(9): fx("impacts/cc0_dry-thud", h0 + .08 + k * .21, .12, lp=650, t
 fx("sparkle_playful/haz_shinesfx", h1 + .42, .20, 1.0); fx(PAPEL, h1 + .05, .34, 1.0, hp=500, sal=.4)
 ding(h2 + .10, .08); fx("whooshes_swells/m:landing-jet-flying-whoosh-1576", h2 + .30, .55, 2.0, sal=.8, ent=.4); fx("sub_drops/m:bass-rumble-hum-2297", h2 + .35, .55, 1.6, lp=200, ent=.5, sal=.4)
 for k in range(9): fx("impacts/cc0_impact-wood-light", h2 + .60 + k * .095, .07 + .012 * k, .12, tono=1.4)
-trueno(tLl + .02, .62); fx("whooshes_swells/m:cinematic-wind-swoosh-1471", i0, .26, 1.7, sal=.5)
+trueno(tLl + .50, .55); fx("whooshes_swells/m:cinematic-wind-swoosh-1471", i0, .26, 1.7, sal=.5)
 fx(ROCE, tQ - .02, .50, .5); fx("whooshes_swells/m:short-transition-sweep-175" if False else "paper_foley/m:paper-quick-movement-2380", tQ + .10, .20, lp=2500); fx(ROCE, tC + .05, .22, .5); trueno(tC + .55, .26, False)
 fx("paper_foley/haz_Door_Lock_1", tAb - .22, .60, .6); fx("paper_foley/haz_Basemend_Door_Slam", tAb + .04, .55, 1.0, lp=1800, sal=.4); fx("whooshes_swells/haz_howling", tAb + .08, .42, l0 - tAb + .2, sal=.2, ent=.15); fx(PAPEL, tAb + .15, .40, 1.5, hp=400); trueno(tAb + .50, .30)
 for k in range(3): fx("impacts/m:metal-bowl-hit-1842", l0 + .02 + k * .10, .10, .2, lp=2200, tono=.8)

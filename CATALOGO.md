@@ -222,3 +222,5 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
 - 26-dic (noche): Diego fijó el estilo definitivo (3D de cabezas redondas) y el flujo guion → aprobación → storyboard → animación. Cola vieja (9 videos) pasada a borradores y tarea diaria en pausa.
   Primer video: **boton_olvido** «El botón del olvido» (58 s): un millón por cada persona que te olvida; giro: él ya había sido el olvidado por el botón de su esposa. Pista: dos cepillos de dientes.
   Aprobados y pendientes: **perro_habla** (tu perro habla 24 horas) y **hormigas_huyen** (el día que se fueron las hormigas) → `stories/pendientes.md`.
+- 27-dic (madrugada): **hombre_avion** «El hombre que saltó del avión» (SUSPENSO, 60 s): caso real de D. B. Cooper, 1971. Nunca se le ven los ojos; la corbata del asiento vacío es el cierre.
+  Ojo con el dato: del salto (24-nov-1971) al hallazgo del niño (10-feb-1980) hay 8 años y 2 meses y medio; el guion aprobado dice «nueve años después». Siguen: **guerra_emus** (DATOS) y **titanic_olympic** (TEORÍA), ya aprobados.
