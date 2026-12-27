@@ -1,12 +1,10 @@
-# 🧪 EN PRUEBA (27-dic, tarde): MUÑECOS DE BLOQUES 3D — falta el OK de Diego
-Diego mandó un video 3D de bloques con una historia de secreto («el asesino soy yo») y pidió ver cómo quedaría. No es el estilo definitivo: lo decide él después de ver la prueba.
-- **Por qué engancha la referencia**: el secreto se cuenta en los primeros 5 s y desde ahí cada escena puede delatar al protagonista; hay diálogos con varias voces, un corte cada 1 a 3 s y subtítulos de una palabra con color por personaje.
-- **Guion propuesto**: `stories/el_preso/guion_propuesto.txt` («El preso soy yo», final cerrado). NO animar el resto sin su OK.
-- **Motor**: `remo/src/bloques/muneco.ts` (muñecos propios: codos, rodillas, dedos, nariz, cara dibujada; nada copiado de juegos), `reparto.ts`, `preso_prueba.ts` (5 tomas) y escenario `engine/blender/sets_carcel.py celda 72` (unos 8 min; deja la luz en `remo/public/sets3d/`, que no va al repo). Usa la cámara y la luz de `remo/src/redondos/motor.ts`.
-- **Render**: `python3 engine/titeres_render.py remo/src/bloques/lab_preso.ts <carpeta> <dur> --gl` (con `--fotos 1.2,3.4` saca cuadros sueltos; con `--ancho 270 --fps 10` una vista previa en 40 s). A 1080 tarda unos 35 s por cada segundo de video.
-- **Voz**: ElevenLabs ya está en plan Starter (33.121 créditos al mes, con uso comercial): lo que se genere desde el 27-dic por la tarde no lleva «elevenlabs.io» en el título; lo generado antes en el plan gratis sí. `creative_get_flow_run_status` devuelve los tiempos de cada palabra: ya no hace falta alinear.
+# 🎨 DOS ESTILOS GUARDADOS (Diego, 27-dic 2:12 p. m.): lee `ESTILOS.md`
+1) **TÍTERES 2D** (los tres últimos videos) y 2) **BLOQUES 3D** (prueba de «El preso soy yo»). Cada historia usa uno solo; si Diego no dice cuál, se le pregunta junto con el guion.
+- **Pendiente**: el guion de «El preso soy yo» (`stories/el_preso/guion_propuesto.txt`) espera su OK. No animar el resto sin él.
+- **Por qué engancha su video de referencia**: el secreto se cuenta en los primeros 5 s y desde ahí cada escena puede delatar al protagonista; diálogos con varias voces, un corte cada 1 a 3 s.
+- **Voz**: ElevenLabs ya está en plan Starter (33.121 créditos al mes, con uso comercial): lo generado desde el 27-dic por la tarde no lleva «elevenlabs.io» en el título; lo generado antes en el plan gratis sí. `creative_get_flow_run_status` devuelve los tiempos de cada palabra: ya no hace falta alinear.
 
-# ⭐⭐ ESTILO ACTUAL (Diego, 27-dic 2:58 a. m.) — MANDA SOBRE TODO LO DE ABAJO
+# ⭐⭐ HISTORIAS Y MÉTODO DEL ESTILO TÍTERES 2D (Diego, 27-dic 2:58 a. m.) — MANDA SOBRE TODO LO DE ABAJO
 «Ahora usaremos este estilo de animación y las historias serán así como la del video. Una vez al año X… y ¿qué pasaría si…?» (video de referencia: títeres 2D). Reemplaza el 3D y las secciones de suspenso, datos y teorías.
 - **Historias**: solo dos moldes, «Una vez al año…» y «¿Qué pasaría si…?». Historia completa (2:30 a 2:58), con detalles concretos, reglas o precio, amenaza que crece, al menos un giro que obligue a volver a verla y un final que deje frío. Las dos primeras («La cena», «Siete días invisible») no pasaron: «algo más interesante» = amenaza y juego antes que tristeza.
 - **Orden**: guion completo → OK de Diego → voz → animación. No se anima ni se cambia una palabra sin su OK. **Higgsfield no se usa nunca.** Nada de Colombia. No se programa ni publica sin su OK.

@@ -14,6 +14,10 @@ R=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 S=https://github.com/k2-fsa/sherpa-onnx/releases/download
 [ -d "$M/voces/supertonic3" ] || (mkdir -p "$M/voces" && curl -sL $S/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C "$M/voces" && mv "$M/voces/sherpa-onnx-supertonic-3-tts-int8-2026-05-11" "$M/voces/supertonic3")
 [ -d "$M/asr/sherpa-onnx-whisper-small" ] || (mkdir -p "$M/asr" && curl -sL $S/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C "$M/asr")
+# Reconocedor en español que usan engine/alinear.py y engine/oir.py
+[ -d "$M/asr/es-ctc/sherpa-onnx-nemo-fast-conformer-ctc-es-1424" ] || (mkdir -p "$M/asr/es-ctc" && curl -sL $S/asr-models/sherpa-onnx-nemo-fast-conformer-ctc-es-1424.tar.bz2 | tar xj -C "$M/asr/es-ctc")
+# Los dos estilos guardados (ESTILOS.md) se dibujan con Chrome manejado por Playwright
+command -v google-chrome >/dev/null || python3 -m playwright install chromium || echo "AVISO: falta Chrome (o define CHROME=/ruta/al/navegador)"
 # Fuentes (Montserrat para textos, Crimson Text para letra a mano)
 if ! fc-list | grep -qi montserrat; then
   F=/usr/local/share/fonts/hv; mkdir -p $F; G=https://raw.githubusercontent.com/google/fonts/main/ofl
