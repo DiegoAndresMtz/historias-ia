@@ -217,4 +217,5 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
   Protagonista: un FAN propio (gorra al revés, hoodie, crispetas) que reacciona; golpes de zoom, temblor, destellos, corte cada 1–3 s. NUNCA personajes de Marvel dibujados.
 - 28-dic 12:30: «El Sol se apagó» REEMPLAZADO (a Diego no le gustó) → apophis «Viernes 13: la roca del dios del caos» (DATOS DE MIEDO, tendencia doomsday).
   Primer video TODO en 3D a pantalla completa (engine/blender/apophis.py, Tierra con textura real, --paso2 + engine/blender/intercalar.py: ~55 min de render).
-- 27-dic 4:00 p. m. (extra): mas_fuerte «¿Qué pasaría si cada día fueras 10 % más fuerte?» — primer QUÉ PASARÍA SI contado como historia (boxeo, cinturón, giro: al revés).
+- 27-dic 4:00 p. m. (extra): mas_fuerte «¿Y si cada día fueras 10 % más fuerte?» — QUÉ PASARÍA SI en 3D (Blender) con tú, entrenador, rival, campeón, árbitro y público;
+  giro: te dejas pegar y al campeón se le rompe la mano. (La 1.ª versión 2D no le gustó a Diego.)

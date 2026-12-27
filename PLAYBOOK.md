@@ -1,8 +1,11 @@
 # 🤔 FORMATO NUEVO: «¿QUÉ PASARÍA SI…?» CONTADO COMO HISTORIA (Diego 26-dic)
 «Haz como qué pasaría si cada día tuvieras más fuerza… como si contaras una historia (que te meterías a boxear para sacarle ventaja), con inicio,
-nudo y desenlace, y más historias de qué pasaría si». Primer ejemplo: `mas_fuerte` (27-dic). Reglas:
-- En segunda persona («tú»), con un protagonista PROPIO en estilo plano (rig `Cuerpo` de remo/src/stories/mas_fuerte.tsx: poses idle/guardia/golpe/flex/
-  victoria/abre/idea/triste/vuela y caras normal/wow/feliz/esfuerzo/miedo/serio). Nunca personajes con derechos de autor.
+nudo y desenlace, y más historias de qué pasaría si». Luego (26-dic 17:48): «hazlo en Blender, esa animación básica no me gustó, no hay más personajes…
+necesito guiones buenos y una buena historia que enganche». → Estos videos se hacen EN 3D con Blender y con VARIOS personajes:
+ejemplo completo `engine/blender/mas_fuerte.py` (clase `P` = personaje de bloques con poses y caras; escenarios cocina, gimnasio, ring con público;
+`--paso2` + `intercalar.py`, ≈ 75 min de render). Reglas:
+- En segunda persona («tú»), con un protagonista PROPIO y al menos 3 personajes más (todos inventados, en 3D de bloques con la clase `P`).
+  Nunca personajes con derechos de autor. El guion: gancho con la regla en la primera frase, escalada con números, clímax con dilema y giro ingenioso.
 - INICIO (la regla del superpoder y la primera prueba chiquita) → NUDO (escala por días/niveles con un marcador en pantalla que sube, y el protagonista
   lo usa para sacar ventaja: deporte, trabajo, dinero, fama) → DESENLACE con giro y final cerrado (el poder se vuelve problema o se voltea).
 - Números reales si hay cuentas (ej. 10 % diario compuesto: día 30 ×17, día 60 ×304, día 100 ×13 781).
