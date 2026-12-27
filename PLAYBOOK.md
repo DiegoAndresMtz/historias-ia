@@ -1,4 +1,17 @@
-# ⭐ FORMA DE TRABAJO Y ESTILO DEFINITIVO (Diego, 26-dic 7:56 p. m.) — MANDA SOBRE TODO LO DE ABAJO
+# ⭐⭐ ESTILO ACTUAL (Diego, 27-dic 2:58 a. m.) — MANDA SOBRE TODO LO DE ABAJO
+«Ahora usaremos este estilo de animación y las historias serán así como la del video. Una vez al año X… y ¿qué pasaría si…?» (video de referencia: títeres 2D). Reemplaza el 3D y las secciones de suspenso, datos y teorías.
+- **Historias**: solo dos moldes, «Una vez al año…» y «¿Qué pasaría si…?». Historia completa (2:30 a 2:58), con detalles concretos, reglas o precio, amenaza que crece, al menos un giro que obligue a volver a verla y un final que deje frío. Las dos primeras («La cena», «Siete días invisible») no pasaron: «algo más interesante» = amenaza y juego antes que tristeza.
+- **Orden**: guion completo → OK de Diego → voz → animación. No se anima ni se cambia una palabra sin su OK. **Higgsfield no se usa nunca.** Nada de Colombia. No se programa ni publica sin su OK.
+- **Voz**: Fernando Martínez, ElevenLabs (`dlGxemPxFMTY7iXagmOj`, eleven_v4, una sola toma, unos 2.300 créditos por historia; plan gratis 10.000 al mes, «elevenlabs.io» en el título y sin uso comercial). Se baja con `fallback_download_url`.
+- **Dibujo**: títeres propios (cabeza blanca, contorno negro grueso, brazos de línea), fondos pintados con textura, luz fuerte por escena, subtítulos Montserrat 900 en mayúsculas a y=1480; caras por encima de y≈1330. Cada historia con criatura propia: nada que se parezca a personajes conocidos (la primera versión del «miedo» parecía un personaje de cine y se cambió).
+## Cómo se hace (todo en el repo, sin GPU, ~1 h por historia)
+1. `stories/<slug>/guion.txt` (una frase por línea, línea en blanco = escena) y `build/p1/voz_eleven.mp3` → `python3 engine/alinear.py stories/<slug> build/p1/voz_eleven.mp3`.
+2. `stories/<slug>/respirar.py` (silencios entre frases con `engine/pausas.py`) → `remo/src/data/<slug>_p1.json`. Total ≤ 178 s para que quepa en Shorts.
+3. Escenarios y tomas en `remo/src/titeres/` (motor: `base`, `titere`, `sets`, `nadie`; ejemplos: `nadie.ts`, `escondidas.ts` + `contador.ts` + `sets_esc.ts`, `mercado.ts` + `vendedor.ts` + `sets_mer.ts`). Una clase por historia que hereda de la anterior; cada toma se ancla a una palabra con `pal(línea, palabra)`.
+4. Vista previa entera en 1 min: `python3 engine/titeres_render.py remo/src/titeres/lab_X.ts /tmp/prev <dur> --ancho 270 --fps 4 --salida /tmp/prev.mp4` y hojas de cuadros. Final a 1080: el mismo comando sin `--ancho` (unos 6 min); `--solo a-b` rehace un tramo.
+5. `stories/<slug>/sonido.py` (con `engine/sonido_2d.py`): un tema propio por historia, efectos en cada acción y un sonido escondido que se entienda al final. Revisar con `python3 engine/oir.py stories/<slug>`.
+
+# (EN PAUSA desde el 27-dic) FORMA DE TRABAJO Y ESTILO 3D (Diego, 26-dic 7:56 p. m.)
 «No vamos a volver a cambiar de estilo visual cada dos días.» «El primer filtro será siempre el guion.» Sin Higgsfield ni generadores de video de pago.
 
 **Identidad editorial (Diego, 26-dic 10:16 p. m.):** lee `IDENTIDAD_EDITORIAL.md` antes de proponer nada. Misma exigencia para todas las secciones; los datos curiosos son reales y con fuente.
