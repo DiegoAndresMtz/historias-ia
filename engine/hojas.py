@@ -4,7 +4,7 @@ lab,out,W=sys.argv[1],sys.argv[2],sys.argv[3]; sel=sys.argv[4].split(",") if len
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")+"/"; cmd=["python3",R+"engine/titeres_render.py",R+lab,out,"200","--gl","--ancho",W,"--fotos"]
 r=subprocess.run(cmd+["0.5"],capture_output=True,text=True).stdout; print("\n".join(l for l in r.split("\n") if "ERR" in l)); L=[x for x in re.search(r"LOG (.*\|.*)",r).group(1).split(" | ")]; T=[]
 for x in L: n,ab=x.split(" "); a,b=map(float,ab.split("-")); T.append((n,a,b))
-T=[(n,a,b,k) for n,a,b in T for k in fr if not sel or n in sel]; ts=[f"{a+(min(b,158.9)-a)*k:.3f}" for n,a,b,k in T]
+T0=[(n,a,b,0) for n,a,b in T]; T=[(n,a,b,k) for n,a,b in T for k in fr if not sel or n in sel]; ZZ=max(b for _,_,b,_ in T0)-1.05; ts=[f"{a+(min(b,ZZ)-a)*k:.3f}" for n,a,b,k in T]
 for f in glob.glob(out+"/f*.jpg"): os.remove(f)
 r=subprocess.run(cmd+[",".join(ts)],capture_output=True,text=True).stdout; print("\n".join(l for l in r.split("\n") if "ERR" in l or "LOG E" in l or "rror" in l)[:1500])
 from PIL import Image,ImageDraw

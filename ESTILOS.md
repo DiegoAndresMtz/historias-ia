@@ -29,10 +29,10 @@ Vale para los dos: guion completo aprobado por Diego antes de animar, sin cambia
 **Luz de entorno**: `historia.ts` la calcula con el fondo y la luz de cada toma; si depende de otra toma, la ropa cambia de color entre tramos.
 **Ojo**: el brillo de los ojos se fija en cada cuadro, no se multiplica (si no, crece solo); en los gritos `parp: 0`; las huellas del vidrio van a los lados, nunca sobre la cara.
 
-## 2b. BLOQUES 3D con cara sencilla (PROPUESTA del 27-dic, espera el sí de Diego) — `estilos/bloques_3d_sencillo.jpg`
+## 2b. BLOQUES 3D con cara sencilla (APROBADO por Diego el 27-dic; primera historia: `nunca_me_des_la_mano`) — `estilos/bloques_3d_sencillo.jpg`
 Diego pidió «la animación como el video exacta» (referencia: niño de capucha verde, héroe que busca al asesino, voz en inglés). En común: ojos ovalados negros con un brillo, cejas finas, boca pequeña, sin nariz ni orejas, manos de bloque sin dedos, brazos anchos, melena de mechones, luz de cine fría/cálida, planos de 1,5 a 3 s con acercamiento lento, letra redonda (Fredoka) con un color por personaje, frases cortas y diálogos.
 Lo nuestro: personajes, ropa, pulgar, proporciones y escenarios propios. No se copian los personajes del canal ni el avatar del juego.
-Se activa con `simple: true` en `reparto.ts` (ver `MANO`); prueba en `remo/src/bloques/lab_mano.ts`.
+Se activa con `simple: true` en `reparto.ts` (ver `MANO`); prueba en `remo/src/bloques/lab_mano.ts`, historia completa en `remo/src/bloques/nunca_mano.ts`, utilería (nube de cubos que es la muerte, esposas, taza, fotos) en `cosas_mano.ts`, escenarios en `engine/blender/sets_mano.py`.
 
 ## Tipo de historia que pide Diego (27-dic)
 Secreto o problema enorme contado en los primeros 5 segundos; desde ahí cada escena puede delatar al protagonista; diálogos; pistas que se entienden al final; final cerrado.
