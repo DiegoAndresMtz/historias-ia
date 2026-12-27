@@ -1,6 +1,6 @@
 # 🎨 DOS ESTILOS GUARDADOS (Diego, 27-dic 2:12 p. m.): lee `ESTILOS.md`
 1) **TÍTERES 2D** (los tres últimos videos) y 2) **BLOQUES 3D** (prueba de «El preso soy yo»). Cada historia usa uno solo; si Diego no dice cuál, se le pregunta junto con el guion.
-- **Pendiente**: el guion de «El preso soy yo» (`stories/el_preso/guion_propuesto.txt`) espera su OK. No animar el resto sin él.
+- **Pendientes de su OK**: los guiones de «Mi papá cree que todavía tiene poderes» (`stories/papa_heroe/guion_propuesto.txt`, héroes, pedido el 27-dic 2:29 p. m.) y «El preso soy yo» (`stories/el_preso/guion_propuesto.txt`). No animar ninguno sin él.
 - **Por qué engancha su video de referencia**: el secreto se cuenta en los primeros 5 s y desde ahí cada escena puede delatar al protagonista; diálogos con varias voces, un corte cada 1 a 3 s.
 - **Voz**: ElevenLabs ya está en plan Starter (33.121 créditos al mes, con uso comercial): lo generado desde el 27-dic por la tarde no lleva «elevenlabs.io» en el título; lo generado antes en el plan gratis sí. `creative_get_flow_run_status` devuelve los tiempos de cada palabra: ya no hace falta alinear.
 
