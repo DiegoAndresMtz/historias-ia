@@ -78,3 +78,110 @@ La alcanzó en la cima. Iba a regañarla. Pero, a su espalda, el mar se estaba l
 (silencio)
 Al amanecer, ya no había ciudad.
 Nina sintió algo en la mano. Era una hormiga. Traía un grano de azúcar.
+
+
+# Formato nuevo (27-dic-2026, 2:58 a. m.): «Una vez al año…» y «¿Qué pasaría si…?»
+Diego mandó un video de referencia (títeres 2D de cabeza blanca, contorno grueso, luz dramática, primera persona, 3 min 22 s) y pidió ese estilo, historias desarrolladas con énfasis en los detalles y la voz «Fernando Martínez» de ElevenLabs (la genera él y manda el audio).
+Personajes propios: no se copian los del video de referencia. Muestras: engine/estilo2d/cuadros.py. PENDIENTES DE SU APROBACIÓN, no animar todavía. El video del baile de 1518 (3D) queda en pausa: falta el render final.
+
+## «La cena» — Una vez al año…
+En este pueblo, una vez al año, los muertos vuelven a cenar a su casa.
+Llegan a las nueve. Tocan tres veces. Y se sientan a comer como si nada hubiera pasado.
+Pero hay una regla que nadie puede romper: nunca les digas que están muertos.
+Porque ellos no lo saben.
+Y si lo descubren en la mesa, no se van solos. Se llevan a alguien.
+
+Por eso, esa noche, el pueblo entero miente.
+Esconden los calendarios, para que no vean la fecha.
+Tapan los espejos, porque los muertos no se reflejan.
+Y descuelgan la foto del que viene, porque debajo siempre hay una vela.
+
+Hace cinco años, una viuda no aguantó y abrazó a su esposo llorando. Él le preguntó por qué lloraba. Al amanecer, la casa estaba vacía.
+El panadero solo dijo dos palabras: «Te extrañé». Encontraron la mesa servida y la sopa todavía caliente.
+Y hubo un niño que no dijo nada. Solo miró el reloj demasiadas veces.
+
+Este año, en mi casa, esperábamos al abuelo.
+Yo llegué a las nueve en punto. No encontraba mis llaves, así que toqué tres veces.
+Mi mamá abrió y se quedó mirándome un segundo de más.
+Adentro, el abuelo ya estaba sentado.
+Cinco sillas. Cinco platos. Y nadie respiraba.
+Mi papá hablaba del clima, como hace siempre que tiene miedo.
+Mi mamá sirvió la sopa, y le temblaba la mano.
+Yo hice mi parte: sonreír y no decir nada raro.
+
+Pero algo no encajaba.
+El abuelo no tocaba su plato. Solo me miraba a mí, con los ojos llenos de lágrimas.
+Mi hermana menor siempre me había llegado al hombro. Esa noche era más alta que yo.
+Le pregunté cuándo había crecido tanto. Nadie contestó.
+Y mi papá volvió a hablar del clima.
+
+Entonces miré la pared, buscando el hueco de la foto del abuelo.
+Pero su foto seguía ahí, colgada.
+El hueco estaba al lado. Un cuadrado limpio, un clavo solo y una vela recién apagada.
+En toda la casa faltaba una sola foto. La mía.
+El abuelo no era el invitado.
+El invitado era yo.
+
+En ese momento, la primera vela de la mesa se apagó sola. Después, la segunda.
+Y la silla de mi hermana empezó a moverse, despacio, hacia la puerta.
+Yo ya lo sabía. Y si yo lo sabía, alguien tenía que irse conmigo.
+Todos me miraban sin poder decir una palabra.
+Así que hice lo único que podía hacer.
+Tomé la cuchara, sonreí y dije: «Abuelo, ¿me pasas la sal?».
+Silencio.
+La silla se detuvo. Y las velas volvieron a encenderse.
+
+Comí despacio. Me reí de los chistes malos de mi papá. Le dije a mi hermana que el azul le quedaba bien.
+A las doce me levanté y dije que salía un momento.
+Mi mamá me acomodó la chaqueta y me dijo: «Abrígate, que hace frío».
+Ella sabía que yo sabía.
+
+Caminé hasta el final de la calle sin mirar atrás.
+Y lo peor no es estar muerto.
+Lo peor es que mañana no voy a recordar nada de esto.
+Y el próximo año voy a llegar a las nueve en punto, no voy a encontrar mis llaves…
+y voy a tocar tres veces.
+
+## «Siete días invisible» — ¿Qué pasaría si…?
+¿Qué pasaría si mañana te despertaras y fueras invisible?
+El primer día sería el mejor de tu vida. El séptimo, darías todo por que alguien te mirara.
+
+Día uno. Vas al baño, miras el espejo y solo ves tu pijama flotando.
+Gritas. Tu mamá entra corriendo, ve un pijama vacío… y grita más fuerte que tú.
+Ahí descubres el primer problema: tú eres invisible, pero tu ropa no.
+Si quieres que nadie te vea, tienes que salir sin nada. Y es invierno.
+
+Día dos. Entras gratis al cine, al estadio y a la cocina del mejor restaurante de la ciudad.
+Pides de todo sin pedir nada. Hasta que alguien grita.
+Porque la comida sí se ve. Una hamburguesa masticada, bajando despacio por el aire.
+
+Día tres. Haces lo que todos haríamos: escuchar qué dicen de ti cuando no estás.
+Tus compañeros imitan tu voz y se ríen. La persona que te gusta ni siquiera recuerda tu apellido.
+Pero tu mejor amigo, el que jamás te dijo nada bonito, lleva cinco horas pegando carteles con tu cara.
+Le pones la mano en el hombro para darle las gracias. Y él sale corriendo.
+
+Día cuatro. Cruzas la calle con el semáforo en verde. Pero nadie frena por alguien que no ve.
+Un auto te golpea el brazo y sigue de largo.
+En el hospital gritas que te ayuden. La enfermera mira el pasillo vacío… y cierra la puerta con llave.
+
+Día cinco. Llevas cinco noches sin dormir, y por fin entiendes por qué.
+Tus párpados también son invisibles. Cierras los ojos y lo sigues viendo todo.
+
+Día seis. Vuelves a casa. Tu mamá puso tu plato en la mesa, como siempre.
+Con el dedo escribes en la ventana empañada: «Estoy aquí».
+Ella lo lee. Se tapa la boca. Y esa misma noche, tu familia se muda.
+Ya no eres invisible. Ahora eres un fantasma.
+
+Día siete. Te sientas en una banca, en una plaza vacía. Y empieza a llover.
+Las gotas chocan contra tus manos. Después, contra tus brazos. Después, contra tu cara.
+Y por primera vez en una semana, te ves.
+Lloras de alegría. Hasta que miras a tu lado.
+La lluvia también está dibujando a alguien sentado en tu banca.
+Y a otro, de pie, junto a la fuente. Y a otro. Y a otro más.
+La plaza no estaba vacía. La plaza está llena.
+Cientos de personas hechas de lluvia. Y todas te están mirando.
+La que está a tu lado se acerca a tu oído y te dice: «Tranquilo. Al principio, todos gritamos».
+
+Y deja de llover.
+
+Así que la próxima vez que llueva, mira bien los lugares donde el agua no llega al suelo.

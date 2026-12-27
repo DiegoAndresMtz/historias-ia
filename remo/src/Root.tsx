@@ -11,6 +11,7 @@ import {Lab3D} from './three/Lab3D';
 import {BOTON_OLVIDO_FIN, BotonOlvido} from './stories/boton_olvido';
 import {HOMBRE_AVION_FIN, HombreAvion} from './stories/hombre_avion';
 import {TITANIC_FIN, TitanicOlympic} from './stories/titanic_olympic';
+import {BAILE_FIN, Baile1518} from './stories/baile_1518';
 // Una composición por historia y parte: <historia con guiones>-p<N>  (ej. zombi-super-p1).
 // Las escenas son funciones: no se pasan como props (Remotion las serializa), se buscan en STORIES.
 const LIST = Object.entries(STORIES).flatMap(([id, parts]) => Object.entries(parts).map(([n, m]) => {
@@ -23,6 +24,7 @@ export const Root: React.FC = () => (<>
   {LIST.map(x => <React.Fragment key={x.id}><Composition id={x.id} component={x.C} width={1080} height={1920} fps={30} durationInFrames={x.frames} /></React.Fragment>)}
   {/* Historias 3D de cabezas redondas (estilo definitivo) */}
   <Composition id="boton-olvido-p1" component={BotonOlvido} width={1080} height={1920} fps={30} durationInFrames={Math.ceil(BOTON_OLVIDO_FIN * 30)} />
+  <Composition id="baile-1518-p1" component={Baile1518} width={1080} height={1920} fps={30} durationInFrames={Math.ceil(BAILE_FIN * 30)} />
   <Composition id="titanic-olympic-p1" component={TitanicOlympic} width={1080} height={1920} fps={30} durationInFrames={Math.ceil(TITANIC_FIN * 30)} />
   <Composition id="hombre-avion-p1" component={HombreAvion} width={1080} height={1920} fps={30} durationInFrames={Math.ceil(HOMBRE_AVION_FIN * 30)} />
   <Composition id="Test3D" component={Test3D} width={1080} height={1920} fps={30} durationInFrames={300} />
