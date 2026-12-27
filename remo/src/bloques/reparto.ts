@@ -21,3 +21,9 @@ export const HEROE: Record<string, LookB> = {
   g1: CIV({piel: '#8a5638', pelo: '#1c1512', peinado: 'rizos', c1: '#e0a02c', pest: true, nombre: 'g1'}), g2: CIV({piel: '#f1c7a8', peinado: 'calvo', pelo: '#c9c6c2', bigote: '#c9c6c2', lentes: true, c1: '#7f93b8', nombre: 'gg2'}), g3: CIV({pelo: '#c8452c', peinado: 'largo', c1: '#5f9a6a', pest: true, labios: '#c25a62', nombre: 'ggg3'}),
   g4: CIV({piel: '#c98a5e', pelo: '#221a18', c1: '#c9483a', nombre: 'gggg4'}), g5: CIV({pelo: '#e4e0da', peinado: 'mono', c1: '#b7a2c4', pest: true, nombre: 'ggggg5'}), g6: CIV({piel: '#a86f4c', pelo: '#e8b53a', peinado: 'revuelto', c1: '#2f6fae', nombre: 'gggggg6'}),
 };
+// «Nunca me des la mano» — cara sencilla, manos de bloque con pulgar, tela con pliegues
+export const MANO: Record<string, LookB> = {
+  gael: {simple: true, piel: '#efc6a4', pelo: '#33211f', peinado: 'grena', iris: '#111111', ropa: 'saco', c1: '#d8d3c8', c2: '#17181d', c3: '#c9a45a', pant: '#23252c', zap: '#15161b', guante: '#14151a', desnuda: 1, ojera: '#7a5a78', nombre: 'GAEL', esc: 1.0},
+  nico: {simple: true, piel: '#efc6a4', pelo: '#4a2c24', peinado: 'revuelto', iris: '#111111', ropa: 'hoodie', c1: '#b9772f', c2: '#efe4d2', c3: '#efe4d2', pant: '#3f4c5e', zap: '#efe4d2', nombre: 'NICO', esc: .95},
+  vera: {simple: true, piel: '#a86f4c', pelo: '#201a1c', peinado: 'mono', iris: '#111111', ropa: 'traje', c1: '#4a3b34', c2: '#d9cfc0', c3: '#7a2f34', pant: '#2c2a30', zap: '#17161a', guante: '#5c1f27', nombre: 'VERA', pest: true, cejas: 1.1, esc: 1.03, labios: '#8a3f3f'},
+};
