@@ -1,0 +1,3 @@
+import sys, os, json; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D + "/../../engine"); from pausas import pausas
+T = pausas(D, {3: .30, 5: .25, 6: .30, 7: .30, 8: 1.2, 11: .4, 12: .35, 15: .3, 16: .25, 18: .1, 20: .35, 21: .25, 22: .3, 23: .4, 24: .5, 25: .35, 26: .8, 27: .3, 28: 1.3, 29: .1, 30: .4, 31: .6, 32: .5, 33: .7, 34: .35, 35: 1.25, 36: .2, 37: .45, 38: .2, 39: .4, 40: .7}, 1.9)
+json.dump(T, open(D + "/../../remo/src/data/escondidas_p1.json", "w"), ensure_ascii=False); print("END", T["END"]); [print(i, l["start"], l["end"], l["text"][:46]) for i, l in enumerate(T["lines"])]

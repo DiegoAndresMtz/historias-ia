@@ -1,0 +1,1 @@
+Voz: ElevenLabs, Fernando Martínez (dlGxemPxFMTY7iXagmOj), eleven_v4, 1 toma, 2.144 créditos (27-dic). Flujo ex73Afqtw1UCygE3pw08. 140 s; el reconocedor entendió 397 de 402 palabras (las demás son ortografía o una sílaba repetida).
