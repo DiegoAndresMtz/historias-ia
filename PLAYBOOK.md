@@ -1,4 +1,22 @@
-# 🎨 ESTILO OFICIAL DE LAS HISTORIAS «¿QUÉ PASARÍA SI…?» (Diego 26-dic 19:32, con video de referencia: «esas animaciones se ven rígidas. Que sea este estilo»)
+# ⭐ FORMA DE TRABAJO Y ESTILO DEFINITIVO (Diego, 26-dic 7:56 p. m.) — MANDA SOBRE TODO LO DE ABAJO
+«No vamos a volver a cambiar de estilo visual cada dos días.» «El primer filtro será siempre el guion.» Sin Higgsfield ni generadores de video de pago.
+
+**Flujo (en este orden, nunca al revés):** 1) tres ideas distintas → 2) guion completo de la elegida, APROBADO por Diego → 3) storyboard → 4) animación → 5) publicación → 6) análisis con números reales.
+No se programa, modela ni anima nada antes de que Diego apruebe el guion. La tarea diaria de 3 videos quedó en pausa el 26-dic.
+Historias de «¿qué pasaría si…?», 40–60 s (la historia manda), español neutro, sin Colombia, final potente, sin «¿qué opinas?».
+
+**Estilo visual:** 3D estilizado de CABEZAS REDONDAS: cabezas grandes, ojos expresivos, cuerpos blandos, luz de cine, desenfoque, escenarios llenos. Nada de bloques, nada plano, nadie rígido.
+Motor: `remo/src/redondos/` (three.js dentro de Remotion) + escenarios con luz real horneada en Blender.
+- `engine/blender/sets_redondos.py <set|todos> 200` arma los escenarios (depto, bano, pasillo, parque, oficina, cocina) y deja la luz en `remo/public/sets3d/` (no va al repo: se regenera, unos 25 min).
+  Para un escenario nuevo: copia una función, usa `caja/torno/cojin/esf/planta…`, declara las luces por capa (dos por escenario, ej. día y noche) y agrégalo a `SETS`.
+- `personaje.ts`: clase `Personaje` + `REPARTO` (piel, pelo, ropa, lentes, bigote…). Cada historia lleva personajes nuevos: agrega un `Look`. Las caras están en `CARAS` y se mezclan con `caras(t, [[t, 'nombre'], …])`.
+- `boton_olvido.ts` es el ejemplo completo: cada `toma(...)` va pegada a una frase de la voz (`L('s05')`, `pal('s03','presiona')`), así que si cambia la voz se mueve todo solo.
+- `cosas.ts`: botón, billetes, celular, fotos, ciudad. `motor.ts`: cámara, luces, desenfoque, brillo, color.
+- Sonido: `python3 stories/<slug>/sonido.py` (ambiente por lugar + efectos en cada acción + música propia con instrumentos sampleados; baja con la voz).
+- Pasos: `tts.py` → copiar `timeline.json` a `remo/src/data/<slug>_p1.json` → `sonido.py` → mirar cuadros con `npx remotion still … --gl=swangle` → `bash engine/remo_render_tramos.sh <slug> 1 videos/<fecha>/<slug>.mp4` (≈1,3 s por cuadro, retoma si se corta).
+- Subtítulos a la altura y = 1470 de 1920: no pongas nada importante ahí.
+
+# (ANTERIOR, YA NO SE USA) 🎨 ESTILO DE LAS HISTORIAS «¿QUÉ PASARÍA SI…?» (Diego 26-dic 19:32, con video de referencia: «esas animaciones se ven rígidas. Que sea este estilo»)
 Caricatura plana de CABEZAS REDONDAS (contorno grueso, cara de líneas simples, media cara en sombra), fondos PINTADOS con mucha luz (rayos, bokeh,
 polvo en el aire, gradación de color y viñeta), BRILLOS de energía (auras, chispas, ondas de impacto, ojos que brillan) y CÁMARA que se mueve suave
 (acercamientos lentos, primeros planos, golpes de zoom en los impactos). El movimiento lo hacen la cámara y los efectos, no tanto los cuerpos.

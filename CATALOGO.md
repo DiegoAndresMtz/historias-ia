@@ -219,3 +219,6 @@ la misma CARA protagonista, el mismo TIPO DE SUSTO ni la misma PALETA/escenario 
   Primer video TODO en 3D a pantalla completa (engine/blender/apophis.py, Tierra con textura real, --paso2 + engine/blender/intercalar.py: ~55 min de render).
 - 27-dic 4:00 p. m. (extra): mas_fuerte «¿Y si cada día fueras 10 % más fuerte?» — QUÉ PASARÍA SI en 3D (Blender) con tú, entrenador, rival, campeón, árbitro y público;
   giro: te dejas pegar y al campeón se le rompe la mano. Versión final en el estilo de cabezas redondas con luces y brillos (la 2D simple y la 3D de bloques no le gustaron).
+- 26-dic (noche): Diego fijó el estilo definitivo (3D de cabezas redondas) y el flujo guion → aprobación → storyboard → animación. Cola vieja (9 videos) pasada a borradores y tarea diaria en pausa.
+  Primer video: **boton_olvido** «El botón del olvido» (58 s): un millón por cada persona que te olvida; giro: él ya había sido el olvidado por el botón de su esposa. Pista: dos cepillos de dientes.
+  Aprobados y pendientes: **perro_habla** (tu perro habla 24 horas) y **hormigas_huyen** (el día que se fueron las hormigas) → `stories/pendientes.md`.

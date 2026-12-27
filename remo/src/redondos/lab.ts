@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import {Motor, cargarSet} from './motor';
+import {CARAS, Personaje, REPARTO} from './personaje';
+const c = document.getElementById('c') as HTMLCanvasElement; const M = new Motor(c, 1080, 1920); const P: Record<string, Personaje> = {};
+(window as any).listo = false;
+(window as any).fila = (ks: string[], cara: string, yaw = 0, z = 3.4, y = .95) => { M.escena.background = new THREE.Color('#5b7f86'); Object.values(P).forEach(p => (p.g.visible = false)); ks.forEach((k, i) => { P[k] = P[k] || new Personaje(REPARTO[k]); P[k].g.visible = true; M.escena.add(P[k].g); P[k].poner({pos: [(i - (ks.length - 1) / 2) * .78, 0, 0], rot: yaw, cara: (CARAS as any)[cara], ojos: [0, 0], parp: 0}, 1); });
+  M.luz({key: [-1.6, 2.6, 2.6], col: '#ffe2c4', int: 42, rim: [[1.8, 2.2, -1.8], '#9fc4ff', 40], amb: ['#dfe9ff', '#8a7f86', 1.1], env: .4}, [0, .9, 0]); M.camara([0, y + .1, z], [0, y, 0], 30, null, .6); M.dibujar({t: 1}); return c.toDataURL('image/jpeg', .92); };
+(window as any).listo = true;
+const SETS: any = {};
+(window as any).set = async (n: string, w: [number, number], cam: any, mira: any, fov: number, foco: number | null, o: any = {}) => { M.escena.background = new THREE.Color(o.bg || '#0a1022'); Object.values(P).forEach(p => (p.g.visible = false)); if (!SETS[n]) SETS[n] = await cargarSet(n, f => '/' + f); M.poner(SETS[n], w); for (const k in SETS[n].partes) SETS[n].partes[k].visible = !(o.quitar || []).includes(k);
+  M.entorno(n + w.join(), o.env || [0, 1, 0]); (o.ps || []).forEach((q: any) => { P[q.k] = P[q.k] || new Personaje(REPARTO[q.k]); P[q.k].g.visible = true; M.escena.add(P[q.k].g); P[q.k].poner({...q.p, cara: (CARAS as any)[q.c || 'neutro'], parp: 0}, 1); });
+  M.luz(o.luz || {key: [-1.6, 2.4, 2.2], col: '#ffd9b0', int: 26, rim: [[1.6, 2.2, -1.6], '#8fb4ff', 22], amb: ['#ffe9d0', '#6a5a5a', .25], env: 1}, [0, 1, 0]); M.camara(cam, mira, fov, foco, o.ap ?? 1); M.dibujar({t: 1, exp: o.exp || 1}); return c.toDataURL('image/jpeg', .92); };

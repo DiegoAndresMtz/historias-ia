@@ -8,6 +8,7 @@ import {Dbg3D} from './three/Dbg3D';
 import {Line3D} from './three/Line3D';
 import {AnimSheet} from './three/AnimSheet';
 import {Lab3D} from './three/Lab3D';
+import {BOTON_OLVIDO_FIN, BotonOlvido} from './stories/boton_olvido';
 // Una composición por historia y parte: <historia con guiones>-p<N>  (ej. zombi-super-p1).
 // Las escenas son funciones: no se pasan como props (Remotion las serializa), se buscan en STORIES.
 const LIST = Object.entries(STORIES).flatMap(([id, parts]) => Object.entries(parts).map(([n, m]) => {
@@ -18,6 +19,8 @@ const LIST = Object.entries(STORIES).flatMap(([id, parts]) => Object.entries(par
 }));
 export const Root: React.FC = () => (<>
   {LIST.map(x => <React.Fragment key={x.id}><Composition id={x.id} component={x.C} width={1080} height={1920} fps={30} durationInFrames={x.frames} /></React.Fragment>)}
+  {/* Historias 3D de cabezas redondas (estilo definitivo) */}
+  <Composition id="boton-olvido-p1" component={BotonOlvido} width={1080} height={1920} fps={30} durationInFrames={Math.ceil(BOTON_OLVIDO_FIN * 30)} />
   <Composition id="Test3D" component={Test3D} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="Dbg3D" component={Dbg3D} width={1080} height={1920} fps={30} durationInFrames={1} />
   <Composition id="AnimSheet" component={AnimSheet as any} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{clips: [], at: 1}} />
