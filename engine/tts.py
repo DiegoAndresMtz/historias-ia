@@ -38,6 +38,7 @@ VOICES = {
     "E": (0.9 * V("em_alex") + 0.1 * V("am_michael"), 1.0, 1.06),    # Nico en una nota de voz (micrófono de celular, afuera, con viento)
     "F": (0.9 * V("em_alex") + 0.1 * V("am_michael"), 0.8, 1.0),     # Nico en la última nota: pegado al micrófono, despacio
     "U": (V("em_santa"), 0.98, 0.95),                                 # don Aurelio, el mayordomo (voz normal, agitada)
+    "CO": (0.8 * V("em_santa") + 0.2 * V("em_alex"), 0.88, 0.90),    # D. B. Cooper: grave, tranquilo, sin apuro
 }
 # efectos extra por voz: L = sollozo tembloroso + eco de río + una segunda voz fantasma una octava abajo
 EXTRA = {"L": ("asplit[a][b];[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=1800,volume=0.55[g];[a][g]amix=inputs=2:normalize=0,"
@@ -105,7 +106,7 @@ for sc, v, text, pause in LINES:
         r = np.sqrt(np.mean(a[np.abs(a) > 0.02] ** 2)) + 1e-9; a = a * ((G.NIVELAR.get(v, 0.16) if isinstance(G.NIVELAR, dict) else 0.16) / r); a = np.where(np.abs(a) > 0.7, np.sign(a) * (0.7 + 0.25 * np.tanh((np.abs(a) - 0.7) / 0.25)), a)
     dd = len(a) / SR; spk = dd - 0.12
     words = text.split()
-    w = [len(re.sub(r"[^\wáéíóúñü]", "", x, flags=re.I)) + 1.5 + (4 if re.search(r"[.?:]$", x) else (2.5 if re.search(r"[,;]$", x) else 0)) + (3 if x.endswith("...") else 0) for x in words]
+    w = [len(re.sub(r"[^\wáéíóúñü]", "", say(x), flags=re.I)) + 1.5 + (4 if re.search(r"[.?:]$", x) else (2.5 if re.search(r"[,;]$", x) else 0)) + (3 if x.endswith("...") else 0) for x in words]
     tot = sum(w); acc = t; wt = []
     for x, ww in zip(words, w):
         du = spk * ww / tot; wt.append([x, round(acc, 3), round(acc + du, 3)]); acc += du
