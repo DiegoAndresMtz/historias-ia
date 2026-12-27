@@ -10,6 +10,10 @@ M="${KOKORO_DIR:-/home/claude/models}"; mkdir -p "$M"
 R=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -s "$M/kokoro.onnx" ] || curl -sL -o "$M/kokoro.onnx" "$R/kokoro-v1.0.onnx"
 [ -s "$M/voices.bin" ]  || curl -sL -o "$M/voices.bin"  "$R/voices-v1.0.bin"
+# Voz del canal (la «3» que escogió Diego): Supertonic 3 + reconocedor Whisper para comprobar cada frase (engine/voces.py)
+S=https://github.com/k2-fsa/sherpa-onnx/releases/download
+[ -d "$M/voces/supertonic3" ] || (mkdir -p "$M/voces" && curl -sL $S/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C "$M/voces" && mv "$M/voces/sherpa-onnx-supertonic-3-tts-int8-2026-05-11" "$M/voces/supertonic3")
+[ -d "$M/asr/sherpa-onnx-whisper-small" ] || (mkdir -p "$M/asr" && curl -sL $S/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C "$M/asr")
 # Fuentes (Montserrat para textos, Crimson Text para letra a mano)
 if ! fc-list | grep -qi montserrat; then
   F=/usr/local/share/fonts/hv; mkdir -p $F; G=https://raw.githubusercontent.com/google/fonts/main/ofl

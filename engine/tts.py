@@ -97,9 +97,11 @@ for sc, v, text, pause in LINES:
     st, sp, pitch = VOICES[v]
     if len(text) < 32 and not text.startswith("¿"): sp *= 0.9      # frases cortas = más dramáticas
     sp *= getattr(G, "VEL", 1.0)                                    # VEL en el guion: todo el narrador un poco más rápido (para quedar en 20–35 s)
-    a, sr0 = k.create(say(text), voice=st, speed=sp, lang="es-419")
+    NA = getattr(G, "NARRADOR", None) if v == "N" else None         # voz escogida por Diego (engine/voces.py)
+    if NA: import voces; a, sr0 = voces.decir(NA, say(text), getattr(G, "VEL", 1.0), getattr(G, "CIFRAS", {}))
+    else: a, sr0 = k.create(say(text), voice=st, speed=sp, lang="es-419")
     sf.write(f"/tmp/_l_{os.getpid()}.wav", a, sr0)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"/tmp/_l_{os.getpid()}.wav", "-af", chain(pitch) + ("," + EXTRA[v] if v in EXTRA else ""), "-ar", str(SR), "-ac", "1", f"/tmp/_l2_{os.getpid()}.wav"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"/tmp/_l_{os.getpid()}.wav", "-af", voces.cadena(NA) if NA else chain(pitch) + ("," + EXTRA[v] if v in EXTRA else ""), "-ar", str(SR), "-ac", "1", f"/tmp/_l2_{os.getpid()}.wav"], check=True)
     a, _ = sf.read(f"/tmp/_l2_{os.getpid()}.wav")
     idx = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, idx[0] - 400):idx[-1] + 5000]
     if getattr(G, "NIVELAR", False):      # todas las líneas al mismo volumen (voces con filtro de parlante salían muy bajitas)
@@ -110,6 +112,22 @@ for sc, v, text, pause in LINES:
     tot = sum(w); acc = t; wt = []
     for x, ww in zip(words, w):
         du = spk * ww / tot; wt.append([x, round(acc, 3), round(acc + du, 3)]); acc += du
+    if NA:                                                          # las comas y los puntos se pegan al silencio real de la voz
+        h = int(SR * .01); e = np.array([np.sqrt(np.mean(a[i:i + h] ** 2)) for i in range(0, len(a) - h, h)]); q = e < max(.012, np.percentile(e, 90) * .10); S_ = []; i = 0
+        while i < len(q):
+            j = i
+            while j < len(q) and q[j]: j += 1
+            if j - i >= 6 and i > 5 and j < len(q) - 12: S_.append((t + i * .01, t + j * .01))
+            i = max(j, i + 1)
+        fin_ = t + (len(q) - next((n_ for n_, z in enumerate(q[::-1]) if not z), 0)) * .01; an = [(0, t, t)]
+        for i_, x in enumerate(words[:-1]):
+            if re.search(r"[.,;:?!]$", x) and S_:
+                c_ = min(S_, key=lambda z: abs(z[0] - wt[i_][2])); 
+                if abs(c_[0] - wt[i_][2]) < .55 and c_[0] > an[-1][2]: an.append((i_ + 1, c_[0], c_[1]))
+        an.append((len(words), fin_, fin_))
+        for (i0, _, b0), (i1, a1, _) in zip(an, an[1:]):
+            W_ = [w[z] - (2.5 if re.search(r"[.,;:?!]$", words[z]) else 0) for z in range(i0, i1)]; W_ = [max(1.5, z) for z in W_]; acc = b0
+            for z, ww in zip(range(i0, i1), W_): du = (a1 - b0) * ww / sum(W_); wt[z] = [words[z], round(acc, 3), round(acc + du, 3)]; acc += du
     TL.append({"scene": sc, "voice": v, "start": round(t, 3), "end": round(t + dd, 3), "words": wt, "text": text})
     segs.append((t, a)); t += dd + pause
 END = round(t + 0.3, 2)

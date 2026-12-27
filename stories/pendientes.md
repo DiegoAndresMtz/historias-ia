@@ -18,6 +18,38 @@ Habían peleado contra su propio escudo.
 Y el escudo ganó.
 Fuentes: nationalgeographic.com (Emu War), australiangeographic.com.au, mentalfloss.com (986 aves / 9.860 balas según Meredith), pmc.gov.au (escudo de 1908). No dibujar el escudo oficial: hacer uno propio con emú y canguro.
 
+## carpa_dyatlov · La carpa cortada desde adentro (≈65 s) — SUSPENSO (aprobado 27-dic 1:43 a. m.)
+Nueve montañistas cortaron su carpa desde adentro y huyeron casi descalzos por la nieve.
+Rusia, 1959. Veinticinco grados bajo cero.
+Los rescatistas encuentran la carpa. Vacía. Las botas siguen adentro.
+Afuera, unas huellas bajan hacia el bosque. Unos iban en medias. Otro, con un solo zapato.
+Son nueve rastros. Ni uno más.
+Ninguno volvió.
+Algunos tenían golpes como de un choque de autos. Por fuera, casi nada.
+La investigación culpó a «una fuerza natural». Y cerró el caso.
+Se habló de armas secretas. De extraterrestres. Del yeti.
+Más de sesenta años después, un científico toma el código que movía la nieve de Frozen y lo prueba en esa montaña.
+Y aparece: una placa de nieve del tamaño de una camioneta, que se suelta de noche sobre la carpa.
+No huían de alguien. Huían de la montaña.
+Es la mejor explicación que existe. Pero no quedó nadie para confirmarla.
+Fuentes: nationalgeographic.com (Dyatlov), en.wikipedia.org/wiki/Dyatlov_Pass_incident. No mostrar cuerpos ni personajes de la película.
+
+## platillo_roswell · El día que anunciaron un platillo volador (≈55 s) — TEORÍAS DE CONSPIRACIÓN (aprobado 27-dic 1:43 a. m.)
+En 1947, el ejército de Estados Unidos anunció que tenía un platillo volador. Y enseguida lo negó.
+Un ranchero de Nuevo México había encontrado restos raros: tiras de caucho, papel metálico, papel grueso.
+Se los lleva al sheriff. El sheriff, a la base de Roswell.
+Y la base da la noticia: «Tenemos un disco volador».
+Llaman de todo el mundo.
+Poco después, otra versión: era un globo del clima. Foto, y caso cerrado.
+Unos treinta años más tarde, un militar que estuvo ahí lo suelta: lo del globo era un cuento.
+Y nacen los hangares secretos, las autopsias, los cuerpos escondidos.
+En 1994, la Fuerza Aérea lo admite: aquella versión era falsa.
+Sí era un globo. Pero no del clima.
+Llevaba micrófonos para escuchar las bombas nucleares de la Unión Soviética.
+No escondían visitantes de otro planeta.
+Escondían que estaban espiando a los de este.
+Fuentes: history.com (Roswell), nsa.gov (informe de 1994), en.wikipedia.org/wiki/Roswell_incident.
+
 # En pausa (inventadas; Diego pidió temas famosos el 26-dic 10:24 p. m.). Ya tenían guion aprobado.
 
 ## perro_habla · Tu perro habla por 24 horas (≈55 s)
