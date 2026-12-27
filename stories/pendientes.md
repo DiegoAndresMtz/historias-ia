@@ -82,7 +82,7 @@ Nina sintió algo en la mano. Era una hormiga. Traía un grano de azúcar.
 
 # Formato nuevo (27-dic-2026, 2:58 a. m.): «Una vez al año…» y «¿Qué pasaría si…?»
 Diego mandó un video de referencia (títeres 2D de cabeza blanca, contorno grueso, luz dramática, primera persona, 3 min 22 s) y pidió ese estilo, historias desarrolladas con énfasis en los detalles y la voz «Fernando Martínez» de ElevenLabs (la genera él y manda el audio).
-Personajes propios: no se copian los del video de referencia. Muestras: engine/estilo2d/cuadros.py. PENDIENTES DE SU APROBACIÓN, no animar todavía. El video del baile de 1518 (3D) queda en pausa: falta el render final.
+Personajes propios: no se copian los del video de referencia. Muestras: engine/estilo2d/cuadros.py. (A las 3:05 a. m. pidió «algo más interesante»: estas dos quedan en espera.) El video del baile de 1518 (3D) queda en pausa: falta el render final.
 
 ## «La cena» — Una vez al año…
 En este pueblo, una vez al año, los muertos vuelven a cenar a su casa.
@@ -185,3 +185,156 @@ La que está a tu lado se acerca a tu oído y te dice: «Tranquilo. Al principio
 Y deja de llover.
 
 Así que la próxima vez que llueva, mira bien los lugares donde el agua no llega al suelo.
+
+# Tres guiones completos del formato nuevo (27-dic, pidió «hazlos todos» a las 3:08 a. m.). PENDIENTES DE APROBAR EL TEXTO COMPLETO, no animar todavía.
+
+## «Nadie se mueve» — ¿Qué pasaría si…?
+¿Qué pasaría si todo el mundo se quedara congelado y solo tú pudieras moverte?
+El primer día robarías un banco.
+El tercero descubrirías que alguien está fingiendo.
+
+Es lunes. Sales de tu casa y no se oye nada.
+Tu vecino está en la puerta, con la mano levantada, como si te saludara. No pestañea.
+Le hablas. Le gritas. Le quitas el café de la mano.
+Nada.
+En la avenida hay cientos de personas, y ninguna se mueve.
+Buscas tu teléfono para grabarlo, pero se quedó sin batería durante la noche.
+
+Así que el primer día haces lo que haría cualquiera.
+Comes gratis en el restaurante más caro. Manejas un auto que no es tuyo. Entras al banco y sales con dos bolsas llenas de billetes.
+Rompes una vitrina solo para oír algo. Y gritas tu nombre en medio de la calle.
+Es el mejor día de tu vida.
+
+El segundo día empiezas a notar cosas.
+Si el tiempo se detuvo, ¿por qué los relojes siguen andando?
+¿Por qué ya se enfrió el café de tu vecino?
+En la plaza hay un hombre de traje. Está quieto como una estatua, pero le baja una gota de sudor por la frente.
+Al lado, una mujer abraza a su hijo. Le está tapando la boca.
+Y ayer, en esa plaza, contaste veinte personas. Hoy hay doce.
+Te acercas a la cara del hombre. No respira.
+Te das la vuelta para irte. Y a tu espalda, alguien suelta el aire.
+
+Esa noche cierras con llave y riegas harina por todo el piso.
+Cuando despiertas, hay huellas.
+Entran por la ventana, le dan tres vueltas a tu cama y se van.
+No son huellas de persona.
+
+El tercer día, por fin, logras encender tu teléfono.
+Entra una alerta. La mandaron el lunes a las siete de la mañana, mientras dormías.
+Dice: «Si está cerca, no se mueva. Se lleva a los que se mueven».
+La lees dos veces.
+Nadie está congelado.
+Cuando esa cosa se aleja, la gente corre, come y se abraza. Cuando vuelve, se quedan quietos.
+Y entonces entiendes lo peor.
+En tres días, tú nunca viste a nadie moverse. Ni una sola vez.
+Porque esa cosa nunca estuvo lejos de ti.
+Te estaba siguiendo.
+Y no te llevó porque le servías. Cada vez que gritabas, cada vez que tocabas a alguien, ella esperaba a que se asustara.
+Por eso faltaban ocho personas en la plaza.
+
+Sales despacio a la calle. Tu vecino sigue ahí, con la mano levantada.
+No te estaba saludando.
+Te estaba pidiendo que te detuvieras.
+Y ahora, por primera vez, se mueven sus ojos.
+Después, los de la mujer. Después, los de toda la calle.
+No te miran a ti.
+Miran detrás de ti.
+
+## «Escondidas» — Una vez al año…
+En este pueblo, una vez al año, algo sube a la torre y cuenta hasta cien.
+Cuando termina, sale a buscarnos.
+Al último que encuentra le cumple un deseo.
+A los demás no los volvemos a ver.
+
+Nadie sabe qué es. Solo le hemos visto la máscara: blanca y sin boca.
+Las reglas son simples. No puedes salir del pueblo. No puedes esconderte con nadie. Y si te toca el hombro, se acabó.
+
+Parece un juego de niños. No lo es.
+Un hombre se enterró vivo en su jardín, con un tubo para respirar. La máscara caminó directo hacia él… y tapó el tubo con un dedo.
+Una mujer se metió en un ataúd, en pleno velorio. A las tres de la mañana, alguien golpeó la tapa. Tres veces, con mucha educación.
+Y el año pasado jugó mi hermano Daniel.
+Fue el más listo de todos. Se escondió en la misma torre, a un metro de esa cosa, mientras contaba.
+Dicen que fue el último. Pero nunca volvió a casa.
+
+Por eso este año jugué yo. Y ya sabía qué iba a pedir.
+
+A medianoche empezó la cuenta, y todo el pueblo salió corriendo.
+Yo también corría, hasta que oí algo raro.
+«Veintiocho. Veintinueve. Treinta y uno».
+Se había saltado el treinta.
+No tuve tiempo de pensarlo.
+
+Me escondí en el único lugar donde nadie se atreve a entrar: su casa.
+Adentro había una silla, una vela y una pared llena de nombres tallados. Eran los ganadores, uno por cada año.
+El último decía «Daniel».
+Me metí en el armario y cerré la puerta.
+Afuera, los gritos se fueron apagando. Uno por uno.
+Hasta que solo quedé yo.
+
+Entonces oí pasos.
+La máscara entró, acercó la silla y se sentó frente al armario.
+Sabía que yo estaba ahí. Y no abría.
+Se quedó mirando la puerta hasta que salió el sol.
+Después golpeó. Tres veces, con mucha educación.
+«Ganaste», me dijo. «Pide tu deseo».
+Yo le dije: «Quiero que mi hermano vuelva a casa».
+La máscara no se movió. Pero empezó a llorar.
+Se la quitó despacio.
+Era Daniel.
+
+Cuando éramos niños y jugábamos a las escondidas, él siempre se saltaba el treinta para hacerme reír.
+Me abrazó fuerte y me dijo al oído: «Perdóname. Alguien tiene que contar».
+
+Mi deseo se cumplió. Esa noche, Daniel durmió en su cama.
+Y en la pared, debajo de su nombre, ahora está el mío.
+
+Ya pasó un año. Estoy en la torre, y el pueblo entero espera a que empiece.
+Voy a contar hasta cien. Y me voy a saltar el treinta, para que mi hermano sepa que soy yo.
+Escóndete bien.
+Uno. Dos. Tres.
+
+## «El mercado de medianoche» — Una vez al año…
+Una vez al año, a medianoche, abre un mercado donde puedes comprar lo que quieras.
+Cualquier cosa. Pero ahí no aceptan dinero.
+
+Aparece en una calle que el resto del año no existe, y cierra antes de que salga el sol.
+Tú dices lo que quieres. El vendedor te dice cuánto cuesta. Y el precio siempre parece una ganga.
+
+Un hombre pidió un millón. Le cobraron un martes cualquiera.
+Se fue feliz. ¿Quién extraña un martes?
+Al llegar a casa no reconoció a la mujer que lo esperaba. Ese martes era el día en que la conoció.
+
+Una cantante pidió ser famosa. Le cobraron una sola canción.
+Hoy llena estadios. Pero ya no recuerda la que le cantaba su mamá para dormir.
+
+Un anciano pidió diez años más de vida. Le cobraron lo primero que saliera a recibirlo.
+Tenía un perro.
+
+Yo no quería dinero, ni fama, ni años.
+Mi hermana Elisa llevaba tres semanas sin despertar. Y los médicos ya no me miraban a los ojos.
+
+El vendedor puso una balanza sobre la mesa y abrió la boca para decirme el precio.
+Pero yo conocía las historias. Nunca hay que aceptar su precio. Así que le ofrecí el mío.
+«Te doy mi miedo».
+El vendedor sonrió por primera vez.
+«¿Todo?».
+«Todo».
+Destapó un frasco vacío. Sentí frío en la nuca. Y cuando lo cerró, algo adentro golpeaba el vidrio.
+
+Elisa despertó esa misma mañana.
+Y yo pensé que había hecho el mejor negocio del mundo.
+Dejé de temerle a la oscuridad. A las alturas. A lo que la gente dijera de mí.
+Hasta que una noche crucé la calle sin mirar. Un auto frenó a un dedo de mi cara. Y no sentí nada.
+Después empecé a ver a alguien parado al fondo del pasillo de mi casa.
+Cada noche, un paso más cerca.
+Y como no tenía miedo, no corrí.
+Ahí entendí para qué sirve. El miedo no te hace débil. El miedo te avisa.
+
+Al año siguiente volví al mercado para recuperarlo.
+El vendedor me mostró el estante. Donde estaba mi frasco solo quedaba una etiqueta: «Vendido».
+Le pregunté quién compraría el miedo de otra persona.
+Él se encogió de hombros y me dijo: «Alguien que quería sentir algo antes de dormir».
+
+Así que, si desde hace un rato sientes que hay alguien detrás de ti, escúchame bien.
+Ese miedo no es tuyo. Es mío.
+Y te está avisando.
