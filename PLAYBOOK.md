@@ -2,6 +2,8 @@
 «No vamos a volver a cambiar de estilo visual cada dos días.» «El primer filtro será siempre el guion.» Sin Higgsfield ni generadores de video de pago.
 
 **Identidad editorial (Diego, 26-dic 10:16 p. m.):** lee `IDENTIDAD_EDITORIAL.md` antes de proponer nada. Dos categorías con la misma exigencia: HISTORIAS DE SUSPENSO y DATOS CURIOSOS reales (con fuente, nunca demasiado conocidos).
+**TEORÍAS DE CONSPIRACIÓN (Diego, 26-dic 10:19 p. m.):** también entran al canal. Se cuentan como teoría, con personajes y giro, y el video deja claro qué está comprobado y qué no. Nada de salud, elecciones ni acusar a grupos o personas reales de hoy.
+Descartada por Diego: «La caja de mañana» (no volver a proponerla ni variantes).
 Antes de animar se presentan TRES propuestas, cada una con: título, gancho exacto, concepto, desarrollo, elemento diferenciador, giro, final, duración estimada y potencial de retención. La duración la decide la historia; no se recorta una buena historia para hacerla corta.
 
 **Flujo (en este orden, nunca al revés):** 1) tres propuestas distintas (formato de arriba) → 2) guion completo de la elegida, APROBADO por Diego → 3) storyboard → 4) animación → 5) publicación → 6) análisis con números reales.
