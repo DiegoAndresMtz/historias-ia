@@ -1,7 +1,8 @@
 # ⭐ FORMA DE TRABAJO Y ESTILO DEFINITIVO (Diego, 26-dic 7:56 p. m.) — MANDA SOBRE TODO LO DE ABAJO
 «No vamos a volver a cambiar de estilo visual cada dos días.» «El primer filtro será siempre el guion.» Sin Higgsfield ni generadores de video de pago.
 
-**Identidad editorial (Diego, 26-dic 10:16 p. m.):** lee `IDENTIDAD_EDITORIAL.md` antes de proponer nada. Misma exigencia para todas las secciones; los datos curiosos son reales, con fuente y nunca demasiado conocidos.
+**Identidad editorial (Diego, 26-dic 10:16 p. m.):** lee `IDENTIDAD_EDITORIAL.md` antes de proponer nada. Misma exigencia para todas las secciones; los datos curiosos son reales y con fuente.
+**TEMAS FAMOSOS (Diego, 26-dic 10:24 p. m.):** usar historias, datos y teorías FAMOSAS e interesantes (casos reales, misterios y leyendas conocidas), no tramas inventadas por Claude. Esto reemplaza la regla de «evitar datos demasiado conocidos» de IDENTIDAD_EDITORIAL.md. Lo nuevo es la forma de contarlo.
 **SON 3 SECCIONES SEPARADAS (Diego, 26-dic 10:22 p. m.: «no 3 en uno»):** 1) SUSPENSO, 2) DATOS INTERESANTES, 3) TEORÍAS DE CONSPIRACIÓN. Cada video pertenece a UNA sola sección y no mezcla las otras. Cada ronda de propuestas trae una de cada sección.
 **TEORÍAS DE CONSPIRACIÓN:** Se cuentan como teoría, con personajes y giro, y el video deja claro qué está comprobado y qué no. Nada de salud, elecciones ni acusar a grupos o personas reales de hoy.
 Descartada por Diego: «La caja de mañana» (no volver a proponerla ni variantes).
