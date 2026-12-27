@@ -1,8 +1,9 @@
 # ⭐ FORMA DE TRABAJO Y ESTILO DEFINITIVO (Diego, 26-dic 7:56 p. m.) — MANDA SOBRE TODO LO DE ABAJO
 «No vamos a volver a cambiar de estilo visual cada dos días.» «El primer filtro será siempre el guion.» Sin Higgsfield ni generadores de video de pago.
 
-**Identidad editorial (Diego, 26-dic 10:16 p. m.):** lee `IDENTIDAD_EDITORIAL.md` antes de proponer nada. Dos categorías con la misma exigencia: HISTORIAS DE SUSPENSO y DATOS CURIOSOS reales (con fuente, nunca demasiado conocidos).
-**TEORÍAS DE CONSPIRACIÓN (Diego, 26-dic 10:19 p. m.):** también entran al canal. Se cuentan como teoría, con personajes y giro, y el video deja claro qué está comprobado y qué no. Nada de salud, elecciones ni acusar a grupos o personas reales de hoy.
+**Identidad editorial (Diego, 26-dic 10:16 p. m.):** lee `IDENTIDAD_EDITORIAL.md` antes de proponer nada. Misma exigencia para todas las secciones; los datos curiosos son reales, con fuente y nunca demasiado conocidos.
+**SON 3 SECCIONES SEPARADAS (Diego, 26-dic 10:22 p. m.: «no 3 en uno»):** 1) SUSPENSO, 2) DATOS INTERESANTES, 3) TEORÍAS DE CONSPIRACIÓN. Cada video pertenece a UNA sola sección y no mezcla las otras. Cada ronda de propuestas trae una de cada sección.
+**TEORÍAS DE CONSPIRACIÓN:** Se cuentan como teoría, con personajes y giro, y el video deja claro qué está comprobado y qué no. Nada de salud, elecciones ni acusar a grupos o personas reales de hoy.
 Descartada por Diego: «La caja de mañana» (no volver a proponerla ni variantes).
 Antes de animar se presentan TRES propuestas, cada una con: título, gancho exacto, concepto, desarrollo, elemento diferenciador, giro, final, duración estimada y potencial de retención. La duración la decide la historia; no se recorta una buena historia para hacerla corta.
 
