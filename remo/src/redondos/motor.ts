@@ -1,6 +1,7 @@
 // Motor del estilo «cabezas redondas»: escenarios con luz horneada en Blender + personajes en vivo + cámara de cine (desenfoque, brillo, color).
 import * as THREE from 'three';
 import {V3, v} from './util';
+import {Oclusion} from './oclusion';
 
 const VS = `
 #include <common>
@@ -60,7 +61,7 @@ export class Set3D {
     this.nombre = nombre; this.capas = info.capas;
     this.mat = new THREE.ShaderMaterial({vertexShader: VS, fragmentShader: FS, vertexColors: true, lights: true, side: THREE.DoubleSide, uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, {uW: {value: new THREE.Vector2(1, 0)}, uWb: {value: new THREE.Vector2(1, 0)}, uOnda: {value: new THREE.Vector4(0, 0, 0, 1e9)}, uOndaP: {value: new THREE.Vector3(1, 1, 0)}, uKeyDir: {value: new THREE.Vector3(0, 1, 0)}, uKeyCol: {value: new THREE.Color(1, 1, 1)},
       uPt: {value: [0, 1, 2, 3].map(() => new THREE.Vector4())}, uPc: {value: [0, 1, 2, 3].map(() => new THREE.Vector3())}, uFaP: {value: [0, 1].map(() => new THREE.Vector4(0, 0, 0, 0))}, uFaD: {value: [0, 1].map(() => new THREE.Vector4(0, 0, 0, 0))}, uFaC: {value: [0, 1].map(() => new THREE.Vector3())}, uFog: {value: new THREE.Vector4(0, 0, 0, 0)}, uEmi: {value: 1}, uSombra: {value: 1}, uEnv: {value: null}, uSpec: {value: 1}, uTint: {value: new THREE.Vector3(1, 1, 1)}}])});
-    this.mat.uniforms.uEnv.value = vacio();
+    this.mat.uniforms.uEnv.value = vacio(); Oclusion.escenario(this.mat);
     for (const g of info.grupos) { const G = new THREE.BufferGeometry(); const f = (p: number[], k: number) => new THREE.BufferAttribute(new Float32Array(bin, p[0], p[1]), k);
       G.setAttribute('position', f(g.pos, 3)); G.setAttribute('normal', f(g.nor, 3)); G.setAttribute('uv', f(g.uv, 2)); G.setAttribute('color', f(g.col, 3)); G.setAttribute('mat', f(g.mat, 2));
       G.setAttribute('luzA', f(g.luz[this.capas[0]], 3)); G.setAttribute('luzB', f(g.luz[this.capas[1] || this.capas[0]], 3)); G.setIndex(new THREE.BufferAttribute(new Uint32Array(bin, g.idx[0], g.idx[1]), 1));
@@ -75,7 +76,7 @@ const QUAD_VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(positio
 export class Motor {
   r: THREE.WebGLRenderer; W: number; H: number; escena = new THREE.Scene(); cam: THREE.PerspectiveCamera; key: THREE.SpotLight; rim: THREE.SpotLight; relleno: THREE.PointLight; amb: THREE.HemisphereLight; rojo: THREE.PointLight[] = [];
   rt: THREE.WebGLRenderTarget; med: THREE.WebGLRenderTarget; med2: THREE.WebGLRenderTarget; bl: THREE.WebGLRenderTarget[] = []; q: THREE.Mesh; qs = new THREE.Scene(); qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); pm: THREE.PMREMGenerator;
-  mCoc: THREE.ShaderMaterial; mDof: THREE.ShaderMaterial; mBri: THREE.ShaderMaterial; mBlur: THREE.ShaderMaterial; mFin: THREE.ShaderMaterial; set: Set3D | null = null;
+  ocl: Oclusion; mCoc: THREE.ShaderMaterial; mDof: THREE.ShaderMaterial; mBri: THREE.ShaderMaterial; mBlur: THREE.ShaderMaterial; mFin: THREE.ShaderMaterial; set: Set3D | null = null;
   constructor(canvas: HTMLCanvasElement, W: number, H: number) {
     this.W = W; this.H = H; const r = (this.r = new THREE.WebGLRenderer({canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'})); r.setPixelRatio(1); r.setSize(W, H, false);
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -87,7 +88,7 @@ export class Motor {
     this.rt = new THREE.WebGLRenderTarget(W, H, {...hf, samples: 4, depthTexture: new THREE.DepthTexture(W, H, THREE.UnsignedIntType)});
     this.med = new THREE.WebGLRenderTarget(W / 2, H / 2, {...hf, depthBuffer: false}); this.med2 = new THREE.WebGLRenderTarget(W / 2, H / 2, {...hf, depthBuffer: false});
     for (let i = 0; i < 6; i++) { const k = [4, 4, 8, 8, 16, 16][i]; this.bl.push(new THREE.WebGLRenderTarget(Math.ceil(W / k), Math.ceil(H / k), {...hf, depthBuffer: false})); }
-    this.pm = new THREE.PMREMGenerator(r);
+    this.pm = new THREE.PMREMGenerator(r); this.ocl = new Oclusion(W, H);
     const M = (fs: string, u: any) => new THREE.ShaderMaterial({vertexShader: QUAD_VS, fragmentShader: fs, uniforms: u, depthTest: false, depthWrite: false});
     const DEP = `uniform sampler2D tD; uniform vec2 uNF; uniform vec3 uFoc; float lz(vec2 u){ float z=texture2D(tD,u).x*2.-1.; return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x)); }
       float coc(float d){ float s=(d-uFoc.x); float a=abs(s)-uFoc.z; return clamp(max(a,0.)*sign(s)/d*uFoc.y,-1.,1.); }`;
@@ -134,7 +135,7 @@ export class Motor {
   camara(pos: V3, mira: V3, fov: number, foco: number | null, apertura = 1, rueda = 0, prof = .16) { const c = this.cam; c.position.set(...pos); c.up.set(Math.sin(rueda), Math.cos(rueda), 0); c.lookAt(...mira); c.fov = fov; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     const f = foco ?? c.position.distanceTo(v(mira)); for (const m of [this.mCoc, this.mFin]) m.uniforms.uFoc.value.set(f, apertura * 1.6, prof); }
   dibujar(o: {t: number; exp?: number; vin?: number; bloom?: number; sat?: number; negro?: number; flash?: number; ab?: number; som?: V3; luz?: V3}) {
-    const r = this.r; r.setRenderTarget(this.rt); r.render(this.escena, this.cam); this.pasar(this.mCoc, this.med); this.pasar(this.mDof, this.med2);
+    const r = this.r; this.ocl.antes(this); r.setRenderTarget(this.rt); r.render(this.escena, this.cam); this.ocl.despues(); this.pasar(this.mCoc, this.med); this.pasar(this.mDof, this.med2);
     this.pasar(this.mBri, this.bl[0]); let src = this.bl[0]; for (let i = 0; i < 3; i++) { const a = this.bl[i * 2], b = this.bl[i * 2 + 1]; if (i) { this.mBlur.uniforms.tC.value = src.texture; this.mBlur.uniforms.uD.value.set(.5 / a.width, .5 / a.height); this.pasar(this.mBlur, a); }
       for (let k = 0; k < 2; k++) { this.mBlur.uniforms.tC.value = a.texture; this.mBlur.uniforms.uD.value.set(1.2 / a.width, 0); this.pasar(this.mBlur, b); this.mBlur.uniforms.tC.value = b.texture; this.mBlur.uniforms.uD.value.set(0, 1.2 / a.height); this.pasar(this.mBlur, a); } src = a; }
     const u = this.mFin.uniforms; u.uExp.value = o.exp ?? 1; u.uVin.value = o.vin ?? .45; u.uBl.value = o.bloom ?? .8; u.uSat.value = o.sat ?? 1.03; u.uT.value = (o.t * 7.13) % 1; u.uNegro.value = o.negro ?? 0; u.uFlash.value = o.flash ?? 0; u.uAb.value.x = o.ab ?? 0; u.uSom.value.set(...(o.som || [.96, .99, 1.06])); u.uLuz.value.set(...(o.luz || [1.012, 1, .985]));
