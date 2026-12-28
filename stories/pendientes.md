@@ -338,3 +338,11 @@ Le pregunté quién compraría el miedo de otra persona.
 Así que, si desde hace un rato sientes que hay alguien detrás de ti, escúchame bien.
 Ese miedo no es tuyo. Es mío.
 Y te está avisando.
+
+## Próximas historias (pedido de Diego, 28-dic-2026). NO empezar hasta que se acaben los videos en reserva
+- **Línea A · «En este pueblo pasa X»**: un suceso o regla rara del pueblo (referencia: una noche al año cada familia deja a alguien afuera).
+- **Línea B · «En este pueblo todos tienen poderes menos yo»**: contar cómo el que no tiene nada se vuelve villano.
+- Cero family friendly, con misterio, buenos cliffhangers y la estructura que ya llevábamos (Bloques 3D, partes, guion aprobado antes de animar).
+- Duración: cada parte de 2:50 a 3:00 (unas 430–450 palabras). En YouTube las partes van juntas en un solo video (más de 3 min = video normal, no Short).
+- Qué funciona en la referencia (2:26, narrada en tercera persona): la regla en la primera frase; el monstruo se ve antes de los 10 s; se prueba que la regla es real con casos concretos; cada vecino la enfrenta de una forma distinta (ancianos, ricos que pagan, los que amarran); un gesto cotidiano sembrado temprano (el papá revisa la cerradura tres veces, le dice «campeón») vuelve al final convertido en traición; corta justo antes de saber qué pasa.
+- Usar la fórmula, no la historia: nada de espantapájaros, sillas en el porche ni noche de sacrificio.
