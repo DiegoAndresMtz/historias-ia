@@ -44,3 +44,19 @@ export const MANO: Record<string, LookB> = {
   doc1: SIM({piel: '#e9b48f', pelo: '#c9c6c2', peinado: 'lado', ropa: 'saco', c1: '#f2f4f4', c2: '#4f9a98', c3: '#4f9a98', pant: '#4f9a98', zap: '#e8e8e8', nombre: 'DOC', esc: 1.05}), doc2: SIM({piel: '#8a5638', pelo: '#1c1512', peinado: 'mono', ropa: 'saco', c1: '#f2f4f4', c2: '#4f9a98', c3: '#4f9a98', pant: '#4f9a98', zap: '#e8e8e8', nombre: 'DOCT', pest: true}),
   g1: SIM({piel: '#8a5638', pelo: '#1c1512', peinado: 'rizos', c1: '#e0a02c', pest: true, nombre: 'g1'}), g2: SIM({piel: '#f1c7a8', peinado: 'calvo', pelo: '#c9c6c2', c1: '#7f93b8', nombre: 'gg2'}), g3: SIM({pelo: '#a8452c', peinado: 'largo', c1: '#5f9a6a', pest: true, nombre: 'ggg3'}), g4: SIM({piel: '#c98a5e', pelo: '#221a18', c1: '#c9483a', nombre: 'gggg4'}), g5: SIM({pelo: '#e4e0da', peinado: 'mono', c1: '#b7a2c4', pest: true, nombre: 'ggggg5'}), g6: SIM({piel: '#a86f4c', pelo: '#e8b53a', peinado: 'revuelto', c1: '#2f6fae', nombre: 'gggggg6'}),
 };
+// «Necesito que me creas»: Iván (rico, sin nada y de niño), Samuel (vivo y de vuelta), las dos mamás y la gente
+const IVAN = {piel: '#f0c8a6', pelo: '#a8652e', peinado: 'atras', nombre: 'IVAN'} as const, SAMU = {pelo: '#1d191d', peinado: 'revuelto', ropa: 'hoodie', nombre: 'SAMU'} as const;
+export const CREE: Record<string, LookB> = {
+  ivan: SIM({...IVAN, ropa: 'saco', c1: '#8a2433', c2: '#f1e6d2', c3: '#e0a83a', pant: '#2a2230', zap: '#17131a'}),
+  ivanP: SIM({...IVAN, ropa: 'hoodie', c1: '#6f7a86', c2: '#dcd8ce', c3: '#dcd8ce', pant: '#3a4252', zap: '#dcd8ce', ojera: '#7a5a78'}),
+  ivanN: SIM({...IVAN, peinado: 'lado', ropa: 'hoodie', c1: '#c9483a', c2: '#f4ead8', c3: '#f4ead8', pant: '#3a4a66', zap: '#f4ead8', nombre: 'IVA', esc: .66, cabeza: 1.22}),
+  samuel: SIM({...SAMU, piel: '#c98f68', c1: '#5f8a4a', c2: '#efe4d2', c3: '#efe4d2', pant: '#3f4c5e', zap: '#efe4d2'}),
+  samuelM: SIM({...SAMU, piel: '#b3a7a6', c1: '#5a6a58', c2: '#c9c6c0', c3: '#c9c6c0', pant: '#363e4a', zap: '#b9b6b0', ojera: '#3f2f55'}),
+  insp: SIM({piel: '#f1cdb0', pelo: '#a8402a', peinado: 'largo', ropa: 'abrigo', c1: '#c2a270', c2: '#3a4456', c3: '#3a4456', pant: '#2c3140', zap: '#1a1c24', nombre: 'INSP', pest: true, cejas: 1.1, esc: 1.02}),
+  mamaI: SIM({piel: '#f0c8a6', pelo: '#b98a4e', peinado: 'mono', ropa: 'vestido', c1: '#3f8580', c2: '#f4ead8', c3: '#f4ead8', pant: '#e9d2bc', zap: '#7a4a2f', nombre: 'MAIV', pest: true}),
+  mamaIv: SIM({piel: '#eec4a4', pelo: '#c9bfb2', peinado: 'mono', ropa: 'vestido', c1: '#3f8580', c2: '#f4ead8', c3: '#f4ead8', pant: '#e9d2bc', zap: '#7a4a2f', nombre: 'MAIV', pest: true, esc: .97}),
+  mamaS: SIM({piel: '#c98f68', pelo: '#57504e', peinado: 'largo', ropa: 'vestido', c1: '#2a2733', c2: '#6a5f78', c3: '#6a5f78', pant: '#2a2733', zap: '#17161c', nombre: 'MASA', pest: true, esc: .97, ojera: '#6a4a5a'}),
+  maestra: SIM({piel: '#8a5638', pelo: '#1f1716', peinado: 'mono', ropa: 'civil', c1: '#d99a2e', c2: '#fff1dc', c3: '#fff1dc', pant: '#4a3f5a', zap: '#2a2230', nombre: 'MAES', pest: true}),
+  poli: SIM({piel: '#b87a54', pelo: '#1d1a1e', peinado: 'lado', ropa: 'guardia', c1: '#33568a', c2: '#1f2a40', c3: '#e0a83a', pant: '#26324d', zap: '#15161b', nombre: '', cejas: 1.3, esc: 1.05}),
+  senor: MANO.senor, tipo: MANO.tipo, vecina: MANO.vecina, vecino: MANO.vecino, g1: MANO.g1, g2: MANO.g2, g3: MANO.g3, g4: MANO.g4, g5: MANO.g5, g6: MANO.g6,
+};
