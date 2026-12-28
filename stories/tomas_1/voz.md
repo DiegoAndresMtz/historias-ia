@@ -1,0 +1,2 @@
+Voces: ElevenLabs (plan Starter, licencia comercial), eleven_v4, flujo NFeTtzD1F81omFO6UN6F. Las une `python3 engine/montar_voces.py stories/<parte>` según `guion.txt` y `pausas.json`; las tomas largas llegan sin tiempos por palabra y se alinean con `engine/alinear.py`.
+YO y TOMÁS = Fernando Martínez (dlGxemPxFMTY7iXagmOj) en la misma toma · ELENA = Valentina (xzWD1ftyNVsuUMY2ll3j) · MAMÁ = Graciela (Tc7dePDnjW90vlgpLnhZ) · NIÑO = Piku (EeQEodFZVtBkjtgK3HBc). Audios en `stories/tomas_audio/build` (no van al repo).

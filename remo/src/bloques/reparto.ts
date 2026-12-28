@@ -84,7 +84,7 @@ export const TOMA: Record<string, LookB> = {
 };
 // «Yo lo hago volar»: Leo (adulto, muchacho y niño), Ruina, Darío (de civil, muchacho y Cometa), la niña de la torre y la estatua
 const LEO_ = {piel: '#dca57e', pelo: '#4a2c20', peinado: 'rizos', nombre: 'LEO', brillo: '#35c4ff'} as const, DAR_ = {piel: '#f2cba8', pelo: '#e0a83e', peinado: 'lado', nombre: 'DARI', cejas: 1.15} as const;
-const COM_: Partial<LookB> = {ropa: 'heroe', emblema: 'cometa', c1: '#f4f0e6', c2: '#2f5fd0', c3: '#ffb928', pant: '#f4f0e6', zap: '#ffb928', guante: '#2f5fd0', capa: ['#ffb928', '#ff7a2a']};
+const COM_: Partial<LookB> = {ropa: 'heroe', emblema: 'cometa', c1: '#e9e4d8', c2: '#2f5fd0', c3: '#ffb928', pant: '#e9e4d8', zap: '#ffb928', guante: '#2f5fd0', capa: ['#ffb928', '#ff7a2a']};
 const RUI_: Partial<LookB> = {ropa: 'heroe', emblema: 'grieta', c1: '#3b3644', c2: '#25212e', c3: '#b3303a', pant: '#25212e', zap: '#17141d', guante: '#17141d', capa: ['#2c2636', '#7a2330']};
 export const COME: Record<string, LookB> = {
   leo: SIM({...LEO_, ropa: 'hoodie', c1: '#2f8078', c2: '#f0e6d0', c3: '#f0e6d0', pant: '#3a4252', zap: '#f0e6d0', esc: .98}),

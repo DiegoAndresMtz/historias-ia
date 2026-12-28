@@ -1,0 +1,2 @@
+Voces: ElevenLabs (plan Starter, licencia comercial), eleven_v4, flujo NFeTtzD1F81omFO6UN6F. Las une `python3 engine/montar_voces.py stories/<parte>` según `guion.txt` y `pausas.json`; las tomas largas llegan sin tiempos por palabra y se alinean con `engine/alinear.py`.
+YO e IVÁN = Fernando Martínez (dlGxemPxFMTY7iXagmOj) en la misma toma · SAMUEL = Rodriguez-Calm (z6vu4JkXfzngnDkZNXOu). Audios en `stories/creeme_audio/build` (no van al repo).
