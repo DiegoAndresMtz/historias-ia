@@ -347,3 +347,7 @@ Y te está avisando.
 - Qué funciona en la referencia (2:26, narrada en tercera persona): la regla en la primera frase; el monstruo se ve antes de los 10 s; se prueba que la regla es real con casos concretos; cada vecino la enfrenta de una forma distinta (ancianos, ricos que pagan, los que amarran); un gesto cotidiano sembrado temprano (el papá revisa la cerradura tres veces, le dice «campeón») vuelve al final convertido en traición; corta justo antes de saber qué pasa.
 - **Animación: la nuestra, sin cambios** (Bloques 3D de ESTILOS.md, como creeme/tomas/cometa). Diego aclaró (28-dic) que el video de referencia es solo para guion e ideas: no copiar su look, personajes ni escenarios.
 - Usar la fórmula, no la historia: nada de espantapájaros, sillas en el porche ni noche de sacrificio.
+
+### Estado (29-dic, 18:00): guiones enviados, FALTA APROBACIÓN DE DIEGO
+- `stories/propuestas_pueblo/413_1..3.txt` («Siempre somos 413») y `poderes_1..3.txt` («Todos tienen poderes menos yo»). Documento para él: https://claude.ai/artifact/16kJLS8VXEAKX37b4ynPjm
+- Si aprueba, tomar el texto del documento (puede haberlo editado), no de estos .txt. Nada de voz ni animación antes.
