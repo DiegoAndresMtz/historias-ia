@@ -23,3 +23,12 @@ Una parte por día, 7:00 p. m. Bogotá, las 3 redes, etiqueta de contenido con I
 **cometa 1** El héroe más querido del mundo no vuela. Yo lo hago volar. Y también soy su villano. Parte 1 de 3. ¿Héroe o villano? 👇 #historias #superheroes #villano #animacion3d #historiasvarias
 **cometa 2** Hoy me va a matar en directo. Lo que no entiendo es cómo piensa bajar después. Parte 2 de 3. ¿Cerrarías los ojos? 👇 #historias #superheroes #villano #animacion3d #historiasvarias
 **cometa 3** Lo solté a trescientos metros y no se cayó. Final. ¿Se lo merecía? 👇 #historias #superheroes #plottwist #animacion3d #historiasvarias
+
+## Estado (28-dic, 21:25)
+- Diego aprobó el plan: TikTok e Instagram una parte diaria (2 al 10-ene, 7 p. m.); YouTube cada serie completa en un solo video (4, 7 y 10-ene, 7 p. m.). Pidió quitar la etiqueta de IA y videos más largos en YouTube.
+- Etiqueta: en YouTube quitada (la animación no realista no la exige). Instagram (ayuda oficial) la exige en reels narrados con voz de IA realista y TikTok en audio realista hecho con IA: TikTok e Instagram quedan sin programar hasta que Diego decida. Hay 4 borradores en Buffer (creeme 1 TikTok/IG, creeme 2 TikTok, creeme 3 IG) con la etiqueta puesta.
+- YouTube por Buffer rechaza cualquier programación nueva («maximum number of posts… (0)»), también regularVideo. Reintentar después de las 3:00 a. m. (reinicio del cupo compartido).
+- Assets en Buffer: creeme 6b330fe6174c323f51e314e0 / 6b330feaad5661ec9cd6eabd / 6b330fef38c905d7d84a38a4; tomas 6b330ff2b9f28b2a71447fa2 / 6b330ff5720ff4eb2bf0e950 / 6b330ff86955cd1255328c10; cometa 6b330ffb720ff4eb2bf0e959 / 6b330fff174c323f51e31514 / 6b331002174c323f51e31519. Completas: 6b3314b16955cd12553292fb / 6b3319486955cd1255329a39 / 6b33194cad5661ec9cd6f915 (videos/completas/).
+- Portadas (ms): 2200, 2200, 1400 / 1400, 1400, 1400 / 4400, 2200, 1400.
+- Completas en YouTube (regularVideo, sin etiqueta de IA): «Todo lo que miento se vuelve verdad (Historia completa)» 4-ene; «Veo el nombre de quien te va a matar (Historia completa)» 7-ene; «El héroe más querido no tiene poderes (Historia completa)» 10-ene. Descripción: la de la parte 1 con «Historia completa» en vez de «Parte 1 de 3».
+- «Escondidas» falló en YouTube el 28 (límite diario): pasarla al miércoles 30, 7 p. m. (aprobado), post 6b31573a65381f754b4f4762.
