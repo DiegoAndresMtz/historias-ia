@@ -95,3 +95,12 @@ Voz: elevenlabs.io
 
 ## YouTube (29-dic, 8:30)
 Buffer ya no publica solo en YouTube con el plan gratis («Automatic publishing to YouTube is not available on the Free plan right now»); lo ya programado en automático también falla y no hay fecha de regreso. Salidas: subir a mano desde la app de YouTube, o recordatorio «Notify Me» (exige la app de Buffer). No reintentar en automático. Si Diego sube a mano, pasar a borrador los de Buffer (mercado 29, congelados 2 31, papá 1-ene, escondidas con error) para no duplicar.
+
+## Calendario vigente (29-dic, 17:35): 3 al día en TikTok e Instagram (aprobado por Diego; reemplaza el de 2 al día)
+| Día | 12:30 | 17:00 | 20:00 |
+|---|---|---|---|
+| Mié 30 | creeme 1 | creeme 2 | creeme 3 |
+| Jue 31 | tomas 1 | tomas 2 | tomas 3 |
+| Vie 1 | cometa 1 | cometa 2 | cometa 3 (PENDIENTE: crear el 29 después de las 19:05, al liberarse un cupo; vie 1-ene 20:00) |
+| Sáb 2 | papá héroe a las 19:00 | | |
+La reserva se acaba el sábado 2. YouTube va a mano.
