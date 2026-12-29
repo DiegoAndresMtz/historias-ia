@@ -32,3 +32,63 @@ Una parte por día, 7:00 p. m. Bogotá, las 3 redes, etiqueta de contenido con I
 - Portadas (ms): 2200, 2200, 1400 / 1400, 1400, 1400 / 4400, 2200, 1400.
 - Completas en YouTube (regularVideo, sin etiqueta de IA): «Todo lo que miento se vuelve verdad (Historia completa)» 4-ene; «Veo el nombre de quien te va a matar (Historia completa)» 7-ene; «El héroe más querido no tiene poderes (Historia completa)» 10-ene. Descripción: la de la parte 1 con «Historia completa» en vez de «Parte 1 de 3».
 - «Escondidas» falló en YouTube el 28 (límite diario): pasarla al miércoles 30, 7 p. m. (aprobado), post 6b31573a65381f754b4f4762.
+
+## Actualización (28-dic, 23:00): 2 videos al día y descripciones nuevas
+Diego aceptó la etiqueta de IA en TikTok e Instagram, pidió mejores descripciones y 2 videos al día. Programado en TikTok e Instagram (12:30 y 19:00):
+| Día | 12:30 | 19:00 |
+|---|---|---|
+| Mar 29 | | mercado |
+| Mié 30 | creeme 1 | creeme 2 |
+| Jue 31 | creeme 3 | tomas 1 |
+| Vie 1 | tomas 2 | papá héroe |
+| Sáb 2 | tomas 3 | cometa 1 |
+| Dom 3 | cometa 2 | cometa 3 (PENDIENTE: Buffer gratis admite 10 programados por canal; crear el 29 después de las 19:05) |
+
+**cometa 3 (texto):**
+Solté al héroe a trescientos metros de altura. Y no se cayó 🏙️😶
+
+Alguien más lo estaba mirando. Ahí entendí lo que tenía que hacer: perder una última vez.
+
+¿Se lo merecía? 👇
+Parte 3 · Final.
+
+#historias #superheroes #villano #plottwist #animacion3d
+
+Asset 6b331002174c323f51e31519, portada 1400 ms, etiqueta de IA puesta.
+
+**YouTube (completas, regularVideo, sin etiqueta de IA): nuevas fechas 2, 3 y 4 de enero, 19:00** (después del final de cada una en las otras redes):
+1. 2-ene, asset 6b3314b16955cd12553292fb, título «Todo lo que miento se vuelve verdad (Historia completa)»:
+Mentí para salvarme… y mi mejor amigo desapareció de mi sofá 🤥🖤
+
+Todo lo que miento se vuelve verdad, con una sola condición: que alguien me crea. Anoche alguien me creyó lo peor que pude decir.
+
+Historia completa. ¿Qué mentira harías realidad tú? Te leo 👇
+
+#historias #suspenso #misterio #terror #animacion3d
+2. 3-ene, asset 6b3319486955cd1255329a39, título «Veo el nombre de quien te va a matar (Historia completa)»:
+Sobre cada persona veo el nombre de quien la va a matar 👁️😨
+
+Nunca ha fallado. Y esta mañana, en toda la ciudad, aparecía el mismo nombre: el mío.
+
+Historia completa. ¿Tú querrías saber qué nombre tienes encima? 👇
+
+#historias #suspenso #misterio #terror #animacion3d
+3. 4-ene, asset 6b33194cad5661ec9cd6f915, título «El héroe más querido no tiene poderes (Historia completa)»:
+El héroe más querido del mundo no tiene poderes. Yo lo hago volar 🦸‍♂️👀
+
+Y todos los viernes me pongo una máscara y pierdo contra él. Hasta que encontré el discurso que escribió para después de nuestra última batalla.
+
+Historia completa. ¿Héroe o villano? 👇
+
+#historias #superheroes #villano #suspenso #animacion3d
+
+**Escondidas en YouTube** (post 6b31573a65381f754b4f4762, miércoles 30, 19:00, título igual que antes, sin etiqueta de IA):
+Una vez al año, algo sube a la torre y cuenta hasta cien. Cuando termina, sale a buscarnos 🕯️👁️
+
+Al último que encuentra le cumple un deseo. A los demás no los volvemos a ver. Este año me tocó jugar a mí.
+
+¿Tú dónde te esconderías? 👇
+
+#shorts #historias #suspenso #misterio #terror
+
+Voz: elevenlabs.io
