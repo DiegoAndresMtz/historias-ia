@@ -92,3 +92,6 @@ Al último que encuentra le cumple un deseo. A los demás no los volvemos a ver.
 #shorts #historias #suspenso #misterio #terror
 
 Voz: elevenlabs.io
+
+## YouTube (29-dic, 8:30)
+Buffer ya no publica solo en YouTube con el plan gratis («Automatic publishing to YouTube is not available on the Free plan right now»); lo ya programado en automático también falla y no hay fecha de regreso. Salidas: subir a mano desde la app de YouTube, o recordatorio «Notify Me» (exige la app de Buffer). No reintentar en automático. Si Diego sube a mano, pasar a borrador los de Buffer (mercado 29, congelados 2 31, papá 1-ene, escondidas con error) para no duplicar.
