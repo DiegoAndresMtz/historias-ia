@@ -104,3 +104,88 @@ Buffer ya no publica solo en YouTube con el plan gratis («Automatic publishing 
 | Vie 1 | cometa 1 | cometa 2 | cometa 3 (creado el 29: TikTok 6b344b9e57756705bf81763b, Instagram 6b344b9f83506ddaddff2658) |
 | Sáb 2 | papá héroe a las 19:00 | | |
 La reserva se acaba el sábado 2. YouTube va a mano.
+
+## PROPUESTA (29-dic): «Siempre somos 413» y «Todos tienen poderes menos yo». NO programar sin el visto bueno de Diego
+Etiqueta de IA puesta en TikTok e Instagram, como en las otras series. YouTube: las tres partes juntas, a mano, sin etiqueta.
+| Día | 12:30 | 17:00 | 20:00 | YouTube (a mano) |
+|---|---|---|---|---|
+| Dom 3 | somos 1 | somos 2 | somos 3 | 413 completa, 21:00 |
+| Lun 4 | poderes 1 | poderes 2 | poderes 3 | poderes completa, 21:00 |
+
+**somos 1**
+En mi pueblo siempre somos 413. Cuando nace alguien, esa misma noche alguien desaparece 🕯️🚪
+
+Él toca tres veces y pregunta quiénes viven aquí. Al que no nombran, se lo lleva. Y mi hermana está embarazada.
+
+¿A quién nombrarías tú primero? 👇
+Parte 1 de 3.
+
+#historias #suspenso #misterio #terror #animacion3d
+
+**somos 2**
+Van a nacer dos bebés. Dos personas tienen que desaparecer. Y en mi casa vivimos tres 😰🚪
+
+El pueblo ya votó. Mi mamá sirvió cuatro platos, se quedó mirando el cuarto… y lo guardó.
+
+¿Tú habrías abierto la puerta? 👇
+Parte 2 de 3.
+
+#historias #suspenso #misterio #terror #animacion3d
+
+**somos 3**
+Mi mamá tenía que decir mi nombre para salvarme. Y se quedó callada 🖤🌑
+
+Del otro lado del letrero había más de cien personas esperando. Una de ellas era un niño en pijama.
+
+¿Te diste cuenta de quién falta al final? 👇
+Parte 3 · Final.
+
+#historias #suspenso #plottwist #terror #animacion3d
+
+**413 completa (YouTube)** título: En mi pueblo siempre somos 413 (Historia completa)
+En mi pueblo siempre somos 413. Cuando nace alguien, esa misma noche alguien desaparece 🕯️🚪
+
+Él toca tres veces y pregunta quiénes viven aquí. Al que no nombran, se lo lleva, y a la mañana siguiente nadie se acuerda de esa persona. En mi casa vivimos tres. Pero hay cuatro camas.
+
+Historia completa. ¿A quién nombrarías tú primero? Te leo 👇
+
+#historias #suspenso #misterio #terror #animacion3d
+
+**poderes 1**
+En mi pueblo todos tienen poderes menos yo. Y la noche que mi hermana pidió ayuda, nadie llegó ⚡🏚️
+
+Uno corre más rápido que el sonido. Otra oye caer una moneda al otro lado del pueblo. Hice la cuenta.
+
+¿Qué harías si descubres que todos la oyeron? 👇
+Parte 1 de 3.
+
+#historias #superheroes #villano #suspenso #animacion3d
+
+**poderes 2**
+Mi hermana estuvo cuarenta minutos pidiendo ayuda. Todo el pueblo la oyó 🕯️😶
+
+Hicieron una votación. Y me lo contaron mientras me servían un café. Se les olvidó quién limpia la fuente.
+
+¿Qué habrías hecho tú con esa llave? 👇
+Parte 2 de 3.
+
+#historias #superheroes #villano #suspenso #animacion3d
+
+**poderes 3**
+Les quité los poderes por un solo día. Lo que pasó esa noche no estaba en mi plan 🌊🏮
+
+Todos venían detrás de mi luz. Los iba a salvar, te lo juro. Hasta que ella levantó la cara.
+
+¿Villano o no? 👇
+Parte 3 · Final.
+
+#historias #superheroes #villano #plottwist #animacion3d
+
+**poderes completa (YouTube)** título: Todos tienen poderes menos yo (Historia completa)
+En mi pueblo todos tienen poderes menos yo. Y la noche que mi hermana pidió ayuda, nadie llegó ⚡🏚️
+
+Uno llega en un segundo. Otro levanta un techo con una mano. Y una mujer oye caer una moneda al otro lado del pueblo. Alguien tenía que haberla oído. Y yo soy el que limpia la fuente de donde salen todos los poderes.
+
+Historia completa. ¿Villano o no? Te leo 👇
+
+#historias #superheroes #villano #suspenso #animacion3d
