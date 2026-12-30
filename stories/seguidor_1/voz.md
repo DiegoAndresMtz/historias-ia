@@ -1,0 +1,2 @@
+Voces: ElevenLabs (plan Starter, licencia comercial), eleven_v4, flujo NFeTtzD1F81omFO6UN6F. Las une `python3 engine/montar_voces.py stories/<parte>` según `guion.txt` y `pausas.json`.
+YO y NICO = Fernando Martínez (dlGxemPxFMTY7iXagmOj), una toma por parte · MAMÁ = Graciela (Tc7dePDnjW90vlgpLnhZ) · LÍA = Valentina (xzWD1ftyNVsuUMY2ll3j) · BRUNO = Rodriguez-Calm (z6vu4JkXfzngnDkZNXOu) · BRUNO niño = Piku (EeQEodFZVtBkjtgK3HBc) · DANTE = Isaak (JIfdwGbJNfJKbPNRYqP2). Audios en `stories/seguidor_audio/build` (no van al repo): yo1, yo2, yo3, mama, lia, bruno, brunoN, dante.

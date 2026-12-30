@@ -141,3 +141,23 @@ export const PODE: Record<string, LookB> = {
   heroA: SIM({piel: '#8a5638', pelo: '#1c1512', peinado: 'atras', ropa: 'heroe', c1: '#c9303a', c2: '#8a1f2a', c3: '#ffd04a', pant: '#c9303a', zap: '#ffd04a', capa: ['#ffd04a', '#c9303a'], guante: '#ffd04a', nombre: 'HERO', esc: 1.1, brazo: 1.15}),
   panadero: SOMO.panadero, viejo: SOMO.viejo, maestra: CREE.maestra, senora: TOMA.senora, tipo: MANO.tipo, senor: MANO.senor, g1: MANO.g1, g2: MANO.g2, g3: MANO.g3, g4: MANO.g4, g5: MANO.g5, g6: MANO.g6, nino: TOMA.nino, ninaC: TOMA.ninaC,
 };
+
+// «Tengo un solo seguidor»: Nico, Bruno y mamá comparten piel, rizos y ojos (es la pista); Lía, Dante, la Agencia y la gente
+const FAM = {piel: '#d9a078', pelo: '#2b1b17', iris: '#5a3a22'} as const;
+export const SEGU: Record<string, LookB> = {
+  nico: SIM({...FAM, peinado: 'rizos', ropa: 'hoodie', c1: '#ece6d8', c2: '#c9443a', c3: '#c9443a', pant: '#33425e', zap: '#c9443a', nombre: 'NICO', ojera: '#9a6a6a'}),
+  bruno: SIM({...FAM, peinado: 'rizos', barba: .85, ropa: 'heroe', emblema: 'persona', c1: '#22397f', c2: '#182a60', c3: '#f0b43a', pant: '#22397f', zap: '#f0b43a', capa: ['#f4eedd', '#f0b43a'], guante: '#f0b43a', nombre: 'BRUN', cejas: 1.35, esc: 1.17, brazo: 1.26}),
+  brunoP: SIM({...FAM, peinado: 'rizos', barba: .85, ropa: 'pijama', c1: '#8fa4d0', c2: '#f4eedd', c3: '#f4eedd', pant: '#8fa4d0', zap: '#f4eedd', nombre: 'BRUP', cejas: 1.35, esc: 1.17, brazo: 1.26, ojera: '#7a5a78'}),
+  mama: SIM({...FAM, pelo: '#4a3a36', pelo2: '#8f8682', peinado: 'mono', ropa: 'civil', c1: '#6f8fc0', c2: '#f4eedd', c3: '#f0b43a', pant: '#4f6fa0', zap: '#f4eedd', nombre: 'MAMÁ', pest: true, esc: .97, ojera: '#7a5060'}),
+  mamaJ: SIM({...FAM, peinado: 'mono', ropa: 'vestido', c1: '#d9785a', c2: '#fff1dc', c3: '#fff1dc', pant: '#d9a078', zap: '#7a3a2f', nombre: 'MAMJ', pest: true, esc: .97}),
+  mamaH: SIM({...FAM, peinado: 'largo', ropa: 'pijama', c1: '#cfe0e6', c2: '#ffffff', c3: '#ffffff', pant: '#cfe0e6', zap: '#d9a078', nombre: 'MAMH', pest: true, esc: .97}),
+  lia: SIM({piel: '#f3cdb0', pelo: '#a8442a', peinado: 'largo', iris: '#3f7a5a', ropa: 'saco', c1: '#3f6fa0', c2: '#f2c04a', c3: '#f2c04a', pant: '#2f3444', zap: '#f4eedd', nombre: 'LÍA', pest: true, pecas: true, esc: .98}),
+  dante: SIM({piel: '#efc6a4', pelo: '#1f1a22', peinado: 'atras', ropa: 'saco', c1: '#2f8a5a', c2: '#f4eedd', c3: '#f4eedd', pant: '#23252c', zap: '#f4eedd', nombre: 'DANT', cejas: 1.35, esc: 1.08}),
+  a1: SIM({piel: '#c98a5e', pelo: '#221a18', peinado: 'cresta', c1: '#7a4fa0', nombre: 'A1'}), a2: SIM({piel: '#f1c7a8', pelo: '#e8b53a', peinado: 'grena', c1: '#d97a3a', nombre: 'AA2', esc: .97}), a3: SIM({piel: '#a86f4c', pelo: '#17141a', peinado: 'coletas', c1: '#e0607a', pest: true, nombre: 'AAA3', esc: .95}),
+  vecino: SIM({piel: '#e6b494', pelo: '#8f8a86', peinado: 'calvo', bigote: '#8f8a86', ropa: 'civil', c1: '#e8e4da', c2: '#c9443a', c3: '#e8e4da', pant: '#5f7a4a', zap: '#7a4a2f', nombre: 'VECIN', cejas: 1.3}),
+  rosa: SIM({piel: '#f0cdb2', pelo: '#ded6ce', peinado: 'mono', ropa: 'vestido', c1: '#c9507a', c2: '#fff1dc', c3: '#fff1dc', pant: '#f0cdb2', zap: '#7a3a52', nombre: 'ROSA', pest: true, lentes: true, esc: .90}),
+  nieto: SIM({piel: '#f0c39c', pelo: '#b5652e', peinado: 'revuelto', ropa: 'hoodie', c1: '#3fa0c0', c2: '#fff1dc', c3: '#fff1dc', pant: '#4a4f5e', zap: '#d9493a', nombre: 'NIET', esc: .60, cabeza: 1.26, pecas: true}),
+  forzudo: SIM({piel: '#b87a54', pelo: '#1d1a1e', peinado: 'cresta', bigote: '#1d1a1e', ropa: 'civil', c1: '#f4eedd', c2: '#c9443a', c3: '#c9443a', pant: '#2b2f3a', zap: '#15161b', nombre: 'FORZ', cejas: 1.4, esc: 1.12, brazo: 1.2}),
+  agente: SIM({piel: '#e9b48f', pelo: '#c9c6c2', peinado: 'atras', ropa: 'traje', c1: '#22397f', c2: '#f4f0e6', c3: '#f0b43a', pant: '#22397f', zap: '#15161b', lentes: true, nombre: 'AGEN'}),
+  doc1: MANO.doc1, doc2: MANO.doc2, senor: MANO.senor, tipo: MANO.tipo, g1: MANO.g1, g2: MANO.g2, g3: MANO.g3, g4: MANO.g4, g5: MANO.g5, g6: MANO.g6, irene: TOMA.irene, cartero: TOMA.cartero,
+};
