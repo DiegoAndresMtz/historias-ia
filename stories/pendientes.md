@@ -358,3 +358,4 @@ Diego vio las partes 1 y 2: «no engancha, no hay sorpresas, me aburrí»; despu
 - Al aprobar: hacer primero los 30 s iniciales, mostrárselos, y solo entonces el resto. Reglas de dirección: entrar en acción en el segundo 0, algo que pasa cada 10–15 s, nadie de pie sin hacer nada mientras se narra, silencio antes de cada revelación.
 - «Todos tienen poderes menos yo»: animada, SIN render final. Mostrarle primero el arranque.
 - «La entregaste tú» (stories/entregaste_*): guion alterno que no se le ha mostrado; sirve para otra serie.
+- 30-dic (00:25): Diego pidió «el monstruo más tenebroso». Contador nuevo en `remo/src/bloques/monstruo.ts` (cráneo largo con rayas de conteo, cuencas hondas, boca cosida que se descose, ojos en la garganta, cuello que se estira, dedos largos, etiquetas con nombres en el abrigo). Prueba de 14 s: `monstruo_prueba.ts`, `stories/monstruo/sonido.py`, `videos/2026-12-30/prueba_monstruo.mp4`. Falta su visto bueno al diseño y al guion v2.
