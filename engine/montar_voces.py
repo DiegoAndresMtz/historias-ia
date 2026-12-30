@@ -18,6 +18,14 @@ for k in sorted(set(C["voz"][q] for q, _ in L)):
     else:
         a = A + "al_" + k; os.makedirs(a + "/v", exist_ok=True); open(a + "/guion.txt", "w").write("\n".join(t for q, t in L if C["voz"][q] == k)); subprocess.run(["cp", A + k + ".mp3", a + "/v/v.mp3"], check=True)
         r = subprocess.run([sys.executable, R + "/engine/alinear.py", a, "v/v.mp3"], capture_output=True, text=True); assert r.returncode == 0, r.stderr[-800:]; print(k, r.stdout.split("\n")[0]); P = [w for l in json.load(open(a + "/v/timeline.json"))["lines"] for w in l["words"]]
+    j = 0                                                               # palabras que el alineador dejó pegadas en el mismo instante: se reparten por largo y pausas
+    while j < len(P):
+        z = j
+        while z + 1 < len(P) and P[z + 1][1] - P[j][1] < .03: z += 1
+        if z > j:
+            a_ = P[j][1]; b_ = P[z + 1][1] if z + 1 < len(P) else max(P[z][2], a_ + .4 * (z - j + 1)); q_ = [len(n(w[0])) + 1.5 + (5 if w[0][-1] in '.:?!' else 2 if w[0][-1] == ',' else 0) for w in P[j:z + 1]]; c_ = a_
+            for w, h_ in zip(P[j:z + 1], q_): w[1] = round(c_, 3); d_ = (b_ - a_) * h_ / sum(q_); w[2] = round(c_ + d_ * (len(n(w[0])) + 1.2) / h_, 3); c_ += d_
+        j = z + 1
     W[k] = P
 i = {}
 for k in W:                                                             # dónde empieza esta parte dentro de la toma
