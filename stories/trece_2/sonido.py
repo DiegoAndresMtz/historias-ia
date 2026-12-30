@@ -57,7 +57,7 @@ cuarto(o0, q0, .5); nota(CB, 37, o0, n1 - o0, .36, at=.2); nota(PI_, 50, o0 + .1
 # ═ 23-25 · Fui yo ═
 o1 = w(23, "tres"); o2 = w(23, "veces"); o3 = E_(24, .75); ma = w(24, "mateo"); o4 = E_(25, .75); fu = w(25, "fui") - .25; o5 = E_(26)
 for k_, t_ in enumerate((q0, o1, o2)): latido(t_ + .04, .8 + .1 * k_); golpe(t_ + .02, .12 + .05 * k_, 1600); nota(STR, 61 + k_, t_, (o3 - t_), .12, at=.1)
-fx("risers/mi_reverse_sweep.mp3", o3 - .80, .42, .85, sal=.02, lp=4200); cuarto(o3, o4, .5); nota(CB, 24, S(24), ma - S(24) + .2, .40, at=.4); fx(PF + "cc0_page-turn", ma - .55, .55, .5, tono=.8); fx(PF + "m:paper-slide-1530", ma - .5, .36, .5, tono=1.1); golpeS(ma + .04, .5); susto(FE(24) + .06, 1.05); motivo(ma + .10, .30, .30, "tubular_bells", 0, 1.4)
+fx("risers/mi_reverse_sweep.mp3", o3 - .80, .42, .85, sal=.02, lp=4200); cuarto(o3, o4, .5); nota(CB, 24, S(24), ma - S(24) + .2, .40, at=.4); fx(PF + "cc0_page-turn", ma - .18, .55, .5, tono=.8); fx(PF + "m:paper-slide-1530", ma - .14, .30, .5, tono=1.1); golpeS(ma + .04, .5); susto(FE(24) + .06, 1.05); motivo(ma + .10, .30, .30, "tubular_bells", 0, 1.4)
 viento(o4, o5, .36); golpeS(o4 + .02, .8); fx(PF + "haz_Door_Squeak_Reverb", o4, .30, .8, tono=.6, lp=2400); aliento(o4 + .15, .50, 1.4, .60); truena(fu, o5 - .1, .10, .5); nota(CB, 23, o4, o5 - o4 + .1, .56, at=.1); acorde(TR, [49, 50, 55, 61], o4, o5 - o4 - .05, .34, at=.6); [latido(fu + .3 + .45 * k, .9) for k in range(4)]
 # ═ 26-27 · Ella ya lo sabía ═
 p1 = w(26, "ayer"); r0 = E_(27); r0b = w(27, "quien"); r1_ = E_(28)
@@ -90,4 +90,4 @@ gg = FE(37) + .10
 aliento(z3 + .1, .40, 1.4, .60); truena(z3 + .1, S(37) - .1, .12, .36); nota(CB, 24, z3, gg - z3, .50, at=.5); acorde(TR, [49, 50, 55], gg - .1, 1.5, .24, at=.8)
 [(fx(IM + "cc0_dry-thud", gg + .80 + .05 * k, .7, .3, tono=.7, lp=1200), hueso(gg + .78 + .06 * k, .8, .8)) for k in range(4)]; sub(gg + .85, 1.0); golpeS(gg + .84, .9); truena(gg + 1.35, gg + 2.2, .05, .75); acorde(CH, [48, 49, 54, 55, 60, 61], gg + 1.35, .95, .46, at=.6); cama(SUS, gg + 1.2, gg + 2.35, .55, lp=5200, f=.2)
 fx("risers/mi_reverse_sweep.mp3", gg + 1.62, .60, .85, sal=.02, lp=4200); fx(WH + "m:cinematic-wind-swoosh-1471", gg + 2.25, .8, .5, lp=4200); susto(gg + 2.46, 1.1); fx(IM + "m:scary-slam-3130", gg + 2.46, .7, .6, lp=2200)
-mezclar("trece_2_p1.m4a", silencios=((FE(9) + .15, S(10) - .02, .4), (j4 - .02, j4 + .27, .06), (ma - .72, ma - .58, .2), (ca + .75, z3 + .1, .12), (gg + .35, gg + .74, .25)), corte=END - .02, musica=-4.5)
+mezclar("trece_2_p1.m4a", silencios=((FE(9) + .15, S(10) - .02, .4), (j4 - .02, j4 + .27, .06), (ma - .36, ma - .20, .2), (ca + .75, z3 + .1, .12), (gg + .35, gg + .74, .25)), corte=END - .02, musica=-4.5)
