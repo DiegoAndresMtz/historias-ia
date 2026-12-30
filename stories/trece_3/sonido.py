@@ -6,7 +6,7 @@ FE = lambda i: [l for l in E.L if l["scene"] == f"l{i:02d}"][0]["end"]; E_ = lam
 anda = lambda a, b, g=.55, q=.62: zancada(a, b, q, g); pint = lambda a, b, g=.34: pincel(a, b, g, .34)
 # ═ 0 · Se lo llevan ═
 a1 = w(0, "y"); a2 = E_(1); g_ = a2 + .32
-susto(0, .8); rasca(.05, a1, .30); viento(0, a1, .34, f=.03); nota(CB, 26, 0, a1, .56, at=.02); acorde(TR, [50, 51, 57, 62], 0, a1 - .05, .40, at=1.4); tic(0, a1, .12, .34, (38, 39, 38, 45)); truena(.2, a1, .12, .30); aliento(.2, .5, 1.6, .7); [fx(IM + "cc0_dry-thud", .2 + .31 * k, .35, .15, tono=.9, lp=1600) for k in range(9)]
+susto(0, .45); rasca(.25, a1, .16); viento(0, a1, .20, f=.03); nota(CB, 26, 0, a1, .42, at=.02); acorde(TR, [50, 51, 57, 62], 0, a1 - .05, .24, at=1.4); tic(0, a1, .12, .24, (38, 39, 38, 45)); truena(.4, a1, .16, .20); aliento(.2, .26, 1.6, .7); [fx(IM + "cc0_dry-thud", .2 + .31 * k, .24, .15, tono=.9, lp=1600) for k in range(9)]
 cuarto(a1, a2, .5); latido(a1 + .1, .8); latido(a1 + .55, .7); nota(STR, 61, a1, a2 - a1, .14, at=.5); nota(PI_, 37, w(0, "dijo"), 1.6, .42)
 # ═ 1 · Helada ═
 hm = w(1, "hombro"); es = w(1, "estaba"); b1 = E_(2)
