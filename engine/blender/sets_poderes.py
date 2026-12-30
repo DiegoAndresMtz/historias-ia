@@ -70,7 +70,8 @@ def plazap():
     terreno(s, fz, -50, 50, 13, 66, .80, col, LEAF)
     for i in range(17): a = -.44 + i * .055; x = .3 + 23 * math.sin(a); y = 13.4 + 23 * math.cos(a); s.caja((x, y, 13.0), (1.34, .9, 11.0), '#b4b7b8' if i % 2 else '#a9adaf', .03, PLAIN, (0, 0, -math.degrees(a)), d=.9)
     for i in range(9): s.caja((-2.6 + .3 * math.sin(i * 2.3) + i * .13, 35.72, 17.6 - i * .75), (.22 + .10 * (i % 2), .3, .95), '#2f3a44', .02, PLAIN, (0, 24 * math.sin(i * 1.7), 0), d=.8)
-    s.caja((-2.1, 35.6, 14.6), (1.7, .4, 4.2), '#d3f0ff', .16, GLOSS, d=.6); s.caja((-1.5, 35.6, 12.5), (1.0, .4, 2.6), '#bfe6fa', .14, GLOSS, d=.6)
+    for i in range(30): u = i / 29; s.esf((-2.35 + 1.0 * u + .55 * math.sin(i * 2.7), 35.62 - .08 * (i % 3), 17.4 - 6.2 * u), (.42 + .20 * (i % 3), .30, .50 + .16 * (i % 2)), ('#d3f0ff', '#bfe6fa', '#e4f7ff')[i % 3], GLOSS, 7, ruido=.10, semilla=i)
+    for i in range(9): s.torno((-2.6 + .28 * i, 35.45, 12.2 - (i % 3) * .5), [(0, -1.1 - .3 * (i % 2)), (.10, 0), (0, .05)], '#d3f0ff', GLOSS, 7)
     P = [(9.5, 15.5), (4.5, 20), (11, 24), (5.5, 28), (11.5, 32)]
     for (ax, ay), (bx, by) in zip(P, P[1:]):
         for i in range(22): t = i / 22; x, y = ax + (bx - ax) * t, ay + (by - ay) * t; s.caja((x, y, float(fz(np.float64(x), np.float64(y))) + .10), (1.1, .5, .30), '#c9c4b8', .03, PLAIN, d=.8)
