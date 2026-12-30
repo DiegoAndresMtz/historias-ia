@@ -351,3 +351,10 @@ Y te está avisando.
 ### Estado: APROBADOS POR DIEGO el 29-dic a las 18:14 («Si apruebo los dos»)
 - «Siempre somos 413» → `stories/somos_1..3` (primero). «Todos tienen poderes menos yo» → `stories/poderes_1..3` (después). El texto es el del documento https://claude.ai/artifact/16kJLS8VXEAKX37b4ynPjm y no se le cambia una palabra.
 - Nada de estas dos series se programa ni se publica sin su visto bueno al texto, la hora y la etiqueta.
+
+## 30-dic (00:15): «Siempre somos 413» se rehace
+Diego vio las partes 1 y 2: «no engancha, no hay sorpresas, me aburrí»; después aclaró que la historia está buena pero mal hecha. NO publicar videos/2026-12-29/somos_1.mp4 ni somos_2.mp4.
+- Guion v2 (misma historia, contada como misterio: ¿quién entregó a Daniel?) en stories/somos_{1,2,3}/guion_v2.txt. SIN APROBAR: no animar.
+- Al aprobar: hacer primero los 30 s iniciales, mostrárselos, y solo entonces el resto. Reglas de dirección: entrar en acción en el segundo 0, algo que pasa cada 10–15 s, nadie de pie sin hacer nada mientras se narra, silencio antes de cada revelación.
+- «Todos tienen poderes menos yo»: animada, SIN render final. Mostrarle primero el arranque.
+- «La entregaste tú» (stories/entregaste_*): guion alterno que no se le ha mostrado; sirve para otra serie.
