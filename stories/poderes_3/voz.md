@@ -1,0 +1,2 @@
+Voces: ElevenLabs (plan Starter, licencia comercial), eleven_v4, flujo NFeTtzD1F81omFO6UN6F. Las une `python3 engine/montar_voces.py stories/<parte>` según `guion.txt` y `pausas.json`.
+YO y ADRIÁN = Fernando Martínez (dlGxemPxFMTY7iXagmOj; los diálogos de Adrián en una toma aparte, más bajitos) · INÉS = Luisa (efcRUax7uSa9kpBwtDPe) · ELÍAS = Isaak (JIfdwGbJNfJKbPNRYqP2) · MARTA = Valentina (xzWD1ftyNVsuUMY2ll3j) · UNA VOZ = Juan (tnBkvv65Q7ApopoTflpb). Audios en `stories/poderes_audio/build` (no van al repo).

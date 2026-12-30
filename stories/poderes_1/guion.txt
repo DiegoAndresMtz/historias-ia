@@ -1,4 +1,5 @@
-YO: En mi pueblo todos tienen poderes menos yo. Y la noche que mi hermana pidió ayuda, nadie llegó.
+YO: En mi pueblo todos tienen poderes menos yo.
+YO: Y la noche que mi hermana pidió ayuda, nadie llegó.
 YO: Y eso es imposible. Te explico.
 YO: Elías corre más rápido que el sonido. Cruza el pueblo en lo que tú parpadeas.
 YO: Ramiro levanta un camión todas las mañanas, a las ocho en punto, para que la gente lo aplauda.
@@ -22,7 +23,8 @@ YO: Y ahí, frente a la tumba, hice la cuenta. Un hombre que llega en un segundo
 YO: Busqué a Marta entre la gente. Cuando la miré, bajó los ojos.
 YO: Esa noche cerré la puerta. Cerré las ventanas. Me tapé con la manta. Y dije, tan bajito que ni yo me oí:
 ADRIÁN: Marta. Yo sé que la oíste.
-YO: Nada. Silencio.
+YO: Nada.
+YO: Silencio.
 YO: Y entonces, al otro lado del pueblo, se encendió una luz.
 YO: Sonó mi teléfono.
 MARTA: No fui solo yo, Adrián.

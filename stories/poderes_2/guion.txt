@@ -1,4 +1,5 @@
-YO: Mi hermana estuvo cuarenta minutos pidiendo ayuda. Todo el pueblo la oyó. Y todo el pueblo se quedó en su casa.
+YO: Mi hermana estuvo cuarenta minutos pidiendo ayuda.
+YO: Todo el pueblo la oyó. Y todo el pueblo se quedó en su casa.
 YO: Me lo contó Marta, la que oye todo, llorando por teléfono.
 ADRIÁN: ¿Qué decía?
 MARTA: Tu nombre. Primero gritaba. Después empezó a contarte cosas, bajito, como si estuvieras ahí.
@@ -25,7 +26,8 @@ INÉS: Ya pasó, hijo. Ahora estamos a salvo.
 YO: Volví a mi casa y abrí una libreta.
 YO: Cuando no tienes poderes, nadie se cuida de ti. Hablan delante de ti como si fueras una silla. Yo llevaba veinte años escuchando.
 YO: Elías no puede frenar en el piso mojado. Marta no soporta las campanas. Ramiro no sabe nadar.
-YO: Tenía una forma de acabar con cada uno. Pero ellos eran trescientos. Y yo era uno solo.
+YO: Tenía una forma de acabar con cada uno.
+YO: Pero ellos eran trescientos. Y yo era uno solo.
 YO: Hasta que me miré las manos. Olían a la fuente.
 YO: Todos los poderes salen de ahí. Duran un día. Y cada mañana, los trescientos hacen fila para tomar su vaso.
 YO: Hay una sola llave para cerrar esa agua. Y la tiene el que no sirve para nada.

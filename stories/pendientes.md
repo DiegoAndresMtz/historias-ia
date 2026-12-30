@@ -348,6 +348,6 @@ Y te está avisando.
 - **Animación: la nuestra, sin cambios** (Bloques 3D de ESTILOS.md, como creeme/tomas/cometa). Diego aclaró (28-dic) que el video de referencia es solo para guion e ideas: no copiar su look, personajes ni escenarios.
 - Usar la fórmula, no la historia: nada de espantapájaros, sillas en el porche ni noche de sacrificio.
 
-### Estado (29-dic, 18:00): guiones enviados, FALTA APROBACIÓN DE DIEGO
-- `stories/propuestas_pueblo/413_1..3.txt` («Siempre somos 413») y `poderes_1..3.txt` («Todos tienen poderes menos yo»). Documento para él: https://claude.ai/artifact/16kJLS8VXEAKX37b4ynPjm
-- Si aprueba, tomar el texto del documento (puede haberlo editado), no de estos .txt. Nada de voz ni animación antes.
+### Estado: APROBADOS POR DIEGO el 29-dic a las 18:14 («Si apruebo los dos»)
+- «Siempre somos 413» → `stories/somos_1..3` (primero). «Todos tienen poderes menos yo» → `stories/poderes_1..3` (después). El texto es el del documento https://claude.ai/artifact/16kJLS8VXEAKX37b4ynPjm y no se le cambia una palabra.
+- Nada de estas dos series se programa ni se publica sin su visto bueno al texto, la hora y la etiqueta.

@@ -101,6 +101,6 @@ Buffer ya no publica solo en YouTube con el plan gratis («Automatic publishing 
 |---|---|---|---|
 | Mié 30 | creeme 1 | creeme 2 | creeme 3 |
 | Jue 31 | tomas 1 | tomas 2 | tomas 3 |
-| Vie 1 | cometa 1 | cometa 2 | cometa 3 (PENDIENTE: crear el 29 después de las 19:05, al liberarse un cupo; vie 1-ene 20:00) |
+| Vie 1 | cometa 1 | cometa 2 | cometa 3 (creado el 29: TikTok 6b344b9e57756705bf81763b, Instagram 6b344b9f83506ddaddff2658) |
 | Sáb 2 | papá héroe a las 19:00 | | |
 La reserva se acaba el sábado 2. YouTube va a mano.
