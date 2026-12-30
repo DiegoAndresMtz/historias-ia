@@ -22,7 +22,7 @@ cama(AMB + "m:big-crowd-talking-loop-364", a8, b3 + .2, .26, lp=2600); acorde(HN
 nota(CL_, 57, b3 + .1, 1.2, .16, at=.2); nota(CB, 38, w(3, "mi"), 1.6, .36, at=.05); mel(PZ, b4 + .05, [(0, 62, .3), (.3, 65, .3), (.6, 69, .3), (.9, 65, .3), (1.2, 62, .3), (1.5, 65, .3), (1.8, 69, .3), (2.1, 70, .3)], .24)
 [fx(PF + "m:squishing-a-soggy-cloth-shirt-3167", b4 + .3 + .42 * k, .05, .16, tono=1.5, lp=2600) for k in range(int((de2 - b4 - .3) / .42))]; nota(CB, 37, de2 + .05, 1.6, .40, at=.02); fx("reverses_rewinds/m:vinyl-stop-fast-scratch-704", de2 - .05, .05, .3, lp=1800)
 acorde(TR, [49, 52, 58], b5, c1 - b5 + .2, .20, at=.8); golpe(c1 + .05, .24, 2400); nota(TI, 37, c1 + .05, 1.0, .46); acorde(STR, [49, 56, 61], c1, b6 - c1, .18, at=.3)
-d1 = w(6, "la", 0); d2 = w(6, "la", 1); d3 = w(6, "la", 2); d4 = w(6, "ninguno"); e0 = e(7)
+d1 = w(6, "la", 1); d2 = w(6, "la", 2); d3 = w(6, "la", 3); d4 = w(6, "ninguno"); e0 = e(7)
 cama(AMB + "m:big-crowd-talking-loop-364", b6, d1, .10, lp=1200); viento(b6, e0, .18, lp=2200); tic(b6, d4, .32, .22, (38, 38, 50, 38))
 for k, t0 in enumerate((d1, d2, d3)): fx(PF + "m:cloth-slide-out-1898", t0 + .08, .20, .4, tono=1.1); nota(TI, 38 - k, t0 + .12, .8, .42 + .04 * k); acorde(HN, [50 - k, 57 - k], t0 + .1, 1.2, .16 + .02 * k, at=.05)
 nota(CE, 50, d4, 1.6, .24, at=.4); mel(PI_, d4 + .1, [(0, 69, .6), (.55, 65, .6), (1.1, 61, 1.4)], .24)
