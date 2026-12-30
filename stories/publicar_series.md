@@ -191,3 +191,16 @@ Uno llega en un segundo. Otro levanta un techo con una mano. Y una mujer oye cae
 Historia completa. ¿Villano o no? Te leo 👇
 
 #historias #superheroes #villano #suspenso #animacion3d
+
+## PROPUESTA (30-dic): «Tengo un solo seguidor». NO programar sin el visto bueno de Diego
+Primer día libre: domingo 3 de enero (la reserva se acaba el sábado 2). TikTok e Instagram 12:30, 17:00 y 20:00 con etiqueta de IA; YouTube las tres partes juntas, a mano, después de las 20:00.
+
+**seguidor 1 (texto):**
+Solo puedes seguir a una persona en toda tu vida. Y le das tu fuerza 💪😶
+
+A él lo siguen cuarenta millones. A mí, uno. Lo tengo desde que nací y nadie me quiere decir quién es.
+
+¿A quién seguirías tú? 👇
+Parte 1 de 3.
+
+#historias #suspenso #misterio #plottwist #animacion3d
