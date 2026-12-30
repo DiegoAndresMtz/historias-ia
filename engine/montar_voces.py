@@ -47,7 +47,7 @@ while j < len(LN):
     while z + 1 < len(LN) and LN[z + 1]["k"] == LN[j]["k"] and str(z + 1) not in C: z += 1
     q = LN[j]["k"]; a = LN[j]["w"][0][1]; b = LN[z]["w"][-1][2]; pa = max(0, borde(q, a, -.18) - .02); pb = borde(q, b - .02, .35) + .05; x = V[q][int(pa * SR):int(pb * SR)].copy(); k = 300; x[:k] *= np.linspace(0, 1, k); x[-k * 3:] *= np.linspace(1, 0, k * 3)
     s = int(t * SR); out[s:s + len(x)] += x; of = t - pa
-    for l in LN[j:z + 1]: ws = [[p, round(c + of, 3), round(d + of, 3)] for p, c, d in l["w"]]; TL.append(dict(scene=f"l{len(TL):02d}", voice=l["v"], start=ws[0][1], end=ws[-1][2], words=ws, text=l["text"]))
+    for l in LN[j:z + 1]: ws = [[p, round(c + of, 3), round(d + of, 3)] for p, c, d in l["w"]]; TL.append(dict(scene=f"l{len(TL):02d}", voice=C.get("alias", {}).get(l["v"], l["v"]), start=ws[0][1], end=ws[-1][2], words=ws, text=l["text"]))
     t += len(x) / SR + C.get(str(z + 1), .30); j = z + 1
 END = round(TL[-1]["end"] + C["fin"], 2); out = out[:int(END * SR)]; hp = SR // 30
 for c, l in enumerate(TL):                                              # cada línea al mismo nivel (o al que pida pausas.json), con techo suave
