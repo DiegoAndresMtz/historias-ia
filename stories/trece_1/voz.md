@@ -1,0 +1,1 @@
+Voces: las mismas de `stories/somos_1/voz.md` (flujo NFeTtzD1F81omFO6UN6F, eleven_v4), con indicaciones de emoción en cada línea. Nuevas: YO, DANIEL, ALCALDE; se reutilizan CLARA, DOCTOR, INVITADO y MAMÁ (parte 1). CONTADOR = la misma toma pasada por `engine/voz_monstruo.py`. Audios en `stories/somos2_audio/build` (no van al repo).

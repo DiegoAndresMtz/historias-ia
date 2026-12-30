@@ -105,6 +105,8 @@ export const SOMO: Record<string, LookB> = {
   mateo: SIM({...MAT, peinado: 'revuelto', ropa: 'civil', c1: '#b04a36', c2: '#efe4d0', c3: '#efe4d0', pant: '#39435a', zap: '#5a3a28'}),
   mateoP: SIM({...MAT, peinado: 'revuelto', ropa: 'pijama', c1: '#b86a4a', c2: '#f0e2cc', c3: '#f0e2cc', pant: '#b86a4a', zap: '#f0e2cc'}),
   mateoR: SIM({...MAT, peinado: 'revuelto', ropa: 'civil', c1: '#b04a36', c2: '#efe4d0', c3: '#efe4d0', pant: '#39435a', zap: '#5a3a28', nombre: 'MATR'}),
+  mateoN: SIM({...MAT, peinado: 'revuelto', ropa: 'pijama', c1: '#b86a4a', c2: '#f0e2cc', c3: '#f0e2cc', pant: '#b86a4a', zap: '#f0e2cc', nombre: 'MATN', esc: .72, cabeza: 1.18}),
+  claraN: SIM({...MAT, peinado: 'largo', ropa: 'pijama', c1: '#d9a040', c2: '#fbf0dc', c3: '#fbf0dc', pant: '#d9a040', zap: '#fbf0dc', nombre: 'CLAN', pest: true, esc: .88, cabeza: 1.05}),
   daniel: SIM({...MAT, peinado: 'revuelto', ropa: 'pijama', c1: '#5f93b8', c2: '#f2ead8', c3: '#f2ead8', pant: '#5f93b8', zap: '#f2ead8', nombre: 'DANI', esc: .62, cabeza: 1.24}),
   clara: SIM({...MAT, peinado: 'largo', ropa: 'vestido', c1: '#d9a040', c2: '#fbf0dc', c3: '#fbf0dc', pant: '#e6b48c', zap: '#7a4a3a', nombre: 'CLAR', pest: true, esc: .98}),
   mama: SIM({piel: '#e3ae86', pelo: '#6f5648', peinado: 'mono', ropa: 'vestido', c1: '#5c7a68', c2: '#f0e6d2', c3: '#f0e6d2', pant: '#e3ae86', zap: '#4a3a34', nombre: 'MAMA', pest: true, esc: .98, ojera: '#8a6a6a'}),
