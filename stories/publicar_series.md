@@ -109,45 +109,47 @@ La reserva se acaba el sábado 2. YouTube va a mano.
 Etiqueta de IA puesta en TikTok e Instagram, como en las otras series. YouTube: las tres partes juntas, a mano, sin etiqueta.
 | Día | 12:30 | 17:00 | 20:00 | YouTube (a mano) |
 |---|---|---|---|---|
-| Dom 3 | somos 1 | somos 2 | somos 3 | 413 completa, 21:00 |
+| Dom 3 | trece 1 | trece 2 | trece 3 | 413 completa, 21:00 |
 | Lun 4 | poderes 1 | poderes 2 | poderes 3 | poderes completa, 21:00 |
 
-**somos 1**
-En mi pueblo siempre somos 413. Cuando nace alguien, esa misma noche alguien desaparece 🕯️🚪
+(Textos de la versión nueva de 413, 30-dic; la anterior se descartó.)
 
-Él toca tres veces y pregunta quiénes viven aquí. Al que no nombran, se lo lleva. Y mi hermana está embarazada.
+**trece 1**
+Alguien de mi casa entregó a mi hermano de siete años. Y ninguno de los tres se acuerda de quién fue 🕯️🚪
 
-¿A quién nombrarías tú primero? 👇
+En mi pueblo siempre somos 413. Cuando nace alguien, esa noche tocan tres veces. Al que nadie nombra, se lo llevan. Y al amanecer, todos lo olvidan.
+
+¿Fue mi mamá, mi hermana o yo? 👇
 Parte 1 de 3.
 
 #historias #suspenso #misterio #terror #animacion3d
 
-**somos 2**
-Van a nacer dos bebés. Dos personas tienen que desaparecer. Y en mi casa vivimos tres 😰🚪
+**trece 2**
+En el papel decía: «Yo sé quién entregó a tu hermano». Y en la plaza, mi mamá levantó la mano 😰✋
 
-El pueblo ya votó. Mi mamá sirvió cuatro platos, se quedó mirando el cuarto… y lo guardó.
+Un hombre de noventa y un años lo tenía todo anotado. El nombre estaba en la última línea.
 
-¿Tú habrías abierto la puerta? 👇
+¿Ya lo habías adivinado? 👇
 Parte 2 de 3.
 
 #historias #suspenso #misterio #terror #animacion3d
 
-**somos 3**
-Mi mamá tenía que decir mi nombre para salvarme. Y se quedó callada 🖤🌑
+**trece 3**
+Mi mamá tenía que decir mi nombre para salvarme. Y no lo dijo 🖤🌑
 
-Del otro lado del letrero había más de cien personas esperando. Una de ellas era un niño en pijama.
+Del otro lado del letrero había más de cien personas de pie, en la oscuridad. Delante de todas, un niño en pijama.
 
 ¿Te diste cuenta de quién falta al final? 👇
 Parte 3 · Final.
 
 #historias #suspenso #plottwist #terror #animacion3d
 
-**413 completa (YouTube)** título: En mi pueblo siempre somos 413 (Historia completa)
-En mi pueblo siempre somos 413. Cuando nace alguien, esa misma noche alguien desaparece 🕯️🚪
+**413 completa (YouTube)** título: Alguien de mi casa entregó a mi hermano (Historia completa)
+Alguien de mi casa entregó a mi hermano de siete años. Y ninguno de los tres se acuerda de quién fue 🕯️🚪
 
-Él toca tres veces y pregunta quiénes viven aquí. Al que no nombran, se lo lleva, y a la mañana siguiente nadie se acuerda de esa persona. En mi casa vivimos tres. Pero hay cuatro camas.
+En mi pueblo siempre somos 413. Cuando nace alguien, esa misma noche tocan tres veces y preguntan quiénes viven aquí. Al que nadie nombra, se lo llevan, y cuando amanece todos lo olvidan. Hasta el que lo entregó.
 
-Historia completa. ¿A quién nombrarías tú primero? Te leo 👇
+Historia completa. ¿En qué momento supiste quién fue? Te leo 👇
 
 #historias #suspenso #misterio #terror #animacion3d
 
