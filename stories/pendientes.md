@@ -373,3 +373,9 @@ Diego vio las partes 1 y 2: «no engancha, no hay sorpresas, me aburrí»; despu
 - Parte 1 reiluminada y partes 2 y 3 animadas con esa misma luz. Textos de las 3 en `stories/publicar_series.md`. NO programar sin su visto bueno.
 - Métricas vistas ese día (Buffer): «¿Qué pasaría si todos se congelaran menos tú?» parte 1 en TikTok: 124.926 vistas, 9.853 me gusta, 628 compartidos, 242 comentarios, 58 s de media (de lejos lo mejor de la cuenta; YouTube 13.228). En Instagram gana «Nunca me des la mano»: 5.443 vistas, 59 guardados. Las series de 3 partes el mismo día en TikTok: parte 1 148-497 vistas, partes 2 y 3 122-157. En Instagram las series van parejas (1.670-2.259).
 
+## 1-ene-2027 (17:57 y 18:23): final nuevo de «Yo lo hago volar» parte 3
+- Diego: «haz que Darío no lo hagan volar al último segundo si no que se mate. Y el resto déjalo igual» y «Ponle gore a su muerte».
+- Se calló la línea 15 («Lo miré en el último segundo. Quedó colgando…») con `stories/cometa_3/ajuste.py` (correrlo siempre después de montar_voces.py); el resto de la voz y los tiempos no cambian. Tomas 38-42 y 45 nuevas en `cometa3.ts`: sonríe esperando la mirada, Leo le tapa los ojos a la niña, el piso se acerca, golpe detrás del público, charco de sangre y el discurso empapado. Sangre en `cosas_cometa.ts` (clase Sangre). Sin vísceras: las redes frenan lo más explícito.
+- Video: videos/2026-12-28/cometa_3_v2.mp4 (80,6 MB). Solo se rindió 71,87-84,90 s y se empalmó con el original.
+- ElevenLabs sin créditos hasta finales de enero (33.121 de 33.121 usados).
+

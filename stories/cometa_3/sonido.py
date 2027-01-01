@@ -1,4 +1,4 @@
-"""Sonido de «Yo lo hago volar», parte 3 (final). Empieza en re menor. En el cuarto de la niña la melodía suena en caja de música; el público se calla cuando Cometa queda colgando,
+"""Sonido de «Yo lo hago volar», parte 3 (final). Empieza en re menor. En el cuarto de la niña la melodía suena en caja de música; nadie mira a Cometa y el público se calla con el golpe,
 y cuando Leo se mira en el vidrio la misma melodía entra por fin en mayor con toda la orquesta.
 Uso: python3 stories/cometa_3/sonido.py → remo/public/cometa_3_p1.m4a"""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../engine"))
@@ -40,17 +40,21 @@ publico(n3, n5, .40, 4600); fanfarria(n3 + .08, .22, .38, 5); zum(n4 + .10, .55,
 # ═ Nosotros dos, no ═
 o1 = w(14, "nosotros") - .14; o2 = S(15) - .10
 publico(n5, o1, .54); tic(n5, o1, .22, .30, (50, 57, 62, 57), TI); fanfarria(n5 + .1, .32, .30, 5, False, 2); cama(ovacion_, o1, o2, .28, lp=700); cama(casaD, o1, o2, .16); mel(PZ, o1 + .08, [(0, 62, .15), (.2, 69, .15), (.4, 66, .15), (.6, 74, .15), (.95, 69, .15), (1.15, 62, .2)], .34); mel(GLK, o1 + .08, [(0, 86, .2), (.6, 90, .2), (1.15, 86, .3)], .14)
-# ═ A un metro del piso ═
-p1 = w(15, "en") - .06; p2 = w(15, "quedo") - .12; p3 = w(15, "temblando") - .12; p4 = w(15, "frente") - .12; p5 = S(16) - .18; ul = w(15, "ultimo") + .05
-viento(o2, p1, .70, 4200); mel(CL_, o2 + .25, [(k * .07, 81 - 2 * k, .08) for k in range(12)], .24); acorde(TR, [62, 68, 74], o2, p1 - o2, .30, at=.2); cama(ovacion_, p1, p2, .16, lp=600); nota(TI, 38, p1, .5, .3); mirada(ul + .10, .55, .56); vuelo(p2 - .05, .45, .4); golpe(p2 + .21, .28, 5200); sub(p2 + .21, .9); fx(IM + "m:spring-metal-hit-2302", p2 + .2, .10, .5, tono=1.3)
-viento(p2, p5, .14, 700); flota(p2 + .2, p5, .12); mel(CL_, p3 + .1, [(k * .11, 74 if k % 2 else 73, .10) for k in range(8)], .16); [flash_(p4 + z, .22) for z in (.08, .34, .52, .80, 1.02)]; nota(CB, 38, p3, p5 - p3, .26, at=.5)
+# ═ Nadie lo miró ═ (cambio del 1-ene-2027: nadie lo mira y se estrella)
+p1 = o2 + 1.40; p2 = o2 + 3.10; p3 = o2 + 4.05; ti = p3 + .46; p4 = p3 + 1.30; p5 = S(16) - .18
+viento(o2, p1, .74, 4200); mel(CL_, o2 + .45, [(k * .07, 81 - 2 * k, .08) for k in range(12)], .24); acorde(TR, [62, 68, 74], o2 + .42, p1 - o2 - .4, .32, at=.1); nota(TI, 38, o2 + .42, 1.0, .5)
+cama(ovacion_, p1, p2, .26, lp=800); viento(p1, p2, .20, 900); nota(CB, 37, p1, p2 - p1, .44, at=.3); acorde(STR, [49, 50, 56], p1 + .1, p2 - p1, .24, at=.8); [latido(p1 + .15 + .55 * k, .75) for k in range(3)]; fx(PF + "m:cloth-slide-out-1898", p1 + .42, .22, .4, tono=.8); solo(p1 + .1, .48, .22, MB, 4, 12)
+publico(p2, ti - .10, .46); viento(p2, ti - .08, 1.0, 5200); fx("risers/mi_reverse_sweep.mp3", ti - .98, .62, .88, sal=.02); acorde(TR, [56, 62, 63, 68], p2, ti - p2 - .1, .44, at=.6); [nota(TI, 38, p2 + .18 * k, .3, .34 + .05 * k) for k in range(7)]
+fx(IM + "m:body-impact-falling-into-the-sand-2498", ti, 1.0, 1.0, lp=3000); fx(IM + "cc0_dry-thud", ti, 1.0, .3, tono=.5, lp=700); golpe(ti, .55, 3000); sub(ti, 1.6); nota(TI, 36, ti, 1.6, 1.0); fx(IM + "m:falling-hit-on-gravel-756", ti + .06, .55, 1.0, lp=3600); acorde(BR, [37, 38, 49], ti, 1.1, .34, at=.02)
+fx(PF + "haz_crunchy_paper.mp3", ti + .01, .85, .30, tono=.55, lp=2600); fx(PF + "m:squishing-a-soggy-cloth-shirt-3167", ti + .03, .80, .9, tono=.75, lp=3400); [plas(p4 + .15 + .42 * k, .10, k % 3) for k in range(4)]
+viento(ti + .5, p5, .18, 800); cama(susurro_, ti + .55, p5, .10, lp=1600); nota(CB, 26, ti + .3, p5 - ti - .3, .34, at=.8); fx(PF + "m:cloth-slide-out-1898", p4 + .35, .10, .5, tono=1.5); mel(PI_, p4 + .55, [(0, 69, .5), (.55, 65, .5), (1.1, 62, .9)], .22)
 # ═ Nadie aplaudió ═
 q1_ = S(17) - .24; q2 = S(18) - .22; q3 = S(19) - .30; cz = w(18, "levantarlo") + .25
 viento(p5, q1_, .16, 900); fx("ambience/haz_Dog_Bark_Loud_3.mp3" if False else "animals/haz_Dog_Bark_Loud_3.mp3", p5 + .75, .025, .4, lp=1400); fx(AMB + "m:small-audience-weak-applause-521" if False else IM + "m:short-slap-or-clap-2167", p5 + .30, .0001, .1)
-cama(casaD, q1_, q3, .20); mel(CEL, q1_ + .2, [(0, 81, .3), (.3, 86, .7)], .18); mel(PI_, q2 + .1, [(0, 62, .4), (.5, 66, .4), (1.0, 69, .9)], .24); acorde(STR, [50, 57, 62, 66], q2 + .1, q3 - q2, .14, at=.5); fx(IM + "m:falling-hit-on-gravel-756", cz + .50, .36, .5, lp=2600); fx(IM + "cc0_dry-thud", cz + .50, .5, .2, tono=.6, lp=600); mel(CL_, cz + .55, [(0, 57, .14), (.15, 50, .3)], .20)
+cama(casaD, q1_, q3, .20); mel(CEL, q1_ + .2, [(0, 81, .3), (.3, 86, .7)], .18); mel(PI_, q2 + .1, [(0, 62, .4), (.5, 66, .4), (1.0, 69, .9)], .24); acorde(STR, [50, 57, 62, 66], q2 + .1, q3 - q2, .14, at=.5); nota(CB, 38, cz - .1, q3 - cz + .1, .34, at=.3)
 # ═ Volé yo ═
 r1 = w(19, "me") - .14; r2 = w(19, "y") - .10; r3 = w(19, "vole") - .16; top = r3 + 1.75
 cama(casaD, q3, r3, .14); pasos(q3 + .1, r1 - .2, .42, .30, 1.0, 1800, .2); solo(q3 + .2, .44, .28, PI_, 4); acorde(STR, [50, 57, 62, 66], q3 + .1, r1 - q3, .13, at=.6); mirada(w(19, "mire") - .08, 1.0, .56); acorde(STR, [46, 53, 58, 62], r1, r2 - r1, .20, at=.4); acorde(STR, [45, 52, 57, 61, 64], r2, r3 - r2 + .05, .30, at=.5); acorde(CH, [57, 61, 64], r2, r3 - r2, .26, at=.6); flota(r2, r3, .16); fx(WH + "m:cinematic-suspense-swell-786", r3 - 1.0, .30, 1.1, lp=4200); mel(HARP, r3 - .42, [(k * .06, m, .4) for k, m in enumerate((57, 61, 64, 69, 73, 76, 81))], .30)
 zum(r3 - .05, .70, 1.9); viento(r3, END, .36, 3200); golpe(r3 + .05, .20, 6000); fanfarria(r3 + .06, .34, .56, 5); mel(STR, r3 + .06, [(a * .34, m + 12, d * .34) for a, m, d in FAN], .44); acorde(CH, [62, 66, 69, 74], r3 + .06, 1.7, .36, at=.05); [nota(TI, 38 if k % 2 == 0 else 45, r3 + .06 + k * .34, .5, .5) for k in range(5)]
 acorde(BR, [50, 57, 62, 66, 69], top, 1.2, .34, at=.03); acorde(STR, [50, 57, 62, 66, 74, 78], top, END - top, .36, at=.05); acorde(CH, [62, 66, 69, 74], top, END - top, .30, at=.1); nota(TI, 38, top, 1.4, .8); nota(CB, 38, top, END - top, .50, at=.05); mel(HARP, top + .05, [(k * .07, m, .6) for k, m in enumerate((62, 66, 69, 74, 78, 81, 86, 90))], .34); solo(top + 1.0, .22, .34, GLK, 5, 12); [nota(MB, m, top + 1.0 + a * .22, d * .25, .34) for a, m, d in [(0, 74, .5), (.5, 81, .5), (1, 86, 1.5), (2.5, 88, .5), (3, 90, 2.0)]]
-mezclar("cometa_3_p1.m4a", silencios=((h4, mi, .5), (p5 + .05, q1_, .5)), corte=END - .02, musica=-5.2)
+mezclar("cometa_3_p1.m4a", silencios=((h4, mi, .5), (ti - .11, ti - .01, .15), (p5 + .05, q1_, .5)), corte=END - .02, musica=-5.2)
