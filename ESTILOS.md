@@ -17,6 +17,7 @@ Vale para los dos: guion completo aprobado por Diego antes de animar, sin cambia
 **Con qué se hace**: Blender arma el escenario y calcula su luz real (`engine/blender/sets_carcel.py`, Cycles); los muñecos, la cámara y la animación van en Three.js (`remo/src/bloques/`, con la cámara de cine de `remo/src/redondos/motor.ts`).
 - Muñecos de bloques PROPIOS con cantos redondeados, codos, rodillas y dedos que doblan, nariz y orejas. Nada de proporciones, caras o ropa de juegos conocidos.
 - La cara se dibuja en cada cuadro (`CARAS`: calma, grito, súplica, pícaro, monstruo…): ojos grandes con brillo, cejas, sudor, lágrimas, barba, dientes. Pelo de mechones gruesos.
+- **LUZ FIJA (pedida por Diego el 1-ene-2027): la de «Nunca me des la mano», siempre.** Atardecer, noche o penumbra con un foco cálido; nunca mediodía, cielo claro ni blancos quemados. Medida: brillo medio .32-.37 (de 0 a 1), quemado ≤ .02.
 - Luz de cine: fría dentro, cálida fuera, contraluz, desenfoque de fondo y brillo en las lámparas.
 - Cámara con intención: primerísimo plano → alejarse de golpe → plano de los dos → acercamiento final. Un corte cada 1 a 3 s.
 - Subtítulos de UNA palabra, arriba (y = 318), con un color por personaje (narrador blanco, criatura ámbar).

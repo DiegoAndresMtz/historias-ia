@@ -5,8 +5,8 @@ Una línea sin pausa propia conserva la pausa natural de la toma si la anterior 
 import json, os, re, subprocess, sys, unicodedata, numpy as np, soundfile as sf
 D = os.path.abspath(sys.argv[1]); C = json.load(open(D + "/pausas.json")); A = os.path.normpath(D + "/" + C["audios"]) + "/"; R = os.path.dirname(os.path.dirname(D)); SR = 44100; slug = os.path.basename(D)
 J = json.load(open(A + "voces.json")); n = lambda s: re.sub(r"[^a-z0-9]", "", "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c)))
-L = [l.strip().split(": ", 1) for l in open(D + "/guion.txt") if ": " in l]; V = {}; W = {}
-for k in sorted(set(C["voz"][q] for q, _ in L)):
+L = [l.strip().split(": ", 1) for l in open(D + "/guion.txt") if ": " in l]; V = {}; W = {}; VL = C.get("voz_linea", {}); L = [(q, t, VL.get(str(i), C["voz"].get(q))) for i, (q, t) in enumerate(L)]   # "voz_linea": {"6": "brunoN"} cambia la toma de una sola línea
+for k in sorted(set(k for _, _, k in L)):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", A + k + ".mp3", "-ac", "1", "-ar", str(SR), A + k + ".wav"], check=True); x = sf.read(A + k + ".wav")[0]; V[k] = x * .13 / np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)); d = len(x) / SR
     m = min(J["media"], key=lambda m: abs(m["duration_secs"] - d)); P = []; dentro = False
     if "words" in m:
@@ -16,7 +16,7 @@ for k in sorted(set(C["voz"][q] for q, _ in L)):
             if not dentro and t: P.append([t, w["start"], w["end"]])
             if t.endswith("]"): dentro = False
     else:
-        a = A + "al_" + k; os.makedirs(a + "/v", exist_ok=True); open(a + "/guion.txt", "w").write("\n".join(t for q, t in L if C["voz"][q] == k)); subprocess.run(["cp", A + k + ".mp3", a + "/v/v.mp3"], check=True)
+        a = A + "al_" + k; os.makedirs(a + "/v", exist_ok=True); open(a + "/guion.txt", "w").write("\n".join(t for q, t, k_ in L if k_ == k)); subprocess.run(["cp", A + k + ".mp3", a + "/v/v.mp3"], check=True)
         r = subprocess.run([sys.executable, R + "/engine/alinear.py", a, "v/v.mp3"], capture_output=True, text=True); assert r.returncode == 0, r.stderr[-800:]; print(k, r.stdout.split("\n")[0]); P = [w for l in json.load(open(a + "/v/timeline.json"))["lines"] for w in l["words"]]
     j = 0                                                               # palabras que el alineador dejó pegadas en el mismo instante: se reparten por largo y pausas
     while j < len(P):
@@ -29,10 +29,10 @@ for k in sorted(set(C["voz"][q] for q, _ in L)):
     W[k] = P
 i = {}
 for k in W:                                                             # dónde empieza esta parte dentro de la toma
-    p = [n(x) for q, t in L if C["voz"][q] == k for x in t.split()][:6]; z = [n(x[0]) for x in W[k]]; i[k] = next(j for j in range(len(z)) if z[j:j + len(p)] == p)
+    p = [n(x) for q, t, k_ in L if k_ == k for x in t.split()][:6]; z = [n(x[0]) for x in W[k]]; i[k] = next(j for j in range(len(z)) if z[j:j + len(p)] == p)
 LN = []
-for q, tx in L:
-    k = C["voz"][q]; ws = []
+for q, tx, k in L:
+    ws = []
     for p in tx.split(): w = W[k][i[k]]; assert n(w[0]) == n(p), (q, p, w); ws.append([p, w[1], w[2]]); i[k] += 1
     LN.append(dict(v=q, k=k, w=ws, text=tx))
 env = {k: np.array([np.sqrt(np.mean(x[a:a + 220] ** 2)) for a in range(0, len(x), 220)]) for k, x in V.items()}

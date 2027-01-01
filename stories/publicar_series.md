@@ -204,3 +204,31 @@ A él lo siguen cuarenta millones. A mí, uno. Lo tengo desde que nací y nadie 
 Parte 1 de 3.
 
 #historias #suspenso #misterio #plottwist #animacion3d
+
+**seguidor 2 (texto):**
+Le quité toda la fuerza al hombre más querido del mundo. Y era mi hermano 💔⚡
+
+Cada vez que yo la uso, alguien se apaga. Así que se lo conté a la única persona en la que confiaba.
+
+¿Tú a quién se lo habrías contado? 👇
+Parte 2 de 3 · El final sale esta noche.
+
+#historias #suspenso #misterio #traicion #animacion3d
+
+**seguidor 3 (texto):**
+Solo me queda un seguidor. Y está a punto de soltarse 🏙️🤝
+
+Dos personas colgando de mis manos. Una sola regla: a quien sigues, le das todo.
+
+¿A quién habrías soltado tú? 👇
+Parte 3 · Final.
+
+#historias #suspenso #misterio #plottwist #animacion3d
+
+**YouTube (las 3 partes juntas, a mano):**
+Título: Solo puedes seguir a UNA persona en toda tu vida (historia completa)
+Descripción: En este mundo solo puedes seguir a una persona. Una. En toda tu vida. Y a esa persona le das tu fuerza. Al hombre más querido del mundo lo siguen cuarenta millones. A mí, uno. Lo tengo desde el día que nací, y nadie me quiere decir quién es.
+¿A quién seguirías tú? Te leo en los comentarios.
+#historias #suspenso #misterio #animacion3d
+Voz: elevenlabs.io
+

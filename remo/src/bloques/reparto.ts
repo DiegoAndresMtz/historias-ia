@@ -161,3 +161,19 @@ export const SEGU: Record<string, LookB> = {
   agente: SIM({piel: '#e9b48f', pelo: '#c9c6c2', peinado: 'atras', ropa: 'traje', c1: '#22397f', c2: '#f4f0e6', c3: '#f0b43a', pant: '#22397f', zap: '#15161b', lentes: true, nombre: 'AGEN'}),
   doc1: MANO.doc1, doc2: MANO.doc2, senor: MANO.senor, tipo: MANO.tipo, g1: MANO.g1, g2: MANO.g2, g3: MANO.g3, g4: MANO.g4, g5: MANO.g5, g6: MANO.g6, irene: TOMA.irene, cartero: TOMA.cartero,
 };
+// partes 2 y 3 de «Tengo un solo seguidor»: Bruno niño, la dueña de la Agencia, los hombres de negro y los niños de la fila
+export const SEGU2: Record<string, LookB> = {...SEGU,
+  brunoN: SIM({...FAM, peinado: 'rizos', ropa: 'hoodie', c1: '#d9a03a', c2: '#7a3f2a', c3: '#7a3f2a', pant: '#4a5a78', zap: '#7a3f2a', nombre: 'BRNI', esc: .66, cabeza: 1.24}),
+  brunoK: SIM({...FAM, peinado: 'rizos', ropa: 'heroe', emblema: 'persona', c1: '#22397f', c2: '#182a60', c3: '#f0b43a', pant: '#22397f', zap: '#f0b43a', capa: ['#f4eedd', '#f0b43a'], guante: '#f0b43a', nombre: 'BRKI', esc: .68, cabeza: 1.24}),
+  duena: SIM({piel: '#ecc9ae', pelo: '#1c171d', peinado: 'atras', ropa: 'traje', c1: '#8a1f33', c2: '#efe6d8', c3: '#f0b43a', pant: '#8a1f33', zap: '#15161b', labios: '#a81f2e', pest: true, cejas: 1.25, esc: 1.08, nombre: 'DUEN'}),
+  h1: SIM({piel: '#e0a884', pelo: '#1b1a1f', peinado: 'atras', ropa: 'traje', c1: '#191a21', c2: '#e4dfd4', c3: '#191a21', pant: '#14151b', zap: '#0d0e12', lentes: true, guante: '#14151b', nombre: 'H1', esc: 1.10, brazo: 1.15}),
+  h2: SIM({piel: '#a86f4c', pelo: '#17141a', peinado: 'calvo', ropa: 'traje', c1: '#191a21', c2: '#e4dfd4', c3: '#191a21', pant: '#14151b', zap: '#0d0e12', lentes: true, guante: '#14151b', nombre: 'H2', esc: 1.14, brazo: 1.2}),
+  h3: SIM({piel: '#f0cdb2', pelo: '#7a4a2a', peinado: 'lado', bigote: '#7a4a2a', ropa: 'traje', c1: '#191a21', c2: '#e4dfd4', c3: '#191a21', pant: '#14151b', zap: '#0d0e12', lentes: true, guante: '#14151b', nombre: 'H3', esc: 1.08, brazo: 1.15}),
+  n1: SIM({piel: '#a86f4c', pelo: '#17141a', peinado: 'coletas', c1: '#e0607a', pest: true, nombre: 'NN1', esc: .62, cabeza: 1.24}), n2: SIM({piel: '#f1c7a8', pelo: '#e8b53a', peinado: 'grena', c1: '#4f9a8a', nombre: 'NN2', esc: .66, cabeza: 1.24}), n3: SIM({piel: '#c98a5e', pelo: '#221a18', peinado: 'cresta', c1: '#7a4fa0', nombre: 'NN3', esc: .60, cabeza: 1.26}),
+};
+export const SEGU3: Record<string, LookB> = {...SEGU2,
+  nicoH: SIM({...FAM, peinado: 'rizos', ropa: 'heroe', emblema: 'persona', c1: '#1a1b24', c2: '#101118', c3: '#c9443a', pant: '#1a1b24', zap: '#c9443a', capa: ['#a8322c', '#1a1b24'], guante: '#c9443a', nombre: 'NICH', ojera: '#6a4a60', cejas: 1.15, esc: 1.04, brazo: 1.12}),
+  liaN: SIM({piel: '#f3cdb0', pelo: '#a8442a', peinado: 'coletas', c1: '#f2c04a', c2: '#f4eedd', c3: '#3f6fa0', pant: '#3f6fa0', zap: '#f4eedd', nombre: 'LIAN', pest: true, pecas: true, esc: .64, cabeza: 1.24}),
+  mamaL: SIM({piel: '#eec6ab', pelo: '#8f3a26', pelo2: '#b9a69a', peinado: 'mono', ropa: 'vestido', c1: '#4f8f8a', c2: '#fff1dc', c3: '#fff1dc', pant: '#eec6ab', zap: '#7a5a42', nombre: 'MAML', pest: true, pecas: true, ojera: '#8a5a70', esc: .98}),
+  brunoC: SIM({...FAM, peinado: 'rizos', barba: 1, ropa: 'civil', c1: '#6f7a5a', c2: '#f4eedd', c3: '#f4eedd', pant: '#4a4238', zap: '#3a2a20', nombre: 'BRUC', cejas: 1.35, esc: 1.17, brazo: 1.26, ojera: '#7a5a60'}),
+};
