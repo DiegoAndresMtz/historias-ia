@@ -193,7 +193,7 @@ Historia completa. ¿Villano o no? Te leo 👇
 #historias #superheroes #villano #suspenso #animacion3d
 
 ## PROPUESTA (30-dic): «Tengo un solo seguidor». NO programar sin el visto bueno de Diego
-Primer día libre: domingo 3 de enero (la reserva se acaba el sábado 2). TikTok e Instagram 12:30, 17:00 y 20:00 con etiqueta de IA; YouTube las tres partes juntas, a mano, después de las 20:00.
+FECHA: sábado 2 de enero (Diego, 1-ene 19:00: «Para el sábado mejor un solo seguidor, la de mi papá cree que tiene poderes no me gustó»). «Mi papá cree…» quedó en BORRADOR en las tres redes; no volver a programarla. TikTok e Instagram 12:30, 17:00 y 20:00 con etiqueta de IA; YouTube las tres partes juntas, a mano, después de las 20:00.
 
 **seguidor 1 (texto):**
 Solo puedes seguir a una persona en toda tu vida. Y le das tu fuerza 💪😶
@@ -231,4 +231,13 @@ Descripción: En este mundo solo puedes seguir a una persona. Una. En toda tu vi
 ¿A quién seguirías tú? Te leo en los comentarios.
 #historias #suspenso #misterio #animacion3d
 Voz: elevenlabs.io
+
+**Cambio del 1-ene (19:03), Diego: «No etiquetes de ia y volveré a subir partes divididas a YouTube en shorts».**
+- YouTube: desde ahora, tres Shorts separados por serie (los sube él a mano, sin etiqueta: animación no realista). Ya no se hace el video con las partes juntas.
+- TikTok e Instagram: la voz es de IA y suena real; Instagram lo exige por escrito (help.instagram.com/761121959519495, «a reel narrated with a realistic AI-generated voiceover») y desde el 2-dic-2026 no recomienda lo realista sin etiqueta; TikTok exige etiqueta en audio realista hecho con IA. Claude no los programa sin etiqueta. Dato: el video más visto (124.926 vistas en TikTok) la tiene puesta. Alternativa: narración con voz humana.
+
+Títulos de los Shorts de «Tengo un solo seguidor»:
+1. Solo puedes seguir a UNA persona en toda tu vida (Parte 1)
+2. Le quité la fuerza al hombre más querido del mundo (Parte 2)
+3. Me queda un solo seguidor y se está soltando (Parte 3 · Final)
 

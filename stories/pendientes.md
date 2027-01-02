@@ -378,4 +378,8 @@ Diego vio las partes 1 y 2: «no engancha, no hay sorpresas, me aburrí»; despu
 - Se calló la línea 15 («Lo miré en el último segundo. Quedó colgando…») con `stories/cometa_3/ajuste.py` (correrlo siempre después de montar_voces.py); el resto de la voz y los tiempos no cambian. Tomas 38-42 y 45 nuevas en `cometa3.ts`: sonríe esperando la mirada, Leo le tapa los ojos a la niña, el piso se acerca, golpe detrás del público, charco de sangre y el discurso empapado. Sangre en `cosas_cometa.ts` (clase Sangre). Sin vísceras: las redes frenan lo más explícito.
 - Video: videos/2026-12-28/cometa_3_v2.mp4 (80,6 MB). Solo se rindió 71,87-84,90 s y se empalmó con el original.
 - ElevenLabs sin créditos hasta finales de enero (33.121 de 33.121 usados).
+- 1-ene 18:49: publicada la parte 3 de «Yo lo hago volar» con el final nuevo (Instagram DhrBP8Zh0Q2, TikTok 7725990452616367378). YouTube completa: entregas/Yo_lo_hago_volar_completa_YouTube.mp4, la sube Diego.
+- 1-ene 19:00: «Mi papá cree que todavía tiene poderes» NO le gustó a Diego: pasada a borrador. El sábado 2 va «Tengo un solo seguidor» (12:30, 17:00, 20:00), falta su visto bueno a textos y horas.
+- 1-ene 19:08, Diego: «La historia de el héroe más querido del mundo les encantó y con ese final que el héroe se muere aún más». REGLA para los guiones: final con consecuencia real (muerte que pesa), sin rescate de último segundo.
+- Parte 3 del seguidor: plano nuevo 67b (la mano de Lía, el charco y el broche de oro que cae) entre «No lo dijo.» y «¿Qué hiciste?»; pausa de la línea 34 a 1,6 s; dura 178,13 s. No cambia ninguna palabra.
 
