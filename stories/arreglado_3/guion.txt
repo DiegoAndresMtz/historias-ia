@@ -1,28 +1,29 @@
-NARRADOR: Un edificio de cuarenta pisos se acaba de arrancar del suelo. Y viene hacia ti.
-NARRADOR: Levantas las dos manos. Lo detienes a un metro de tu cara. Y entonces Gael lo arregla. Las paredes se cierran. Las ventanas se borran. Contigo adentro.
-NARRADOR: Sales rompiendo el techo. Te lanza un puente. Lo detienes. Te lanza un tren. Lo detienes. Detienes los autos, los vidrios, los cables. Detienes hasta la lluvia.
-NARRADOR: Durante un segundo, todo lo que hay en la ciudad está quieto, en el aire, alrededor de ustedes dos.
-NARRADOR: Y lo sueltas todo encima de él.
-NARRADOR: Cuando baja el polvo, Gael tiene un brazo roto. Se lo toca. Una línea de oro. Se levanta.
-NARRADOR: Le rompes una pierna. Oro. Le rompes las costillas. Oro. Cada vez que lo rompes, se arregla. Y cada vez le queda menos cara y más oro.
+NARRADOR: El colegio donde se conocieron ya no existe. Y ustedes dos están cayendo.
+NARRADOR: Pero tú no caes. Tú eres luz. Lo agarras de la ropa y lo subes, hasta donde el cielo es negro y ya no hay aire. Le das mil golpes en un segundo. Y a él le basta con darte uno. Te roza el hombro. Y ese pedazo de ti se apaga.
+NARRADOR: Caen sobre la ciudad, como un meteoro. Él borra los primeros diez pisos de un edificio, y te deja caer encima los otros treinta. Tú los cortas en el aire, con un rayo. Él borra la calle. Borra el puente. Borra hasta la lluvia.
+NARRADOR: Entonces haces algo que nunca habías hecho. Te tragas toda la luz. Se apagan las ventanas. Se apagan los autos. Se apaga la Luna. Durante un segundo, el mundo entero está a oscuras.
+NARRADOR: Y la sueltas toda encima de él.
+NARRADOR: Cuando vuelves a ver, Gael sigue de pie. Puso el brazo izquierdo delante, y borró tu luz. Pero las dos cosas desaparecen. Ya no tiene ese brazo. Ya no tiene media cara. Y donde había cara, no hay nada.
 GAEL: ¿Ya te cansaste de salvarlos? Míralos.
-NARRADOR: Abajo hay miles de personas. Están en la calle, entre los escombros. Ninguna corre. Todas sonríen.
-NARRADOR: Entonces haces lo único que te falta. Dejas de defenderte. Un vidrio te cruza la espalda. Sigues. Otro, la pierna. Sigues. Hasta que llegas a él, y le pones la mano en el pecho.
-NARRADOR: Tú detienes un camión. Detienes un tren. Y también puedes detener un corazón.
+NARRADOR: Abajo hay miles de personas, entre los escombros, con su punto negro en la frente. Ninguna corre. Todas sonríen.
+NARRADOR: Entonces haces lo único que te falta. Dejas de cuidarte. Te borra un pedazo de la pierna. Sigues. Te borra un pedazo del costado. Sigues. Hasta que llegas a él, y le pones la mano en el pecho.
+NARRADOR: Esa mano corta el acero. Corta un edificio. Y debajo solo hay un corazón.
 NARRADOR: Lo sientes en la palma. Está asustado. Late igual que aquella noche en la carretera.
 GAEL: Hazlo.
-NARRADOR: Un segundo. Con un segundo salvabas al mundo entero.
+NARRADOR: Un rayo. Con un solo rayo salvabas al mundo entero.
+NARRADOR: Y la mano se te apaga.
 TÚ: No puedo. Eres mi hermano.
 GAEL: Ya lo sé. Por eso pierdes.
-NARRADOR: Y te puso la mano en la frente.
+NARRADOR: Y te puso un dedo en la frente.
 NARRADOR: Hoy no hay guerras. No hay cárceles. No hay hambre. Los que no se dejaron arreglar, ya no están. Nadie pregunta cuántos eran. A las ocho de la mañana, todo el planeta se levanta, al mismo tiempo, sonriendo.
-NARRADOR: Tú vives en una casa bonita, frente a un lago. Tienes una línea de oro que te baja por la mitad de la cara. Y todas las noches, alguien se sienta al lado de tu cama, y te cuenta esta historia.
+NARRADOR: Tú vives en una casa bonita, frente a un lago. Tienes un punto negro en la frente, del tamaño de una moneda. Y todas las noches, alguien se sienta al lado de tu cama, y te cuenta esta historia.
 NARRADOR: Te la cuento yo.
 GAEL: Te la cuento para ver si te duele. Si no te duele, es que quedaste bien.
 NARRADOR: Y todas las noches, cuando termino, me preguntas lo mismo.
 TÚ: ¿Y quién ganó?
 GAEL: Los dos.
 NARRADOR: Y sonríes. Como todos.
-NARRADOR: Pero hoy, mientras sonreías, se te salió una lágrima.
-NARRADOR: La detuviste con la mano. Se quedó quieta, en el aire.
+NARRADOR: Pero hoy te conté algo que nunca te había contado.
+GAEL: En el camión sí había alguien. Era un señor. Me miró.
+NARRADOR: Seguiste sonriendo. Y se te salió una lágrima. Y la lágrima brillaba.
 GAEL: Tranquilo, hermano. Mañana te arreglo otra vez.
