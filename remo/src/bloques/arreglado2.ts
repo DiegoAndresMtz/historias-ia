@@ -9,7 +9,7 @@ const ATA: Record<string, [PoseB, PoseB]> = {d: [PO.carga, PO.puno], i: [PO.carg
 const REA: Record<string, PoseB> = {rec: PO.recibe, blo: PO.bloqueo, dob: PO.dobla, esq: {inc: -.62, cab: [.30, .2, 0], mI: [-.58, .90, .26], mD: [.56, .84, .10], baja: .12, pI: [-.20, 0, .42], pD: [.20, 0, .08]}};
 export abstract class Pelea extends Arre {
   ev: any = {}; llm!: Llamarada; lul!: LunaLejos; kil!: Kilo; nub!: Nubes;
-  utileria() { super.utileria(); this.llm = new Llamarada(); this.add(this.llm.m); this.lul = new LunaLejos(); this.add(this.lul.m); this.kil = new Kilo(); this.add(this.kil.m); this.nub = new Nubes(); this.add(this.nub.m); const C: Record<string, THREE.Object3D> = {cab: cables(), cor: corazon(), par: pared()}; for (const k in C) this.co[k] = this.add(C[k]); }
+  utileria() { super.utileria(); this.llm = new Llamarada(); this.add(this.llm.m); this.lul = new LunaLejos(); this.add(this.lul.m); this.kil = new Kilo(); this.add(this.kil.m); this.nub = new Nubes(); this.add(this.nub.m); const C: Record<string, THREE.Object3D> = {cab: cables(), cor: corazon(), par: pared()}; for (const k in C) this.co[k] = this.add(C[k]); C.par.traverse(o => { o.receiveShadow = false; }); }
   // cadena de poses: cada clave arranca en su tiempo y tarda `d` en llegar
   posa(t: number, ks: [number, PoseB, number?, any?, boolean?][]): PoseB { let r = ks[0][1]; for (let i = 1; i < ks.length; i++) if (t >= ks[i][0]) r = mez(r, ks[i][1], ease(ks[i][3] || 'out', clamp((t - ks[i][0]) / (ks[i][2] ?? .12)))); return r; }
   // coreografía de golpes: q quién pega ('s' Sol, 'g' Gael), m con qué, r cómo lo recibe el otro
