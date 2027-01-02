@@ -382,4 +382,5 @@ Diego vio las partes 1 y 2: «no engancha, no hay sorpresas, me aburrí»; despu
 - 1-ene 19:00: «Mi papá cree que todavía tiene poderes» NO le gustó a Diego: pasada a borrador. El sábado 2 va «Tengo un solo seguidor» (12:30, 17:00, 20:00), falta su visto bueno a textos y horas.
 - 1-ene 19:08, Diego: «La historia de el héroe más querido del mundo les encantó y con ese final que el héroe se muere aún más». REGLA para los guiones: final con consecuencia real (muerte que pesa), sin rescate de último segundo.
 - Parte 3 del seguidor: plano nuevo 67b (la mano de Lía, el charco y el broche de oro que cae) entre «No lo dijo.» y «¿Qué hiciste?»; pausa de la línea 34 a 1,6 s; dura 178,13 s. No cambia ninguna palabra.
+- 1-ene 20:54: las 3 partes de «Tengo un solo seguidor» terminadas y entregadas (172, 178 y 178 s; videos/2027-01-01/seguidor_parte{1,2,3}.mp4). Falta: su sí para programarlas el sábado 2 en TikTok e Instagram CON etiqueta (12:30, 17:00, 20:00). YouTube: tres Shorts, los sube él.
 
