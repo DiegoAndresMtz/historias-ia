@@ -177,3 +177,21 @@ export const SEGU3: Record<string, LookB> = {...SEGU2,
   mamaL: SIM({piel: '#eec6ab', pelo: '#8f3a26', pelo2: '#b9a69a', peinado: 'mono', ropa: 'vestido', c1: '#4f8f8a', c2: '#fff1dc', c3: '#fff1dc', pant: '#eec6ab', zap: '#7a5a42', nombre: 'MAML', pest: true, pecas: true, ojera: '#8a5a70', esc: .98}),
   brunoC: SIM({...FAM, peinado: 'rizos', barba: 1, ropa: 'civil', c1: '#6f7a5a', c2: '#f4eedd', c3: '#f4eedd', pant: '#4a4238', zap: '#3a2a20', nombre: 'BRUC', cejas: 1.35, esc: 1.17, brazo: 1.26, ojera: '#7a5a60'}),
 };
+
+// «El mundo está arreglado»: tú (el Sol), Gael (la antimateria) y la gente de su ciudad
+const TUY = {piel: '#eebd94', pelo: '#a8642a', peinado: 'revuelto', brillo: '#ffe08a', nombre: 'TUYO'} as const, GAE = {piel: '#e3b596', pelo: '#17151d', peinado: 'asim', brillo: '#b99aff', ojera: '#5a4a72', nombre: 'GAELX', cejas: 1.2} as const;
+export const ARRE: Record<string, LookB> = {
+  tu: SIM({...TUY, ropa: 'hoodie', c1: '#e0a02c', c2: '#fff1dc', c3: '#fff1dc', pant: '#3f5578', zap: '#f4eedd'}),
+  gael: SIM({...GAE, ropa: 'hoodie', c1: '#343a4e', c2: '#b9a8e0', c3: '#b9a8e0', pant: '#23252e', zap: '#15161b'}),
+  sol: SIM({...TUY, ropa: 'heroe', emblema: 'sol', c1: '#f3e7cf', c2: '#e0781e', c3: '#ffb928', pant: '#f3e7cf', zap: '#e0781e', guante: '#e0781e', capa: ['#e06a1a', '#ffc24a'], nombre: 'SOLT'}),
+  anti: SIM({...GAE, ropa: 'saco', c1: '#1c1a26', c2: '#4a3478', c3: '#4a3478', pant: '#15141c', zap: '#0d0c12', nombre: 'ANTIG', esc: 1.03}),
+  tuN: SIM({...TUY, ropa: 'hoodie', c1: '#e0a02c', c2: '#fff1dc', c3: '#fff1dc', pant: '#4a6a9a', zap: '#d9493a', nombre: 'TUYN', esc: .62, cabeza: 1.26}),
+  gaelN: SIM({...GAE, ropa: 'civil', c1: '#5a6a8a', c2: '#d9dce6', c3: '#d9dce6', pant: '#3a3a44', zap: '#22232b', nombre: 'GAEN', esc: .60, cabeza: 1.26}),
+  nino: SIM({piel: '#c98a5e', pelo: '#2a1a16', peinado: 'rizos', ropa: 'hoodie', c1: '#c9503a', c2: '#fff1dc', c3: '#fff1dc', pant: '#4a5a78', zap: '#f4eedd', brillo: '#ffe08a', nombre: 'NINOF', esc: .60, cabeza: 1.26, pecas: true}),
+  mamaG: SIM({piel: '#e6bb9c', pelo: '#2a242c', pelo2: '#8f8a92', peinado: 'mono', ropa: 'vestido', c1: '#6f5a9a', c2: '#fff1dc', c3: '#fff1dc', pant: '#e6bb9c', zap: '#5a3a4a', pest: true, nombre: 'MAMG', esc: .95}),
+  ladron: SIM({piel: '#d9a884', pelo: '#2b211e', peinado: 'gorro', pelo2: '#3a4a3f', barba: 1, ropa: 'hoodie', c1: '#4f5a48', c2: '#2b2f28', c3: '#2b2f28', pant: '#2f2f36', zap: '#17171c', nombre: 'LADRO', cejas: 1.3, ojera: '#6a5a4a'}),
+  pol1: SIM({piel: '#e9b48f', pelo: '#4a3226', peinado: 'lado', ropa: 'guardia', c1: '#39537f', c2: '#1b2433', c3: '#1b2433', pant: '#1f2b45', zap: '#111218', nombre: 'POL1', esc: 1.05}), pol2: SIM({piel: '#a86f4c', pelo: '#17141a', peinado: 'mono', ropa: 'guardia', c1: '#39537f', c2: '#1b2433', c3: '#1b2433', pant: '#1f2b45', zap: '#111218', nombre: 'POL2', pest: true}),
+  juez: SIM({piel: '#ecc6a8', pelo: '#c9c6c2', peinado: 'atras', ropa: 'saco', c1: '#16161c', c2: '#f4f0e6', c3: '#f4f0e6', pant: '#16161c', zap: '#0d0e12', lentes: true, nombre: 'JUEZ', cejas: 1.3}), juez2: SIM({piel: '#b87a54', pelo: '#4a4248', peinado: 'mono', ropa: 'saco', c1: '#16161c', c2: '#f4f0e6', c3: '#f4f0e6', pant: '#16161c', zap: '#0d0e12', pest: true, nombre: 'JUE2'}),
+  camio: SIM({piel: '#dca07a', pelo: '#8f8a86', peinado: 'calvo', bigote: '#8f8a86', ropa: 'civil', c1: '#8a4f3a', c2: '#e8e0cc', c3: '#e8e0cc', pant: '#3a4a66', zap: '#3a2a20', nombre: 'CAMIO', cejas: 1.3}),
+  n1: SEGU2.n1, n2: SEGU2.n2, tipo: MANO.tipo, senor: MANO.senor, g1: MANO.g1, g2: MANO.g2, g3: MANO.g3, g4: MANO.g4, g5: MANO.g5, g6: MANO.g6, irene: TOMA.irene, vecina: SEGU.rosa,
+};

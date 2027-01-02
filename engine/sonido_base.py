@@ -68,17 +68,18 @@ def nota(inst, m, t, d, v=.5, at=.0, lp=None, r=.25):
     b = min(len(E.mus), a + len(x)); E.mus[a:b] += x[:b - a] * v; E.mrev[a:b] += x[:b - a] * v * r
 def acorde(inst, ms, t, d, v, **k): [nota(inst, m, t, d, v, **k) for m in ms]
 def mezclar(salida, silencios=(), corte=None, musica=-6, gfx=.70, gamb=1.0):
-    v = sf.read(f"{E.D}/build/p1/voz.wav")[0].astype(float); N = E.N; v = np.pad(v, (0, max(0, N - len(v))))[:N]
+    fv = f"{E.D}/build/p1/voz.wav"; mudo = not os.path.exists(fv); v = np.zeros(E.N) if mudo else sf.read(fv)[0].astype(float); N = E.N;      # sin voz todavía: solo música, efectos y ambiente v = np.pad(v, (0, max(0, N - len(v))))[:N]
     rng = np.random.default_rng(1); it = np.arange(int(1.9 * SR)) / SR; ir = rng.normal(0, 1, len(it)) * np.exp(-it * 3.4); ir = filt(ir, "low", 5200); ir /= np.sqrt((ir ** 2).sum())
     FX = (E.fxb + fftconvolve(E.rev, ir)[:len(E.fxb)])[:N]; MU = filt((E.mus + fftconvolve(E.mrev, ir)[:len(E.mus)] * .8)[:N], "high", 45); H = 441; M = N // H
     e = np.abs(v[:M * H]).reshape(M, H).max(1); ev = np.zeros(M); k = 0.0
     for i in range(M): k += (e[i] - k) * (.5 if e[i] > k else .045); ev[i] = k
-    ev = np.clip(ev / np.percentile(ev[ev > .02], 80), 0, 1); up = lambda g: np.interp(np.arange(N), np.arange(M) * H + H / 2, g)
-    vr = np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); mr = np.sqrt(np.mean(MU[np.abs(MU) > 1e-3] ** 2)); MU = MU / mr * vr * 10 ** (musica / 20) * up(1 - .52 * ev); FX = np.tanh(FX * 1.25) * gfx * up(1 - .42 * ev); AM = E.amb * gamb * up(1 - .35 * ev)
+    ev = np.zeros(M) if mudo else np.clip(ev / np.percentile(ev[ev > .02], 80), 0, 1); up = lambda g: np.interp(np.arange(N), np.arange(M) * H + H / 2, g)
+    vr = .11 if mudo else np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); mr = np.sqrt(np.mean(MU[np.abs(MU) > 1e-3] ** 2)); MU = MU / mr * vr * 10 ** (musica / 20) * up(1 - .52 * ev); FX = np.tanh(FX * 1.25) * gfx * up(1 - .42 * ev); AM = E.amb * gamb * up(1 - .35 * ev)
     sm = np.ones(N); sa = np.ones(N)
     for a, b, q in silencios: sm[int(a * SR):int(b * SR)] = q
     if corte: c = int(corte * SR); sm[c:] = 0; sa[c:] = 0
     w = np.ones(1500) / 1500; MU *= np.convolve(sm, w, "same"); AM *= np.convolve(sa, w, "same")
+    if mudo: fin = np.tanh((MU + FX + AM) * 1.15); fin /= np.abs(fin).max() / .95; sf.write(f"{E.D}/build/p1/mix.wav", fin, SR); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{E.D}/build/p1/mix.wav", "-af", "acompressor=threshold=-27dB:ratio=2:attack=25:release=450:makeup=4dB,alimiter=limit=.84:level=false,loudnorm=I=-14.5:TP=-1.5:LRA=12,aresample=44100,aformat=channel_layouts=stereo", "-c:a", "aac", "-b:a", "192k", f"{RAIZ}/remo/public/{salida}"], check=True); print("audio listo (sin voz)", E.END); return
     banda = lambda x: filt(x, "band", [250, 4000]); rm = lambda x: np.sqrt(np.mean(banda(x)[:M * H].reshape(M, H) ** 2, 1)) + 1e-9
     fo = MU + FX + AM; rv = rm(v); hab = rv > np.percentile(rv, 95) * .12; g = np.where(hab, np.minimum(1, rv / (rm(fo) * 10 ** (9 / 20))), 1); g = np.minimum.reduce([np.roll(g, k) for k in range(-6, 7)]); g = np.convolve(g, np.ones(9) / 9, "same"); mid = banda(fo); fo = fo - mid + mid * up(np.maximum(g, .22))
     fin = v + fo; m_ = rv > np.percentile(rv, 95) * .3; dif = 20 * np.log10(rv[m_] / rm(fo)[m_]); print(f"voz sobre el fondo: mediana {np.median(dif):.1f} dB, peor 5 % {np.percentile(dif, 5):.1f} dB")

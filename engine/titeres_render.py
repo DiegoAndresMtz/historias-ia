@@ -6,7 +6,7 @@ FF = lambda w, fps: ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framer
 def obrero(q, a, js, puerto):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-proxy-server", "--disable-background-networking", "--disable-component-update"] + (["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] if a.gl else [])); pg = b.new_page(viewport={"width": 540, "height": 960}); pg.on("pageerror", lambda e: print("ERR", str(e)[:600], flush=True)); pg.goto(f"http://127.0.0.1:{puerto}/", wait_until="commit"); pg.wait_for_function("window.listo", timeout=300000)
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-proxy-server", "--disable-background-networking", "--disable-component-update"] + (["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] if a.gl else [])); pg = b.new_page(viewport={"width": 540, "height": 960}); pg.on("pageerror", lambda e: print("ERR", str(e)[:600], flush=True)); pg.goto(f"http://127.0.0.1:{puerto}/", wait_until="commit"); pg.wait_for_function("window.listo", timeout=int(os.environ.get("ESPERA","300000")))
         while True:
             try: i, f0, f1 = q.get(timeout=2)
             except Exception: break
@@ -30,7 +30,7 @@ if __name__ == "__main__":
     if a.fotos:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-proxy-server", "--disable-background-networking"] + (["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] if a.gl else [])); pg = b.new_page(viewport={"width": 540, "height": 960}); pg.on("pageerror", lambda e: print("ERR", str(e)[:900], flush=True)); pg.on("console", lambda e: print("LOG", e.text[:6000], flush=True) if e.type in ("error", "log") else None); pg.goto(f"http://127.0.0.1:{sv.server_port}/", wait_until="commit"); pg.wait_for_function("window.listo", timeout=300000)
+            b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-proxy-server", "--disable-background-networking"] + (["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] if a.gl else [])); pg = b.new_page(viewport={"width": 540, "height": 960}); pg.on("pageerror", lambda e: print("ERR", str(e)[:900], flush=True)); pg.on("console", lambda e: print("LOG", e.text[:6000], flush=True) if e.type in ("error", "log") else None); pg.goto(f"http://127.0.0.1:{sv.server_port}/", wait_until="commit"); pg.wait_for_function("window.listo", timeout=int(os.environ.get("ESPERA","300000")))
             for i, x in enumerate(a.fotos.split("|" if "|" in a.fotos else ",")): t0 = time.time(); open(f"{a.carpeta}/f{i:02d}.jpg", "wb").write(base64.b64decode(pg.evaluate(f"cuadro({x if x.replace('.', '', 1).isdigit() else json.dumps(x)},.92)").split(",")[1])); print(x, f"{time.time() - t0:.1f}s", flush=True)
             b.close(); sys.exit(0)
     N = round(a.dur * a.fps); T = round(a.tramo * a.fps); L = [(i, f, min(N, f + T)) for i, f in enumerate(range(0, N, T))]
