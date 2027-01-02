@@ -1,29 +1,22 @@
-NARRADOR: El colegio donde se conocieron ya no existe. Y ustedes dos están cayendo.
-NARRADOR: Pero tú no caes. Tú eres luz. Lo agarras de la ropa y lo subes, hasta donde el cielo es negro y ya no hay aire. Le das mil golpes en un segundo. Y a él le basta con darte uno. Te roza el hombro. Y ese pedazo de ti se apaga.
-NARRADOR: Caen sobre la ciudad, como un meteoro. Él borra los primeros diez pisos de un edificio, y te deja caer encima los otros treinta. Tú los cortas en el aire, con un rayo. Él borra la calle. Borra el puente. Borra hasta la lluvia.
-NARRADOR: Entonces haces algo que nunca habías hecho. Te tragas toda la luz. Se apagan las ventanas. Se apagan los autos. Se apaga la Luna. Durante un segundo, el mundo entero está a oscuras.
-NARRADOR: Y la sueltas toda encima de él.
-NARRADOR: Cuando vuelves a ver, Gael sigue de pie. Puso el brazo izquierdo delante, y borró tu luz. Pero las dos cosas desaparecen. Ya no tiene ese brazo. Ya no tiene media cara. Y donde había cara, no hay nada.
-GAEL: ¿Ya te cansaste de salvarlos? Míralos.
-NARRADOR: Abajo hay miles de personas, entre los escombros, con su punto negro en la frente. Ninguna corre. Todas sonríen.
-NARRADOR: Entonces haces lo único que te falta. Dejas de cuidarte. Te borra un pedazo de la pierna. Sigues. Te borra un pedazo del costado. Sigues. Hasta que llegas a él, y le pones la mano en el pecho.
-NARRADOR: Esa mano corta el acero. Corta un edificio. Y debajo solo hay un corazón.
-NARRADOR: Lo sientes en la palma. Está asustado. Late igual que aquella noche en la carretera.
-GAEL: Hazlo.
-NARRADOR: Un rayo. Con un solo rayo salvabas al mundo entero.
-NARRADOR: Y la mano se te apaga.
-TÚ: No puedo. Eres mi hermano.
-GAEL: Ya lo sé. Por eso pierdes.
-NARRADOR: Y te puso un dedo en la frente.
-NARRADOR: Hoy no hay guerras. No hay cárceles. No hay hambre. Los que no se dejaron arreglar, ya no están. Nadie pregunta cuántos eran. A las ocho de la mañana, todo el planeta se levanta, al mismo tiempo, sonriendo.
-NARRADOR: Tú vives en una casa bonita, frente a un lago. Tienes un punto negro en la frente, del tamaño de una moneda. Y todas las noches, alguien se sienta al lado de tu cama, y te cuenta esta historia.
-NARRADOR: Te la cuento yo.
-GAEL: Te la cuento para ver si te duele. Si no te duele, es que quedaste bien.
-NARRADOR: Y todas las noches, cuando termino, me preguntas lo mismo.
-TÚ: ¿Y quién ganó?
-GAEL: Los dos.
-NARRADOR: Y sonríes. Como todos.
-NARRADOR: Pero hoy te conté algo que nunca te había contado.
-GAEL: En el camión sí había alguien. Era un señor. Me miró.
-NARRADOR: Seguiste sonriendo. Y se te salió una lágrima. Y la lágrima brillaba.
-GAEL: Tranquilo, hermano. Mañana te arreglo otra vez.
+GAEL: Te moriste a las seis y cuarenta y dos de la tarde. Por eso no sabes lo que pasó después. Te lo cuento yo, hermano. Siempre te lo he contado yo.
+GAEL: Cuando explotaste, hubo dos soles en el cielo. Yo te tenía abrazado. Y no me quemaste. Ni siquiera ahí me hiciste daño.
+GAEL: Te lloré una noche. Y después me puse a trabajar.
+GAEL: Empecé por las cárceles. Todas las del mundo. Un punto negro en cada una. No pregunté quién era inocente. No había tiempo.
+GAEL: Después, los jueces que los soltaban. Después, los policías que cobraban por no mirar. A esos los saqué a la plaza, uno por uno, para que la gente aprendiera.
+GAEL: Tres países me declararon la guerra. Me mandaron todo lo que tenían. Búscalos en el mapa. Ahora ahí hay mar.
+GAEL: Y no tengo ejército. No me hace falta. Tengo diez dedos.
+GAEL: Y funcionó. Hace un año que nadie roba. Nadie mata. Nadie grita. Las mamás duermen con la puerta abierta. La gente me saluda cuando paso. Les tiembla la mano, pero me saludan.
+GAEL: Solo una ciudad me pidió que me fuera. Dos millones de personas en la calle, de noche, con velas. No gritaban. Cantaban. Era una de tus canciones.
+GAEL: Me senté en un techo a escucharla. Es bonita. Dejé que la terminaran.
+GAEL: Después puse la mano en el suelo.
+GAEL: Ahora hay un hueco. Redondo. Perfecto. En el borde quedó media casa, con media mesa servida. Y un perro, ladrándole al hueco. Me quedé hasta que amaneció, por si alguien contestaba.
+GAEL: Somos menos, hermano. Muchos menos. Pero los que quedamos, estamos arreglados.
+GAEL: Una vez te mentí. En el camión sí había alguien. Era un señor. Me miró. Yo esperé sentir algo, y no sentí nada. Y pensé que alguien así era el que tenía que ganar.
+GAEL: Hoy subí a la azotea del colegio, como todos los viernes, a contarte esto. Traje dos refrescos. El tuyo lo puse en tu lado.
+GAEL: Y se me sentó al lado un niño. Tendrá siete años. Me vio la cara, y no me tuvo miedo. Partió su sándwich, y me dio la mitad.
+GAEL: Y le brillaban las manos.
+GAEL: Yo sé lo que va a pasar. Va a crecer. Va a querer salvar a alguien. Y un día va a venir por mí. Igual que tú.
+NIÑO: ¿Por qué lloras?
+GAEL: Porque hay cosas que no se pueden arreglar después.
+GAEL: Hay que arreglarlas antes.
+GAEL: Levanto la mano. Y esta vez, sí sé por qué.

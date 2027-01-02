@@ -1,27 +1,23 @@
-NARRADOR: Tu mejor amigo acaba de arreglar a cuatrocientos presos. Y los cuatrocientos te están sonriendo.
-NARRADOR: Te acercas a uno. Le preguntas cómo se llama. Sonríe. Le preguntas si le duele. Sonríe. Le gritas en la cara. Y parpadea, igual que los otros, al mismo tiempo.
-NARRADOR: No están curados. Están vacíos.
-TÚ: ¿Qué les borraste?
-GAEL: Lo que estaba roto.
-NARRADOR: Y ahora viene lo peor. Funcionó.
-NARRADOR: En un mes, en tu ciudad, no roban ni un pan. Nadie grita. Nadie cierra la puerta con llave. Y la gente, que nunca le dio las gracias, empieza a hacer fila.
-NARRADOR: Una señora lleva a su marido, porque bebe. Un jefe lleva a los que protestan. Una mamá lleva a su hijo de ocho años.
-TÚ: ¿Qué tenía el niño?
-GAEL: Lloraba mucho. Ya no.
-NARRADOR: Tú dejas de dormir. Le das la vuelta al planeta nueve veces por noche, salvando gente. Y cada mañana hay más personas con un punto negro en la frente. No puedes salvar a alguien que está haciendo fila.
-NARRADOR: A Gael ya le faltan tres dedos y una oreja. Dice que no le duele.
-NARRADOR: Después van los jueces. Después, los presidentes. Un martes, a las diez de la mañana, se acaban todas las guerras del mundo. Ese día mucha gente llora de alegría. Es la última vez.
-NARRADOR: Solo una ciudad le dice que no. Cierra las puertas. Pone soldados en los muros. Dos millones de personas que prefieren seguir rotas.
-NARRADOR: Gael llega caminando, solo. No rompe el muro. No toca a los soldados. Se agacha. Y pone la mano en el suelo.
-NARRADOR: No hay explosión. No hay gritos. Hay un destello blanco, que se ve desde la Luna. Y después, un hueco. Redondo. Perfecto. Del tamaño de una ciudad.
-NARRADOR: Tú llegas en un segundo. Otra vez tarde.
-NARRADOR: En el borde quedó media casa. Media mesa, servida. Y un perro, ladrándole al hueco. Bajas alumbrando, buscando a alguien. Bajas una hora entera. No hay fondo.
-NARRADOR: Eso no lo sabes, pero él se quedó toda esa noche sentado en el borde, esperando que alguien gritara. Y vomitó. Y al otro día siguió, porque ya faltaba poco.
-NARRADOR: Lo encuentras donde sabías que iba a estar. En la azotea del colegio. Hay dos refrescos y medio sándwich.
-GAEL: Siéntate. Como antes.
-TÚ: Eran dos millones, Gael.
-GAEL: Y quedan ocho mil millones que nunca más van a enterrar a su mamá por culpa de otro.
-TÚ: Vengo a detenerte.
-GAEL: Ya lo sé. Vienes a salvarlos. Es lo único que sabes hacer.
-NARRADOR: Te quedas mirándolo. Le buscas en la cara al niño que no tenía almuerzo. Y te enciendes. Son las tres de la mañana, y en toda la ciudad amanece.
-NARRADOR: Él no se levanta. Solo apoya la mano en el piso. Y el colegio entero deja de existir, con ustedes dos encima.
+NARRADOR: Tu mejor amigo tiene diez bombas atómicas en los dedos. Y te está mirando a ti. Al Sol le quedan nueve minutos.
+NARRADOR: Suelta la primera. Un punto negro, flotando despacio hacia la ciudad. Si toca una ventana, se acabó. Si toca una paloma, se acabó.
+NARRADOR: No puedes agarrarlo. Nada puede tocarlo. Nada, menos la luz. Así que lo empujas con luz, calle por calle, entre la gente, entre los cables, hasta sacarlo del planeta. Y el cielo entero se pone blanco.
+NARRADOR: Cuando vuelves, ya soltó dos más. Uno lo alcanzas. El otro toca el mar.
+NARRADOR: El mar se abre hasta el fondo. Se levanta una ola de un kilómetro. Te paras delante, abres los brazos, y la conviertes en nube.
+TÚ: ¡Ahí hay gente, Gael!
+GAEL: Siempre hay gente. Por eso nunca vas a ganar.
+NARRADOR: Lo agarras del cuello y te lo llevas a donde no hay nadie. A la Luna. Cada golpe deja un cráter. Abajo, los niños ven los destellos, y piden deseos.
+NARRADOR: Le lanzas una llamarada del tamaño de un país. Y Gael no se mueve. Abre los brazos. Porque el fuego también es materia. Y todo lo que es materia, en sus manos, explota.
+NARRADOR: Te lo devuelve cien veces más fuerte. Te rompe tres costillas. Y ahí entiendes algo horrible.
+NARRADOR: De cada kilo que quema, el Sol solo convierte en luz siete gramos. La antimateria convierte el kilo entero. No estás peleando con alguien igual que tú. Estás peleando con algo más fuerte que el Sol.
+NARRADOR: Caen a la Tierra, como un meteoro. Gael te hunde en la calle. Te pisa el pecho. Y mira el horizonte. Estaba esperando eso.
+GAEL: ¿Cuánto te queda? ¿Un minuto?
+NARRADOR: Entonces haces algo que nunca habías hecho. Te bebes el atardecer. Se apagan las ventanas. Se apagan los autos. Se apaga la Luna. Medio planeta se queda a oscuras. Y toda esa luz te cabe en un dedo.
+NARRADOR: La luz no es materia. La luz no explota. La luz lo atraviesa.
+NARRADOR: Te levantas. Le pones el dedo en el pecho. Un rayo. Uno solo, y salvas al mundo entero.
+NARRADOR: Le sientes el corazón. Está asustado. Late igual que aquella tarde, en la carretera.
+GAEL: Hazlo.
+NARRADOR: Y tú le buscas en la cara al niño que no tenía almuerzo. Y lo encuentras.
+TÚ: No puedo. Eres mi hermano.
+NARRADOR: Se te apaga la mano. Y detrás de él, se esconde el Sol.
+GAEL: Ya lo sé. Por eso pierdes.
+NARRADOR: Y te pone un punto negro en el pecho.
