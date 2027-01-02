@@ -241,3 +241,33 @@ Títulos de los Shorts de «Tengo un solo seguidor»:
 2. Le quité la fuerza al hombre más querido del mundo (Parte 2)
 3. Me queda un solo seguidor y se está soltando (Parte 3 · Final)
 
+## PROPUESTA: «Todos tienen poderes menos yo», domingo 3 de enero. NO programar sin su visto bueno
+TikTok e Instagram 12:30, 17:00 y 20:00 con etiqueta; YouTube tres Shorts a mano. Videos en videos/2027-01-03/poderes_parte{1,2,3}.mp4.
+
+**1:** En mi pueblo todos tienen poderes menos yo. Y la noche que mi hermana pidió ayuda, nadie llegó 🏔️🕯️
+
+Uno corre más rápido que el sonido. Otro levanta un camión. Y hay una mujer que lo oye todo. Haz la cuenta.
+
+¿Tú a quién le preguntarías primero? 👇
+Parte 1 de 3 · La 2 sale hoy mismo.
+
+#historias #suspenso #misterio #superpoderes #animacion3d
+
+**2:** Mi hermana estuvo cuarenta minutos pidiendo ayuda. Todo el pueblo la oyó 🕯️😶
+
+Hicieron una votación. Y se quedaron en su casa. Lo que no pensaron es quién tiene la llave del agua.
+
+¿Qué harías tú con esa llave? 👇
+Parte 2 de 3 · El final sale esta noche.
+
+#historias #suspenso #venganza #superpoderes #animacion3d
+
+**3:** Los dejé sin poderes un solo día. Y ese día empezó a llover 🌧️🏮
+
+Trescientas personas subiendo una escalera a oscuras. Y la única luz la llevo yo.
+
+¿Tú habrías apagado los faroles? 👇
+Parte 3 · Final.
+
+#historias #suspenso #venganza #plottwist #animacion3d
+

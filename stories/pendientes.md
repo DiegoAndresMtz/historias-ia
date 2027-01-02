@@ -389,4 +389,6 @@ Diego vio las partes 1 y 2: «no engancha, no hay sorpresas, me aburrí»; despu
 - 1-ene 21:09, Diego sobre «Todos tienen poderes menos yo»: «Me encantó este guion». APROBADO para hacerlo; las voces ya están. Pendiente: bajar la luz de día (G.dia, G.gris, G.alba, L.tarde, L.sol, sol(), gris() en poderes1-3.ts) y rendir las 3 partes para el domingo 3.
 - 1-ene 21:10: pidió la segunda temporada de «Yo lo hago volar». Borrador en `stories/caida_1..3/guion.txt` («Yo lo dejé caer»). SIN APROBAR: no grabar ni animar. Necesita voces nuevas: Leo/YO, Vera, Abril, Simón.
 - 1-ene 21:36: Diego dijo «Si»: APROBADO el guion de la segunda temporada («Yo lo dejé caer», `stories/caida_1..3`) y seguir con «Todos tienen poderes menos yo» para el domingo. La segunda temporada espera voces (créditos de ElevenLabs el 27-ene, pagar, o que narre él).
+- 2-ene 01:25: las 3 partes de «Todos tienen poderes menos yo» terminadas (170, 171 y 174 s). Falta su sí a textos, horas y etiqueta para el domingo 3.
+- ElevenLabs: Diego dice que pasó otra cuenta, pero la conexión sigue en la misma (Starter, 33.121/33.121). Tiene que reconectar el conector con la cuenta nueva (de pago: solo se permite una gratis por persona y el plan gratis no da uso comercial).
 
