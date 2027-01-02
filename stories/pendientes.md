@@ -386,4 +386,6 @@ Diego vio las partes 1 y 2: «no engancha, no hay sorpresas, me aburrí»; despu
 - 1-ene 21:02: PROGRAMADA «Tengo un solo seguidor» para el sábado 2 en TikTok e Instagram con etiqueta (él dijo «Sí»): 12:30 (TikTok 6b385aaa392b2fb2d30688c6, IG 6b385aaa6f411e80c7ce0260), 17:00 (6b385aab7dc5efb2738e96e5, 6b385aab7dc5efb2738e96e6), 20:00 (6b385aab5491fab35077bfae, 6b385aac5491fab35077bfaf). YouTube: los sube él, tres Shorts.
 - Propuesto para el domingo 3: «Todos tienen poderes menos yo» (guion aprobado, voces y animación listas; falta pasar las tomas de día a la luz fija y rendir). Después: segunda temporada de «Yo lo hago volar» («Maté al héroe más querido del mundo. Y ahora el héroe soy yo»). Esperar su respuesta.
 - ElevenLabs: 0 créditos hasta el 27-ene. Las historias nuevas necesitan otra voz (la de Diego quitaría también la etiqueta), pagar o esperar.
+- 1-ene 21:09, Diego sobre «Todos tienen poderes menos yo»: «Me encantó este guion». APROBADO para hacerlo; las voces ya están. Pendiente: bajar la luz de día (G.dia, G.gris, G.alba, L.tarde, L.sol, sol(), gris() en poderes1-3.ts) y rendir las 3 partes para el domingo 3.
+- 1-ene 21:10: pidió la segunda temporada de «Yo lo hago volar». Borrador en `stories/caida_1..3/guion.txt` («Yo lo dejé caer»). SIN APROBAR: no grabar ni animar. Necesita voces nuevas: Leo/YO, Vera, Abril, Simón.
 
