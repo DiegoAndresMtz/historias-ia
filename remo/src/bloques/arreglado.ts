@@ -32,7 +32,7 @@ export abstract class Arre extends Cuento {
   }
   antes() { super.antes(); this.pun.ini(); for (const k in this.m) this.encender(k, 0); }
   trasCamara(c: V3) { super.trasCamara(c); this.cin.forEach(x => x.fin(c)); this.ray.forEach(x => x.fin(c)); }
-  mu(k: string, p: PoseB, t: number, o: {C?: V3; r?: V3; v?: V3; o?: number} = {}) { const x = super.mu(k, p, t, o); if (x.capa) x.capa.set(x, t, o.v || [0, 0, -.14], o.o ?? .30); return x; }
+  private es0: Record<string, number> = {}; mu(k: string, p: PoseB, t: number, o: {C?: V3; r?: V3; v?: V3; o?: number} = {}) { const g0 = this.m[k].g; if (this.es0[k] === undefined) this.es0[k] = g0.scale.x; g0.scale.setScalar(this.es0[k]); const x = super.mu(k, p, t, o); if (x.capa) x.capa.set(x, t, o.v || [0, 0, -.14], o.o ?? .30); return x; }
   cie(k: string, t: number, k2?: string, m = 0) { this.cielo(CIE[k], t, k2 ? CIE[k2] : undefined, m); }
   // brasa: el cuerpo se enciende desde adentro
   private ma: Record<string, THREE.MeshStandardMaterial[]> = {}; private en_: Record<string, number> = {};
@@ -52,6 +52,7 @@ export abstract class Arre extends Cuento {
     noche: (k = 1) => ({key: [-1.9, 2.5, 2.5], hacia: [0, 1.1, 0], col: '#ffd2a0', int: 15 * k, ang: .9, rim: [[1.8, 2.7, -2.1], '#7fa0ff', 80 * k], relleno: [[1.9, 1.0, 2.0], '#6a86e8', 2.8 * k], amb: ['#7f93d8', '#2f2b3a', .22], env: .62, sombra: .5, radio: 9}),
     luna: (k = 1) => ({key: [2.4, 2.6, 2.2], hacia: [0, .9, 0], col: '#fff0dc', int: 42 * k, ang: .8, rim: [[-2.2, 2.0, -2.2], '#7fa0ff', 60 * k], relleno: [[-2.0, .7, 1.9], '#5f6fb0', 1.2 * k], amb: ['#3a4060', '#4a4648', .22], env: .30, sombra: .5, radio: 4}),
     azul: (k = 1) => ({key: [-1.8, 2.4, 2.4], hacia: [0, 1.1, 0], col: '#a8bcff', int: 12 * k, ang: .9, rim: [[1.8, 2.5, -2.1], '#8f7aff', 90 * k], relleno: [[1.9, .9, 2.0], '#4f60b0', 2.2 * k], amb: ['#4f5fa0', '#1f1c2c', .20], env: .45, sombra: .5, radio: 9}),
+    penal: (k = 1) => ({key: [-16, 24, 16], hacia: [0, 0, 0], col: '#9fb0ff', int: 2600 * k, ang: .85, rim: [[14, 16, -18], '#ffb46a', 2400 * k], relleno: [[16, 8, 16], '#5a6ad0', 500 * k], amb: ['#5a6ab0', '#2a2838', .7], env: .6, sombra: .6, radio: 20}),
     estrella: (k = 1) => ({key: [-.7, .9, 2.2], hacia: [0, 1.1, 0], col: '#ffdcae', int: 7.5 * k, ang: .95, rim: [[1.8, 2.4, -2.1], '#4a5aa8', 34 * k], relleno: [[1.7, .6, 2.0], '#5060a8', .8 * k], amb: ['#2a3060', '#14121c', .16], env: .16, sombra: .5, radio: 7}),
     fuego: (k = 1) => ({key: [-2.0, 1.4, 2.4], hacia: [0, 1, 0], col: '#ffae62', int: 24 * k, ang: .95, rim: [[1.8, 2.2, -2.0], '#ff6a1e', 110 * k], relleno: [[1.9, .9, 2.0], '#7f6ae0', 2.4 * k], amb: ['#c07a5a', '#3a2430', .26], env: .5, sombra: .5, radio: 9}),
   };
