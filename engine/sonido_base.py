@@ -68,7 +68,7 @@ def nota(inst, m, t, d, v=.5, at=.0, lp=None, r=.25):
     b = min(len(E.mus), a + len(x)); E.mus[a:b] += x[:b - a] * v; E.mrev[a:b] += x[:b - a] * v * r
 def acorde(inst, ms, t, d, v, **k): [nota(inst, m, t, d, v, **k) for m in ms]
 def mezclar(salida, silencios=(), corte=None, musica=-6, gfx=.70, gamb=1.0):
-    fv = f"{E.D}/build/p1/voz.wav"; mudo = not os.path.exists(fv); v = np.zeros(E.N) if mudo else sf.read(fv)[0].astype(float); N = E.N;      # sin voz todavía: solo música, efectos y ambiente v = np.pad(v, (0, max(0, N - len(v))))[:N]
+    fv = f"{E.D}/build/p1/voz.wav"; mudo = not os.path.exists(fv); v = np.zeros(E.N) if mudo else sf.read(fv)[0].astype(float); N = E.N; v = np.pad(v, (0, max(0, N - len(v))))[:N]   # mudo = sin voz todavía: solo música, efectos y ambiente
     rng = np.random.default_rng(1); it = np.arange(int(1.9 * SR)) / SR; ir = rng.normal(0, 1, len(it)) * np.exp(-it * 3.4); ir = filt(ir, "low", 5200); ir /= np.sqrt((ir ** 2).sum())
     FX = (E.fxb + fftconvolve(E.rev, ir)[:len(E.fxb)])[:N]; MU = filt((E.mus + fftconvolve(E.mrev, ir)[:len(E.mus)] * .8)[:N], "high", 45); H = 441; M = N // H
     e = np.abs(v[:M * H]).reshape(M, H).max(1); ev = np.zeros(M); k = 0.0
